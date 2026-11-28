@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://taseries.goatcounter.com; connect-src 'self' https://taseries.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Study Materials — TA SERIES Official</title>
-<meta name="description" content="BS Nursing study materials for all 8 semesters — notes, slides and books. 1,275 files, free.">
+<meta name="description" content="BS Nursing study materials for all 8 semesters — notes, slides and books. 1,083 files, free.">
 <link rel="canonical" href="https://taseries.com/material">
 <meta property="og:url" content="https://taseries.pages.dev/material.html">
 <link rel="stylesheet" href="style.css">
@@ -18,7 +18,7 @@
 .btn-sm{min-height:36px;padding:8px 14px;font-size:13px;white-space:nowrap;flex:none}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E7C86'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
-<script src="tree.js?v=5"></script>
+<script src="tree.js?v=4"></script>
 <script src="labels.js"></script>
 <script src="app-mode.js"></script>
 </head>
@@ -31,17 +31,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
     <a href="material.html" class="active">Study Materials</a>
     <a href="mega.html">Past Papers &amp; Revision Books</a>
     <a href="mock-tests.html">Practice Tests</a>
-    <div class="nav-drop">
-      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Results &amp; Academic Tools <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
-      <div class="nav-sub">
-        <a href="results.html">Examination Results</a>
-        <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
-        <a href="examination.html#transcript">Transcript Guide</a>
-      </div>
-    </div>
+    <a href="results.html">Examination Results</a>
+    <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
   </nav>
   </div>
 </header>
@@ -54,7 +49,7 @@
     </div>
     <label class="search" style="margin-top:18px">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="Search 1,275 files&hellip;" aria-label="Search study materials">
+      <input id="q" type="search" placeholder="Search 1,083 files&hellip;" aria-label="Search study materials">
     </label>
     <p class="crumbs" id="crumbs"><a href="index.html">Home</a> &rsaquo; Study Materials</p>
     <button type="button" class="up-btn hidden" id="up-btn">&uarr; Up one level</button>
@@ -163,7 +158,7 @@
       return;
     }
     countEl.textContent = path.length===0
-      ? '9 folders · '+allFiles+' files'
+      ? '9 folders · 1,083 files'
       : (folders.length? folders.length+' folder'+(folders.length>1?'s':'')+' · ':'') + allFiles+' file'+(allFiles===1?'':'s');
     folders.forEach(function(f){
       if(isLockedFolder(f.n)){
@@ -266,25 +261,6 @@
     btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
     nav.addEventListener('click', function(e){ if(e.target.closest('a')){ setOpen(false); } });
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && nav.classList.contains('open')){ setOpen(false); btn.focus(); } });
-    /* Results & Academic Tools dropdown (audit §5) */
-    var drop=document.querySelector('.nav-drop'), dropBtn=drop?drop.querySelector('.nav-drop-btn'):null;
-    if(dropBtn){
-      dropBtn.addEventListener('click', function(e){
-        e.stopPropagation();
-        var open=drop.classList.toggle('open');
-        dropBtn.setAttribute('aria-expanded', open?'true':'false');
-      });
-      document.addEventListener('click', function(e){
-        if(drop.classList.contains('open') && !drop.contains(e.target)){
-          drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false');
-        }
-      });
-      document.addEventListener('keydown', function(e){
-        if(e.key==='Escape' && drop.classList.contains('open')){
-          drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); dropBtn.focus();
-        }
-      });
-    }
   })();
 })();
 </script>
