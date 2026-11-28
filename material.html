@@ -242,9 +242,13 @@
     path=location.hash.slice(1).split('/').map(decodeURIComponent).filter(Boolean);
   }
   render();
+  var slidesUnlocked=false;
   setInterval(function(){
     var els=document.querySelectorAll('.slides-cd'), t=slidesCountdown();
-    if(Date.now()>=SLIDES_UNLOCK){ render(); return; }
+    if(Date.now()>=SLIDES_UNLOCK){
+      if(!slidesUnlocked){ slidesUnlocked=true; if(!q.value.trim()){ render(); } }
+      return;
+    }
     els.forEach(function(el){ el.textContent=t; });
   },1000);
 (function(){
