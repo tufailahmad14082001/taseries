@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- TEST COPY ONLY: noindex — do not copy this tag to the live site -->
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://taseries.goatcounter.com; connect-src 'self' https://taseries.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://taseries.goatcounter.com; connect-src 'self' https://taseries.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Study Materials — TA SERIES Official</title>
 <meta name="description" content="BS Nursing study materials for all 8 semesters — notes, slides and books. 1,083 files, free.">
 <link rel="canonical" href="https://taseries.com/material">
@@ -33,7 +31,7 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="material.html" class="active">Study Materials</a>
-    <a href="mega.html">Past Papers &amp; Revision Books</a>
+    <a href="mega.html">Past Papers</a>
     <a href="mock-tests.html">Practice Tests</a>
     <a href="results.html">Examination Results</a>
     <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
@@ -55,7 +53,6 @@
     <button type="button" class="up-btn hidden" id="up-btn">&uarr; Up one level</button>
     <p id="count" style="font-size:14px;color:var(--muted);font-weight:700;margin:10px 0 2px" aria-live="polite"></p>
     <div id="list" style="padding:10px 0 16px"></div>
-    <button type="button" class="up-btn hidden" id="more-search-btn">Show more results</button>
   </div>
 </main>
 
@@ -173,12 +170,12 @@
     });
     files.slice(0,shown).forEach(function(f){ html+=fileRow(f,path); });
     if(files.length>shown){
-      html+='<div style="text-align:center;margin-top:16px"><button class="btn btn-teal" id="more-folder-btn" type="button">Show '+(files.length-shown)+' more</button></div>';
+      html+='<div style="text-align:center;margin-top:16px"><button class="btn btn-teal" id="more-btn" type="button">Show '+(files.length-shown)+' more</button></div>';
     }
     if(!total) html='<div class="empty"><b>Nothing here</b><p>This folder is empty.</p></div>';
     list.innerHTML=html;
     bindList();
-    var more=document.getElementById('more-folder-btn');
+    var more=document.getElementById('more-btn');
     if(more) more.addEventListener('click',function(){shown+=8;render();});
     list.querySelectorAll('[data-folder]').forEach(function(a){
       a.addEventListener('click',function(e){
@@ -212,25 +209,17 @@
       });
     });
   }
-  var searchHits=[], searchShown=40, moreBtn=document.getElementById('more-search-btn');
-  function renderSearch(){
-    var html='';
-    searchHits.slice(0,searchShown).forEach(function(h){ html+=fileRow(h.f,h.trail); });
-    if(!searchHits.length) html='<div class="empty"><b>No files found</b><p>Try a different word — for example &ldquo;Ethics&rdquo;, &ldquo;Anatomy&rdquo; or &ldquo;Slides&rdquo;.</p></div>';
-    list.innerHTML=html;
-    var shownCount=Math.min(searchShown, searchHits.length);
-    countEl.textContent=(searchHits.length>40 ? 'Showing '+shownCount+' of '+searchHits.length+' results' : searchHits.length+' result'+(searchHits.length===1?'':'s'))+' for “'+q.value.trim()+'”';
-    if(moreBtn){ moreBtn.classList.toggle('hidden', searchHits.length<=searchShown); }
-    bindList();
-  }
-  if(moreBtn){ moreBtn.addEventListener('click', function(){ searchShown+=40; renderSearch(); }); }
   q.addEventListener('input',function(){
     var v=q.value.trim().toLowerCase();
-    if(!v){ if(moreBtn) moreBtn.classList.add('hidden'); render(); return; }
-    searchHits=searchAll(v); searchShown=40;
+    if(!v){ render(); return; }
+    var hits=searchAll(v), html='';
+    countEl.textContent=hits.length+' result'+(hits.length===1?'':'s')+' for “'+q.value.trim()+'”';
     crumbs.innerHTML='<a href="index.html">Home</a> &rsaquo; <a href="material.html">Study Materials</a> &rsaquo; Search';
     upBtn.classList.add('hidden');
-    renderSearch();
+    hits.slice(0,40).forEach(function(h){ html+=fileRow(h.f,h.trail); });
+    if(!hits.length) html='<div class="empty"><b>No files found</b><p>Try a different word — for example &ldquo;Ethics&rdquo;, &ldquo;Anatomy&rdquo; or &ldquo;Slides&rdquo;.</p></div>';
+    list.innerHTML=html;
+    bindList();
   });
   upBtn.addEventListener('click',function(){
     path.pop(); shown=8;
@@ -242,13 +231,9 @@
     path=location.hash.slice(1).split('/').map(decodeURIComponent).filter(Boolean);
   }
   render();
-  var slidesUnlocked=false;
   setInterval(function(){
     var els=document.querySelectorAll('.slides-cd'), t=slidesCountdown();
-    if(Date.now()>=SLIDES_UNLOCK){
-      if(!slidesUnlocked){ slidesUnlocked=true; if(!q.value.trim()){ render(); } }
-      return;
-    }
+    if(Date.now()>=SLIDES_UNLOCK){ render(); return; }
     els.forEach(function(el){ el.textContent=t; });
   },1000);
 (function(){
