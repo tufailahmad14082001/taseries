@@ -78,12 +78,12 @@ p{margin:0}
 .brand-name{font-weight:800;font-size:19px;letter-spacing:.02em;white-space:nowrap;color:var(--ink)}
 .brand-name em{font-style:normal;color:var(--teal)}
 .site-nav{margin-left:auto;display:flex;gap:4px}
-.site-nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:10px;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
+.site-nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:10px;white-space:nowrap}
 .site-nav a:hover{background:var(--teal-soft);color:var(--teal-dark)}
 .site-nav a.active{color:var(--teal-dark);background:var(--teal-soft)}
-.menu-btn{display:none;width:48px;height:48px;border-radius:50%;place-items:center;color:var(--ink);margin-left:auto}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;place-items:center;color:var(--ink);margin-left:auto}
 .menu-btn svg{width:22px;height:22px}
-.wa-top{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;text-decoration:none;color:var(--teal);flex:none;margin-left:auto}
+.wa-top{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:36px;text-decoration:none;color:var(--teal);flex:none;margin-left:auto}
 .wa-top svg{width:22px;height:22px;fill:currentColor}
 .wa-top + .menu-btn{margin-left:0}
 @media (max-width:1060px){
