@@ -295,7 +295,8 @@ function retryQuiz(){
   else if(quiz.mode.indexOf('subj-')===0) startSubjectQuiz(quiz.mode.slice(5));
   else showHome();
 }
-showHome();
+var _sm=decodeURIComponent(location.hash||"").match(/^#subject-([A-Z ]+)$/);
+if(_sm&&SUBJ[_sm[1]]){showSubject(_sm[1]);}else{showHome();}
 </script>
 </body>
 </html>
