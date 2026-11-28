@@ -31,12 +31,17 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-    <a href="index.html">Home</a>
     <a href="material.html" class="active">Study Materials</a>
     <a href="mega.html">Past Papers &amp; Revision Books</a>
     <a href="mock-tests.html">Practice Tests</a>
-    <a href="results.html">Examination Results</a>
-    <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Results &amp; Academic Tools <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+      <div class="nav-sub">
+        <a href="results.html">Examination Results</a>
+        <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
+        <a href="examination.html#transcript">Transcript Guide</a>
+      </div>
+    </div>
   </nav>
   </div>
 </header>
@@ -261,6 +266,25 @@
     btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
     nav.addEventListener('click', function(e){ if(e.target.closest('a')){ setOpen(false); } });
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && nav.classList.contains('open')){ setOpen(false); btn.focus(); } });
+    /* Results & Academic Tools dropdown (audit §5) */
+    var drop=document.querySelector('.nav-drop'), dropBtn=drop?drop.querySelector('.nav-drop-btn'):null;
+    if(dropBtn){
+      dropBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open=drop.classList.toggle('open');
+        dropBtn.setAttribute('aria-expanded', open?'true':'false');
+      });
+      document.addEventListener('click', function(e){
+        if(drop.classList.contains('open') && !drop.contains(e.target)){
+          drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false');
+        }
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key==='Escape' && drop.classList.contains('open')){
+          drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); dropBtn.focus();
+        }
+      });
+    }
   })();
 })();
 </script>

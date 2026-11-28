@@ -103,6 +103,22 @@ p{margin:0}
 .site-nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:10px;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
 .site-nav a:hover{background:var(--teal-soft);color:var(--teal-dark)}
 .site-nav a.active{color:var(--teal-dark);background:var(--teal-soft)}
+/* ---------- nav dropdown: Results & Academic Tools (audit §5) ---------- */
+.nav-drop{position:relative;display:flex}
+.nav-drop-btn{color:var(--muted);font-size:14px;font-weight:600;padding:8px 11px;border-radius:10px;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.nav-drop-btn:hover{background:var(--teal-soft);color:var(--teal-dark)}
+.nav-drop-btn.active{color:var(--teal-dark);background:var(--teal-soft)}
+.nav-drop-btn .nav-caret{font-size:11px;line-height:1;transition:transform .15s ease}
+.nav-drop.open .nav-drop-btn .nav-caret{transform:rotate(180deg)}
+.nav-sub{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:250px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 24px rgba(18,48,74,.14);padding:6px;z-index:60}
+.nav-drop.open .nav-sub{display:block}
+.nav-sub a{display:flex;align-items:center;min-height:48px;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:normal}
+.nav-sub a:hover{background:var(--teal-soft);color:var(--teal-dark)}
+@media (max-width:1060px){
+  .nav-drop{display:block}
+  .nav-drop-btn{width:100%;justify-content:space-between}
+  .nav-sub{position:static;box-shadow:none;border:0;border-radius:0;padding:0 0 4px 12px;min-width:0}
+}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;place-items:center;color:var(--ink);margin-left:auto}
 .menu-btn svg{width:22px;height:22px}
 .wa-top{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;text-decoration:none;color:var(--teal);flex:none;margin-left:auto}
@@ -713,12 +729,17 @@ button.row{width:100%;text-align:left}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
       <a href="material.html">Study Materials</a>
       <a href="mega.html">Past Papers &amp; Revision Books</a>
       <a href="mock-tests.html">Practice Tests</a>
-      <a href="results.html" class="active">Examination Results</a>
-      <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
+      <div class="nav-drop">
+        <button type="button" class="nav-drop-btn active" aria-haspopup="true" aria-expanded="false">Results &amp; Academic Tools <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-sub">
+          <a href="results.html">Examination Results</a>
+          <a href="gpa-calculator.html">GPA &amp; CGPA Calculator</a>
+          <a href="examination.html#transcript">Transcript Guide</a>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -1026,6 +1047,25 @@ button.row{width:100%;text-align:left}
     btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
     nav.addEventListener('click', function(e){ if(e.target.closest('a')){ setOpen(false); } });
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && nav.classList.contains('open')){ setOpen(false); btn.focus(); } });
+    /* Results & Academic Tools dropdown (audit §5) */
+    var drop=document.querySelector('.nav-drop'), dropBtn=drop?drop.querySelector('.nav-drop-btn'):null;
+    if(dropBtn){
+      dropBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open=drop.classList.toggle('open');
+        dropBtn.setAttribute('aria-expanded', open?'true':'false');
+      });
+      document.addEventListener('click', function(e){
+        if(drop.classList.contains('open') && !drop.contains(e.target)){
+          drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false');
+        }
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key==='Escape' && drop.classList.contains('open')){
+          drop.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); dropBtn.focus();
+        }
+      });
+    }
   })();
 })();
 </script><script>
