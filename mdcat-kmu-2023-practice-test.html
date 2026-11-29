@@ -204,7 +204,14 @@ function renderQuiz(){
       if(!ok) quiz.wrong.push({q:q, picked:picked});
       document.getElementById('why').classList.add('show');
       document.getElementById('nextbtn').classList.add('show');
-      setTimeout(function(){ var n = document.getElementById('nextbtn'); if(n && n.scrollIntoView) n.scrollIntoView({block:'nearest'}); }, 300);
+      var scrollToNext = function(){
+        var n = document.getElementById('nextbtn');
+        if(!n) return;
+        var y = n.getBoundingClientRect().top + window.scrollY - Math.max(16, (window.innerHeight - n.offsetHeight) / 2);
+        window.scrollTo(0, y);
+      };
+      setTimeout(scrollToNext, 300);
+      setTimeout(scrollToNext, 800);
     });
   });
 }
