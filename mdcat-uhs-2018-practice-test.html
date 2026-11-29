@@ -204,7 +204,7 @@ function renderQuiz(){
       if(!ok) quiz.wrong.push({q:q, picked:picked});
       document.getElementById('why').classList.add('show');
       document.getElementById('nextbtn').classList.add('show');
-      setTimeout(function(){ document.getElementById('nextbtn').scrollIntoView({behavior:'smooth', block:'center'}); }, 120);
+      setTimeout(function(){ var n = document.getElementById('nextbtn'); if(n && n.scrollIntoView) n.scrollIntoView({block:'nearest'}); }, 300);
     });
   });
 }
