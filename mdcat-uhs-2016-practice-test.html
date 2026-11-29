@@ -138,52 +138,12 @@ function showHome(){
     if(!s.count) return;
     h += '<button class="row" onclick="showSubject(\''+s.key+'\')"><span class="fico">'+s.code+'</span><span class="body"><b>'+s.name+'</b><span>'+s.count+' MCQs · Paper Q'+s.first+'–Q'+s.last+'</span></span><span class="count">'+s.count+'</span><span class="chev">›</span></button>';
   });
-  h += '<div class="sec-label">How it works</div><div class="panel"><p><b>Practice list:</b> tap an option — green = correct, red = wrong, rationale below.<br><b>Subject quiz:</b> one question at a time, no timer, result at the end.<br><b>Full Paper / Quick 20:</b> timed, one question at a time, result shows score, weakest subject and wrong-question review.</p></div>'
+  h += '<div class="sec-label">How it works</div><div class="panel"><p><b>Subject practice:</b> one question at a time — tap an option, green = correct, red = wrong, rationale below, then Next for the next question.<br><b>Full Paper / Quick 20:</b> timed, one question at a time, result shows score, weakest subject and wrong-question review.</p></div>'
      + '<button class="qbtn plain" onclick="location.href=\'mdcat-practice-tests.html\'">← Back to all MDCAT papers</button>';
   view.innerHTML = h; window.scrollTo(0,0);
 }
 function showSubject(subj){
-  stopTimer();
-  var list = subjList(subj);
-  var name = SUBJ[subj];
-  var h = '<div class="qtopbar"><button class="backbtn" onclick="showHome()">← '+esc(META.title)+'</button></div>'
-    + '<div class="page-head"><h1>'+esc(name)+' — '+esc(META.title)+'</h1><p>'+list.length+' MCQs · in paper order · Official key</p></div>'
-    + '<button class="qbtn grad" onclick="startSubjectQuiz(\''+subj+'\')">▶ Quiz — '+list.length+' MCQs</button>'
-    + '<label class="search"><input id="sq" type="search" placeholder="Search these '+list.length+' MCQs…" oninput="filterList(this.value)"></label>'
-    + '<div id="qlist">';
-  list.forEach(function(q,i){
-    h += '<div class="qcard" data-stem="'+esc(q.stem.toLowerCase())+'"><div class="qtop"><span class="qno">Q'+(i+1)+'</span><span class="qpaper">Paper Q'+q.paper_q+' · '+esc(q.chapter)+'</span></div>'
-      + '<div class="qtext">'+esc(q.stem)+'</div><div class="opts">';
-    q.options.forEach(function(o,oi){
-      h += '<button class="opt" data-q="'+i+'" data-i="'+oi+'"><span class="ol">'+'abcde'[oi]+'</span><span class="ot">'+esc(o)+'</span></button>';
-    });
-    h += '</div><div class="ansline hidden">Correct answer: '+q.key+'. '+esc(q.answer)+'</div><div class="why hidden"><b>Rationale:</b> '+esc(q.rationale)+'</div></div>';
-  });
-  h += '</div><button class="qbtn grad" onclick="startSubjectQuiz(\''+subj+'\')">▶ Quiz — '+list.length+' MCQs</button>';
-  view.innerHTML = h; window.scrollTo(0,0);
-  // store current list for option clicks
-  view._list = list;
-  document.querySelectorAll('.opt').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var qi = parseInt(btn.getAttribute('data-q'),10);
-      var oi = parseInt(btn.getAttribute('data-i'),10);
-      var q = view._list[qi];
-      var card = btn.closest('.qcard');
-      card.querySelectorAll('.opt').forEach(function(b2,bi){
-        if('ABCDE'[bi]===q.key) b2.classList.add('correct');
-        else if(bi===oi) b2.classList.add('wrong');
-        b2.style.pointerEvents='none';
-      });
-      card.querySelector('.ansline').classList.remove('hidden');
-      card.querySelector('.why').classList.remove('hidden');
-    });
-  });
-}
-function filterList(v){
-  v = v.toLowerCase();
-  document.querySelectorAll('#qlist .qcard').forEach(function(c){
-    c.style.display = c.getAttribute('data-stem').indexOf(v)>=0 ? '' : 'none';
-  });
+  startSubjectQuiz(subj);
 }
 function startFull(){
   var list = QS.slice().sort(byPaper);
