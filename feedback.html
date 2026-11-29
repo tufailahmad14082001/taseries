@@ -83,7 +83,10 @@
 #fb-again{min-height:48px;margin-top:16px;padding:0 24px;border-radius:999px;background:var(--teal);color:#fff;font-size:15px;font-weight:800;border:none;cursor:pointer}
 .fb-wall-head h2{font-size:20px;font-weight:800;margin:28px 0 4px}
 .fb-wall-head p{font-size:14px;color:var(--muted);line-height:1.55}
-.fb-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fb-tabs{display:flex;margin-top:16px;border-bottom:2px solid var(--border)}
+.fb-tab{flex:1;min-height:48px;padding:10px 6px;background:none;border:none;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.fb-tab.active{color:var(--teal-dark);border-bottom-color:var(--teal)}
+.fb-summary{font-size:13px;font-weight:700;color:var(--muted);margin-top:12px}
 .fb-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media(min-width:640px){.fb-grid{grid-template-columns:1fr 1fr}}
 .fb-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--teal);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(18,48,74,.06)}
@@ -101,6 +104,12 @@
 .hidden{display:none!important}
 </style>
 
+<div class="fb-tabs" role="tablist" aria-label="Feedback sections">
+  <button type="button" class="fb-tab active" id="fb-tabbtn-form" role="tab" aria-selected="true" aria-controls="fb-tab-form">Share your feedback</button>
+  <button type="button" class="fb-tab" id="fb-tabbtn-wall" role="tab" aria-selected="false" aria-controls="fb-tab-wall">Student feedback</button>
+</div>
+
+<div id="fb-tab-form" role="tabpanel" aria-labelledby="fb-tabbtn-form">
 <div class="fb-form-card" id="fb-form-card">
   <h2>Share your feedback</h2>
   <div class="fb-step"><span class="fb-step-n">1</span><label id="fb-topic-label">What is your feedback about?</label></div>
@@ -129,14 +138,17 @@
   <p>Your feedback is saved. We read every message.</p>
   <button id="fb-again" type="button">Send another</button>
 </div>
+</div>
 
+<div id="fb-tab-wall" class="hidden" role="tabpanel" aria-labelledby="fb-tabbtn-wall">
 <div class="fb-wall-head">
   <h2>What students said</h2>
   <p>Real feedback from students &mdash; and what happened to it.</p>
 </div>
-<div class="fb-filters" id="fb-filters" role="group" aria-label="Filter feedback by category"></div>
+<p class="fb-summary" id="fb-summary"></p>
 <div class="fb-grid" id="fb-grid"></div>
 <p class="fb-note">New feedback appears here after review. <a href="contact.html">Questions? Contact us</a>.</p>
+</div>
 
 </div></section></main>
 
@@ -162,13 +174,13 @@ var TOPICS = [
 var STAR_WORDS = ['', 'Poor', 'Not good', 'OK', 'Good', 'Excellent'];
 var STATUS_LABEL = { done: 'Completed', progress: 'In Progress', reviewed: 'Reviewed' };
 var WALL = [
-  { cat: 'Content correction', status: 'done', text: 'The answer to one MCQ in the study material appears to be incorrect.', meta: 'Anonymous \u00b7 KMU \u00b7 26 Nov 2026', resp: 'Thank you for reporting this. We reviewed and corrected the answer.' },
-  { cat: 'Technical issue', status: 'progress', text: 'One of the PDF links is not opening properly.', meta: 'A Nursing Student \u00b7 25 Nov 2026', resp: 'We have identified the issue and are working on a fix.' },
-  { cat: 'Feature request', status: 'reviewed', text: 'Please add more semester-wise practice tests.', meta: 'Anonymous \u00b7 24 Nov 2026', resp: 'Thank you for the suggestion. We have added it to our development list.' },
-  { cat: 'Missing resource', status: 'reviewed', text: 'Please add a complete Nursing section for BSN, Post-RN and LHV students, with NCLEX preparation, practice tests, and past papers.', meta: 'Saeed Ahmad \u00b7 Riphah Islamic International Medical College of Nursing \u00b7 27 Nov 2026', resp: 'Thank you. We have added it to our development list.' },
-  { cat: 'Missing resource', status: 'reviewed', text: 'Please add complete BSN study material as per the latest KMU syllabus, with notes, MCQs, past papers, and video lectures.', meta: 'Muhammad Talha \u00b7 25 Nov 2026', resp: 'Thank you. We have added it to our development list.' },
-  { cat: 'Feature request', status: 'reviewed', text: 'Please start online tests for BSN 6th semester, and guide about biostatistics MCQs.', meta: 'Laiba \u00b7 BSN 6th Semester \u00b7 22 Nov 2026', resp: 'Thank you. We have noted it.' },
-  { cat: 'Technical issue', status: 'progress', text: 'The website is showing an inappropriate ad, which is not right because female students use this site for study.', meta: 'Anonymous \u00b7 24 Nov 2026', resp: 'We have identified the issue and are working on a fix.' }
+  { d: '2026-11-26', cat: 'Content correction', status: 'done', text: 'The answer to one MCQ in the study material appears to be incorrect.', meta: 'Anonymous \u00b7 KMU \u00b7 26 Nov 2026', resp: 'Thank you for reporting this. We reviewed and corrected the answer.' },
+  { d: '2026-11-25', cat: 'Technical issue', status: 'progress', text: 'One of the PDF links is not opening properly.', meta: 'A Nursing Student \u00b7 25 Nov 2026', resp: 'We have identified the issue and are working on a fix.' },
+  { d: '2026-11-24', cat: 'Feature request', status: 'reviewed', text: 'Please add more semester-wise practice tests.', meta: 'Anonymous \u00b7 24 Nov 2026', resp: 'Thank you for the suggestion. We have added it to our development list.' },
+  { d: '2026-11-27', cat: 'Missing resource', status: 'reviewed', text: 'Please add a complete Nursing section for BSN, Post-RN and LHV students, with NCLEX preparation, practice tests, and past papers.', meta: 'Saeed Ahmad \u00b7 Riphah Islamic International Medical College of Nursing \u00b7 27 Nov 2026', resp: 'Thank you. We have added it to our development list.' },
+  { d: '2026-11-25', cat: 'Missing resource', status: 'reviewed', text: 'Please add complete BSN study material as per the latest KMU syllabus, with notes, MCQs, past papers, and video lectures.', meta: 'Muhammad Talha \u00b7 25 Nov 2026', resp: 'Thank you. We have added it to our development list.' },
+  { d: '2026-11-22', cat: 'Feature request', status: 'reviewed', text: 'Please start online tests for BSN 6th semester, and guide about biostatistics MCQs.', meta: 'Laiba \u00b7 BSN 6th Semester \u00b7 22 Nov 2026', resp: 'Thank you. We have noted it.' },
+  { d: '2026-11-24', cat: 'Technical issue', status: 'progress', text: 'The website is showing an inappropriate ad, which is not right because female students use this site for study.', meta: 'Anonymous \u00b7 24 Nov 2026', resp: 'We have identified the issue and are working on a fix.' }
 ];
 (function(){
   var MAX = 500;
@@ -282,39 +294,43 @@ var WALL = [
     sendBtn.disabled = false;
     sendBtn.textContent = 'Send feedback';
   });
-  /* Wall — grid cards, built from WALL. Filter by category. */
-  var filtersEl = document.getElementById('fb-filters');
+  /* Wall — newest first, in a grid you scroll. No auto-change, no filters. */
   var gridEl = document.getElementById('fb-grid');
-  var cats = [];
-  WALL.forEach(function(w){ if (cats.indexOf(w.cat) < 0) cats.push(w.cat); });
-  var activeCat = 'All';
+  var summaryEl = document.getElementById('fb-summary');
+  var wallTabBtn = document.getElementById('fb-tabbtn-wall');
   function renderWall(){
+    var sorted = WALL.slice().sort(function(a, b){ return b.d < a.d ? -1 : (b.d > a.d ? 1 : 0); });
+    var counts = { done: 0, progress: 0, reviewed: 0 };
     var html = '';
-    WALL.forEach(function(w){
-      if (activeCat !== 'All' && w.cat !== activeCat) return;
+    sorted.forEach(function(w){
+      counts[w.status] = (counts[w.status] || 0) + 1;
       html += '<div class="fb-card"><div class="fb-card-top"><span class="fb-cat">' + esc(w.cat) + '</span><span class="fb-status ' + esc(w.status) + '">' + esc(STATUS_LABEL[w.status] || w.status) + '</span></div>'
         + '<p class="fb-text">' + esc(w.text) + '</p>'
         + '<div class="fb-meta">' + esc(w.meta) + '</div>'
         + '<div class="fb-response"><b>TA SERIES RESPONSE</b><p>' + esc(w.resp) + '</p></div></div>';
     });
     gridEl.innerHTML = html;
+    summaryEl.textContent = WALL.length + ' feedback \u00b7 ' + counts.done + ' completed \u00b7 ' + counts.progress + ' in progress \u00b7 ' + counts.reviewed + ' reviewed';
+    wallTabBtn.textContent = 'Student feedback (' + WALL.length + ')';
   }
-  ['All'].concat(cats).forEach(function(c){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fb-chip';
-    b.textContent = c === 'All' ? 'All feedback' : c;
-    b.setAttribute('aria-pressed', c === 'All' ? 'true' : 'false');
-    b.addEventListener('click', function(){
-      activeCat = c;
-      var chips = filtersEl.querySelectorAll('.fb-chip');
-      for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-pressed', 'true');
-      renderWall();
-    });
-    filtersEl.appendChild(b);
-  });
   renderWall();
+  /* Tabs — the form and the wall are separate views. */
+  var formTab = document.getElementById('fb-tab-form');
+  var wallTab = document.getElementById('fb-tab-wall');
+  var formTabBtn = document.getElementById('fb-tabbtn-form');
+  function showTab(which){
+    var wall = which === 'wall';
+    formTab.classList.toggle('hidden', wall);
+    wallTab.classList.toggle('hidden', !wall);
+    formTabBtn.classList.toggle('active', !wall);
+    wallTabBtn.classList.toggle('active', wall);
+    formTabBtn.setAttribute('aria-selected', String(!wall));
+    wallTabBtn.setAttribute('aria-selected', String(wall));
+    try { history.replaceState(null, '', wall ? '#wall' : '#form'); } catch (e) {}
+  }
+  formTabBtn.addEventListener('click', function(){ showTab('form'); });
+  wallTabBtn.addEventListener('click', function(){ showTab('wall'); });
+  if (location.hash === '#wall') showTab('wall');
 })();
 </script>
 
