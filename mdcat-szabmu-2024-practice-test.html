@@ -124,6 +124,7 @@ function byPaper(a,b){return a.paper_q-b.paper_q;}
 function subjList(subj){return QS.filter(function(q){return q.subject===subj;}).sort(byPaper);}
 function showHome(){
   stopTimer();
+  exitFS();
   var b = best('full');
   var h = '<div class="page-head"><h1>'+esc(META.title)+'</h1>'
     + '<p>'+esc(META.uni_full)+' MDCAT '+META.year+' — '+META.total+' solved MCQs from the official key. Tap a subject to practise, or take the full paper with the real paper time.</p>'
@@ -158,8 +159,22 @@ function startSubjectQuiz(subj){
   var list = subjList(subj);
   startQuiz(list, SUBJ[subj]+' — '+list.length+' MCQs', 0, 'subj-'+subj);
 }
+function enterFS(){
+  try{
+    var el = document.documentElement;
+    if(el.requestFullscreen){ var p = el.requestFullscreen(); if(p && p.catch) p.catch(function(){}); }
+    else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  }catch(e){}
+}
+function exitFS(){
+  try{
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }catch(e){}
+}
 function startQuiz(list, title, seconds, mode){
   stopTimer();
+  enterFS();
   quiz = {list:list, idx:0, score:0, wrong:[], title:title, mode:mode, seconds:seconds, left:seconds};
   if(seconds>0){
     timerId = setInterval(function(){
@@ -205,9 +220,10 @@ function renderQuiz(){
       document.getElementById('why').classList.add('show');
       document.getElementById('nextbtn').classList.add('show');
       var scrollToNext = function(){
-        var n = document.getElementById('nextbtn');
+        var n = document.querySelector('#view .note');
         if(!n) return;
-        var y = n.getBoundingClientRect().top + window.scrollY - Math.max(16, (window.innerHeight - n.offsetHeight) / 2);
+        var y = n.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 12;
+        if(y < 0) y = 0;
         window.scrollTo(0, y);
       };
       setTimeout(scrollToNext, 300);
@@ -221,6 +237,7 @@ function nextQ(){
 }
 function renderResult(timeUp){
   stopTimer();
+  exitFS();
   var total = quiz.list.length, pct = total?Math.round(quiz.score/total*100):0;
   saveBest(quiz.mode, pct);
   // per-subject breakdown
