@@ -295,9 +295,9 @@ function p18_groupFiles(files) {
     path=location.hash.slice(1).split('/').map(decodeURIComponent).filter(Boolean);
   }
   render();
-  setInterval(function(){
+  var slidesTimer=setInterval(function(){
     var els=document.querySelectorAll('.slides-cd'), t=slidesCountdown();
-    if(Date.now()>=SLIDES_UNLOCK){ render(); return; }
+    if(Date.now()>=SLIDES_UNLOCK){ clearInterval(slidesTimer); render(); return; }
     els.forEach(function(el){ el.textContent=t; });
   },1000);
 (function(){
