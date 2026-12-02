@@ -437,6 +437,7 @@ function showRoot(fromPop){
 }
 
 function showHome(fromPop){
+  exitFS();
   stopQuiz();
   state.view='home'; state.paper=-1; state.term='';
   searchEl.value=''; clearBtn.classList.remove('show');
@@ -607,6 +608,7 @@ var TOPIC_QS = {};
   BOOK.combined.forEach(function(t){ TOPIC_QS[t.t] = (byStem[normStem(t.t)] || []).slice(); });
 })();
 function startChapterPractice(ci){
+  enterFS();
   var p = BOOK.papers[ci];
   if(!p) return;
   var list = ALLQ.filter(function(q){ return q.cid === p.id; });
@@ -616,6 +618,7 @@ function startChapterPractice(ci){
   streak = 0; state.view = 'quiz'; pushHomeState(); renderQuiz();
 }
 function startTopicPractice(name){
+  enterFS();
   var list = (TOPIC_QS[name] || []).slice();
   if(!list.length) return;
   if(qzTimerId){ clearInterval(qzTimerId); qzTimerId = null; }
@@ -623,6 +626,7 @@ function startTopicPractice(name){
   streak = 0; state.view = 'quiz'; pushHomeState(); renderQuiz();
 }
 function startBookmarksPractice(){
+  enterFS();
   var list = ALLQ.filter(function(q){ return !!bookmarks[q.cid+'-'+q.n]; });
   if(!list.length) return;
   if(qzTimerId){ clearInterval(qzTimerId); qzTimerId = null; }
@@ -664,6 +668,7 @@ function renderPaperPicker(){
   window.scrollTo(0,0);
 }
 function startPaperPractice(key){
+  enterFS();
   var groups = paperGroups();
   var g = null;
   groups.forEach(function(x){ if(x.key === key) g = x; });
@@ -673,6 +678,7 @@ function startPaperPractice(key){
   streak = 0; state.view = 'quiz'; pushHomeState(); renderQuiz();
 }
 function startReviewWrong(list){
+  enterFS();
   if(!list || !list.length) return;
   if(qzTimerId){ clearInterval(qzTimerId); qzTimerId = null; }
   quiz = {list:list.slice(), idx:0, score:0, title:'Review — Wrong Answers', mode:'review', bestKey:'review', setup:null, timeLimit:null, startTime:Date.now(), qStart:Date.now(), fast:0, wrong:[], answers:[], paperIndex:-1, reviewList:list.slice()};
@@ -785,6 +791,7 @@ function renderPaperSetup(keep){
   window.scrollTo(0,0);
 }
 function startMock(){
+  enterFS();
   var s = mockSetup;
   var pool = ANSWERABLE.filter(function(q){ return s.chapter === 'all' || q.cid === s.chapter; });
   var want = s.mode === 'real' ? 70 : s.mode === 'quick' ? 20 : 'all';
@@ -795,7 +802,20 @@ function startMock(){
   pushHomeState();
   renderQuiz();
 }
-function exitQuiz(){ stopQuiz(); showHome(); }
+function enterFS(){
+  try{
+    var el = document.documentElement;
+    if(el.requestFullscreen){ var p = el.requestFullscreen(); if(p && p.catch) p.catch(function(){}); }
+    else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  }catch(e){}
+}
+function exitFS(){
+  try{
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }catch(e){}
+}
+function exitQuiz(){ exitFS(); stopQuiz(); showHome(); }
 function renderQuiz(){
   if(qzTimerId){ clearInterval(qzTimerId); qzTimerId = null; }
   state.view = 'quiz';
@@ -893,7 +913,7 @@ function qzAnswer(i, btn){
   if(bar) bar.style.width = Math.round((quiz.idx+1)/quiz.list.length*100) + '%';
   document.getElementById('qz-why').classList.add('show');
   document.getElementById('qz-next').classList.add('show');
-  setTimeout(function(){ var n = document.getElementById('qz-next'); if(n && n.scrollIntoView) n.scrollIntoView({block:'nearest'}); }, 300);
+  setTimeout(function(){ var n = document.getElementById('qz-next'); if(n && n.scrollIntoView) n.scrollIntoView({block:'nearest'}); window.scrollBy(0, 90); }, 300);
 }
 function qzNext(){
   if(!quiz) return;
@@ -902,6 +922,7 @@ function qzNext(){
   else renderQuiz();
 }
 function renderResult(timeUp){
+  exitFS();
   if(qzTimerId){ clearInterval(qzTimerId); qzTimerId = null; }
   state.view = 'result';
   var total = quiz.list.filter(function(q){ return !q.bad; }).length, pct = total ? Math.round(quiz.score/total*100) : 0;
@@ -1017,6 +1038,5 @@ try{ history.replaceState({view:'root', paper:-1}, ''); }catch(e){}
 showRoot(true);
 
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2dcdd020cefb4eb6bdc7d629314073d6","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
