@@ -35,4 +35,4 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://taseries.pages.dev/sitemap.xml
+Sitemap: https://taseries.com/sitemap.xml
