@@ -77,6 +77,11 @@ both the banner and the forms are 200% wide and slide by 50%. */
 .pf-google{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border-radius:999px;background:#fff;color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(18,48,74,.18);border:1.5px solid var(--border)}
 .g-mark{width:22px;height:22px;border-radius:50%;background:#4285F4;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
 .pf-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px}
+/* Signed-in view (small): avatar + name row. Shown only after /api/auth/me says signed in. */
+.pf-user{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.pf-user img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--teal-soft)}
+.pf-user h2{margin:0}
+.pf-user p{margin:4px 0 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -139,6 +144,20 @@ both the banner and the forms are 200% wide and slide by 50%. */
 </div>
 </div>
 
+<div id="pf-in" hidden>
+<div class="fz-white-card">
+<div class="pf-user">
+<img id="pf-avatar" alt="" width="72" height="72">
+<div>
+<h2 id="pf-name">Your profile</h2>
+<p id="pf-nick"></p>
+</div>
+</div>
+<p>Your scores and saved items will appear here.</p>
+<a class="pf-google" href="/api/auth/logout">Sign out</a>
+</div>
+</div>
+
 </div></div></section></main>
 
 <footer class="site-footer"><div class="site-footer-in">
@@ -178,6 +197,24 @@ both the banner and the forms are 200% wide and slide by 50%. */
   if(!box) return;
   if(toSignup) toSignup.addEventListener('click', function(){ box.classList.add('active');});
   if(toSignin) toSignin.addEventListener('click', function(){ box.classList.remove('active'); });
+})();
+</script>
+<script>
+/* Signed-in view: ask /api/auth/me who is signed in. If signed in, show the
+profile view and hide the login box. If not (or no server yet), keep the login box. */
+(function(){
+  var out=document.getElementById('pf-out'), inn=document.getElementById('pf-in');
+  if(!out||!inn) return;
+  fetch('/api/auth/me').then(function(r){ return r.ok ? r.json() : {signedIn:false}; }).then(function(d){
+    if(!d.signedIn) return;
+    out.hidden=true; inn.hidden=false;
+    var av=document.getElementById('pf-avatar');
+    if(av && d.avatar) av.src=d.avatar;
+    var nm=document.getElementById('pf-name');
+    if(nm) nm.textContent=d.name || d.nickname || 'Your profile';
+    var nk=document.getElementById('pf-nick');
+    if(nk) nk.textContent=d.nickname ? ('@'+d.nickname) : '';
+  }).catch(function(){ /* no server yet: keep the login box */ });
 })();
 </script>
 </body>
