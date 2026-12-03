@@ -26,21 +26,21 @@
 <meta property="og:image:height" content="1280">
 <meta property="og:image:alt" content="TA SERIES — open book with stethoscope">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176B67'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183d34'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <script src="app-mode.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /*---------- Sliding login box (Priority 16) ----------
 Two sides like the video: Sign In / Create Account, with a
 sliding sage-teal toggle panel. TA SERIES theme only: white box,
-sage-teal gradient toggle, ink text. Google sign-in only —
+pine toggle, ink text. Google sign-in only —
 no email/password fields. */
-.login-box{position:relative;overflow:hidden;background:#FFFDF8;border-radius:20px;box-shadow:var(--shadow);min-height:420px}
+.login-box{position:relative;overflow:hidden;background:#fffefa;border-radius:20px;box-shadow:var(--shadow);min-height:420px}
 .login-panels{display:contents}
-.login-panel{position:absolute;top:0;height:100%;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 24px;background:#FFFDF8;transition:transform .6s ease-in-out,opacity .6s ease-in-out}
+.login-panel{position:absolute;top:0;height:100%;width:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 24px;background:#fffefa;transition:transform .6s ease-in-out,opacity .6s ease-in-out}
 .login-panel h2{font-family:var(--font-display);font-size:24px;font-weight:400;color:var(--ink)}
 .login-sub{font-size:14px;color:var(--muted)}
 .login-panel .pf-google{width:100%;justify-content:center}
@@ -52,16 +52,16 @@ no email/password fields. */
 @keyframes loginMove{0%,49.99%{opacity:0;z-index:1}50%,100%{opacity:1;z-index:5}}
 .login-toggle-wrap{position:absolute;top:0;left:50%;width:50%;height:100%;overflow:hidden;transition:transform .6s ease-in-out;border-radius:120px 0 0 80px;z-index:100}
 .login-box.active .login-toggle-wrap{transform:translateX(-100%);border-radius:0 120px 80px 0}
-.login-toggle{position:absolute;left:-100%;width:200%;height:100%;background:linear-gradient(to right,#176B67,#124F4A);color:#FFFDF8;transition:transform .6s ease-in-out}
+.login-toggle{position:absolute;left:-100%;width:200%;height:100%;background:#183d34;color:#fffefa;transition:transform .6s ease-in-out}
 .login-box.active .login-toggle{transform:translateX(50%)}
 .login-toggle-side{position:absolute;top:0;width:50%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 28px;text-align:center;transition:transform .6s ease-in-out}
-.login-toggle-side h3{font-family:var(--font-display);font-size:24px;font-weight:400;color:#FFFDF8}
+.login-toggle-side h3{font-family:var(--font-display);font-size:24px;font-weight:400;color:#fffefa}
 .login-toggle-side p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.92)}
 .login-toggle-side.toggle-left{left:0;transform:translateX(-200%)}
 .login-box.active .login-toggle-side.toggle-left{transform:translateX(0)}
 .login-toggle-side.toggle-right{right:0;transform:translateX(0)}
 .login-box.active .login-toggle-side.toggle-right{transform:translateX(200%)}
-.login-toggle-btn{min-height:48px;padding:0 26px;border-radius:999px;background:transparent;border:2px solid #FFFDF8;color:#FFFDF8;font-size:15px;font-weight:800}
+.login-toggle-btn{min-height:48px;padding:0 26px;border-radius:999px;background:transparent;border:2px solid #fffefa;color:#fffefa;font-size:15px;font-weight:800}
 .login-toggle-btn:active{transform:scale(.98)}
 @media (max-width:640px){
 /* Mobile: the toggle panel becomes a compact banner on top,
@@ -77,8 +77,8 @@ both the banner and the forms are 200% wide and slide by 50%. */
 .login-panel{position:relative;width:50%;flex:none;height:auto;min-height:300px;transform:none!important;opacity:1!important;animation:none!important}
 }
 /* Google button look and small note (Box 2B helper CSS). */
-.pf-google{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;border-radius:999px;background:#FFFDF8;color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(24,45,61,.18);border:1.5px solid var(--border)}
-.g-mark{width:22px;height:22px;border-radius:50%;background:#4285F4;color:#FFFDF8;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+.pf-google{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;border-radius:999px;background:#fffefa;color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(32,42,39,.18);border:1.5px solid var(--border)}
+.g-mark{width:22px;height:22px;border-radius:50%;background:#4285F4;color:#fffefa;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
 .pf-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px}
 /* Signed-in view (small): avatar + name row. Shown only after /api/auth/me says signed in. */
 .pf-user{display:flex;align-items:center;gap:16px;margin-bottom:12px}
@@ -90,10 +90,10 @@ both the banner and the forms are 200% wide and slide by 50%. */
 <body>
 <header class="site-header">
   <div class="site-header-in">
-    <a class="brand" href="index.html"><span class="brand-name">TA <em>SERIES</em></span></a>
-    <a class="wa-top" href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-6.9 12L4 19.6l3.7-1A8 8 0 0 1 12 4zm-3.2 4.5c-.2 0-.5.1-.7.3-.3.4-.9 1-.9 2.1s.7 1.9 1 2.2c.2.2 1.6 2.4 3.9 3.3 1.9.8 2.3.6 2.7.6.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.6-.3l-1.4-.7c-.2-.1-.4-.1-.6.1l-.6.7c-.1.2-.3.2-.5.1-.5-.2-1.5-.7-2-1.4-.2-.3-.5-.7-.5-.9 0-.2.1-.4.2-.5l.5-.6c.1-.2.2-.3.1-.5l-.7-1.5c-.1-.3-.3-.3-.5-.3z"/></svg></a>
+    <a class="brand" href="index.html"><span class="brand-mark">T</span><span class="brand-name">TA <em>SERIES</em></span></a>
+    <a class="wa-top" href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener" aria-label="WhatsApp channel">↗</a>
     <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      MENU
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
@@ -165,11 +165,11 @@ both the banner and the forms are 200% wide and slide by 50%. */
 
 <footer class="site-footer"><div class="site-footer-in">
   <div class="foot-top">
-    <a class="brand" href="index.html"><span class="brand-name">TA <em>SERIES</em></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">T</span><span class="brand-name">TA <em>SERIES</em></span></a>
     <nav class="foot-links" aria-label="Footer"><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
     <div class="foot-social">
-      <a href="https://wa.me/923055959410" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg></a>
-      <a href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" aria-label="Join our WhatsApp Channel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24-1.68-3.2 2.4.4.54.8 1.08 1.2 1.61.96-.72 2.21-1.65 3.2-2.41zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4z"/></svg></a>
+      <a href="https://wa.me/923055959410" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">↗</a>
+      <a href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" aria-label="Join our WhatsApp Channel" target="_blank" rel="noopener">↗</a>
     </div>
   </div>
   <div class="foot-close">

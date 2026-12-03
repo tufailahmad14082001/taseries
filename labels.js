@@ -1,4 +1,4 @@
-/* TA SERIES — display labels and folder colours (handbook design).
+/* TA SERIES — display labels and folder colours (minimalist design).
    Display names only: the underlying file/folder names in tree.js
    and data.js are never renamed. Used by material.html (folder and
    file rows, breadcrumbs) and nursing-ethics-quiz.html (chapter
@@ -53,29 +53,29 @@
   };
 
   /* One colour family for all folders (handbook p.11 — solid flat
-     folders): every folder sage-teal; the Slides Book is ink.
+     folders): every folder pine; the Slides Book is ink.
      Subfolders keep the colour, one shade lighter. */
   var COLORS = {
-    "TA SERIES Slides Book": "#182D3D",
-    "Semester 1": "#176B67",
-    "Semester 2": "#176B67",
-    "Semester 3": "#176B67",
-    "Semester 4": "#176B67",
-    "Semester 5": "#176B67",
-    "Semester 6": "#176B67",
-    "Semester 7": "#176B67",
-    "Semester 8": "#176B67"
+    "TA SERIES Slides Book": "#202a27",
+    "Semester 1": "#183d34",
+    "Semester 2": "#183d34",
+    "Semester 3": "#183d34",
+    "Semester 4": "#183d34",
+    "Semester 5": "#183d34",
+    "Semester 6": "#183d34",
+    "Semester 7": "#183d34",
+    "Semester 8": "#183d34"
   };
   var LIGHTER = {
-    "TA SERIES Slides Book": "#3A5A6E",
-    "Semester 1": "#5DA69E",
-    "Semester 2": "#5DA69E",
-    "Semester 3": "#5DA69E",
-    "Semester 4": "#5DA69E",
-    "Semester 5": "#5DA69E",
-    "Semester 6": "#5DA69E",
-    "Semester 7": "#5DA69E",
-    "Semester 8": "#5DA69E"
+    "TA SERIES Slides Book": "#315b4f",
+    "Semester 1": "#315b4f",
+    "Semester 2": "#315b4f",
+    "Semester 3": "#315b4f",
+    "Semester 4": "#315b4f",
+    "Semester 5": "#315b4f",
+    "Semester 6": "#315b4f",
+    "Semester 7": "#315b4f",
+    "Semester 8": "#315b4f"
   };
   window.TA_FOLDER_COLORS = COLORS;
   window.taFolderColor = function (name, topName) {
@@ -87,6 +87,6 @@
     var m = /Semester\s*([1-8])/.exec(top || n);
     if (m) return LIGHTER["Semester " + m[1]];
     if (/slides book/i.test(top || n)) return LIGHTER["TA SERIES Slides Book"];
-    return "#176B67";
+    return "#183d34";
   };
 })();
