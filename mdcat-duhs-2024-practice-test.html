@@ -201,7 +201,7 @@ function renderQuiz(){
   var letters = ['A','B','C','D','E'];
   var h = '<div class="qtopbar"><button class="backbtn" onclick="showHome()">← Exit</button>'
     + (quiz.seconds>0 ? '<span class="timerpill" id="timer">'+fmtTime(quiz.left)+'</span>' : '')
-    + '<span class="scorepill">Score <b>'+quiz.score+' / '+quiz.idx+'</b></span></div>'
+    + '<span class="scorepill">Score <b id="qz-score">'+quiz.score+' / '+quiz.idx+'</b></span></div>'
     + '<div class="prog"><i style="width:'+Math.round(quiz.idx/quiz.list.length*100)+'%"></i></div>'
     + '<div class="qzcard"><span class="qztag">Q'+(quiz.idx+1)+' of '+quiz.list.length+' · '+esc(q.subject==='LOGICAL REASONING'?'Logical Reasoning':q.subject.charAt(0)+q.subject.slice(1).toLowerCase())+' · Paper Q'+q.paper_q+'</span>'
     + '<div class="qztext">'+esc(q.stem)+'</div><div class="qzopts" id="opts">';
@@ -227,6 +227,7 @@ function renderQuiz(){
       var ok = (picked===correctIdx);
       if(ok) quiz.score++;
       if(!ok) quiz.wrong.push({q:q, picked:picked});
+      var sc=document.getElementById('qz-score'); if(sc) sc.textContent=quiz.score+' / '+(quiz.idx+1);
       document.getElementById('why').classList.add('show');
       document.getElementById('nextbtn').classList.add('show');
       var scrollToNext = function(){
