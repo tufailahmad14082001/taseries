@@ -1,4 +1,4 @@
-/* TA SERIES — display labels and folder colours (teal design).
+/* TA SERIES — display labels and folder colours (handbook design).
    Display names only: the underlying file/folder names in tree.js
    and data.js are never renamed. Used by material.html (folder and
    file rows, breadcrumbs) and nursing-ethics-quiz.html (chapter
@@ -52,29 +52,30 @@
     return out;
   };
 
-  /* One folder colour per semester (spec section 3). Subfolders keep
-     the semester colour, one shade lighter. */
+  /* One colour family for all folders (handbook p.11 — solid flat
+     folders): every folder sage-teal; the Slides Book is ink.
+     Subfolders keep the colour, one shade lighter. */
   var COLORS = {
-    "TA SERIES Slides Book": "#E0A030",
-    "Semester 1": "#0E7C86",
-    "Semester 2": "#3C6FB0",
-    "Semester 3": "#7A5BB0",
-    "Semester 4": "#B5543C",
-    "Semester 5": "#3E8E5A",
-    "Semester 6": "#D08A2E",
-    "Semester 7": "#B04A6A",
-    "Semester 8": "#2F4B7A"
+    "TA SERIES Slides Book": "#182D3D",
+    "Semester 1": "#176B67",
+    "Semester 2": "#176B67",
+    "Semester 3": "#176B67",
+    "Semester 4": "#176B67",
+    "Semester 5": "#176B67",
+    "Semester 6": "#176B67",
+    "Semester 7": "#176B67",
+    "Semester 8": "#176B67"
   };
   var LIGHTER = {
-    "TA SERIES Slides Book": "#E8B95A",
-    "Semester 1": "#35A9B3",
-    "Semester 2": "#6B93C4",
-    "Semester 3": "#9A7FC4",
-    "Semester 4": "#C97A63",
-    "Semester 5": "#63AC7C",
-    "Semester 6": "#DEA654",
-    "Semester 7": "#C4748C",
-    "Semester 8": "#5A6E96"
+    "TA SERIES Slides Book": "#3A5A6E",
+    "Semester 1": "#5DA69E",
+    "Semester 2": "#5DA69E",
+    "Semester 3": "#5DA69E",
+    "Semester 4": "#5DA69E",
+    "Semester 5": "#5DA69E",
+    "Semester 6": "#5DA69E",
+    "Semester 7": "#5DA69E",
+    "Semester 8": "#5DA69E"
   };
   window.TA_FOLDER_COLORS = COLORS;
   window.taFolderColor = function (name, topName) {
@@ -86,6 +87,6 @@
     var m = /Semester\s*([1-8])/.exec(top || n);
     if (m) return LIGHTER["Semester " + m[1]];
     if (/slides book/i.test(top || n)) return LIGHTER["TA SERIES Slides Book"];
-    return "#0E7C86";
+    return "#176B67";
   };
 })();

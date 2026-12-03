@@ -12,19 +12,22 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://taseries.goatcounter.com https://www.google-analytics.com; connect-src 'self' https://taseries.goatcounter.com https://www.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://taseries.goatcounter.com https://www.google-analytics.com; connect-src 'self' https://taseries.goatcounter.com https://www.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Study Materials — TA SERIES Official</title>
 <meta name="description" content="BS Nursing study materials for all 8 semesters — notes, slides and books. 1,119 files, free.">
 <link rel="canonical" href="https://taseries.com/material">
 <meta property="og:url" content="https://taseries.com/material">
 <link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Locked folder (Slides Book under maintenance): matches site theme (teal), no blinking. */
-.row.locked{cursor:not-allowed;background:#EAF6F7;border:1.5px solid #0E7C86}
-.row.locked .maint-dot{width:10px;height:10px;border-radius:50%;background:#0E7C86;flex:none;display:inline-block;vertical-align:-1px;margin-right:6px}
+.row.locked{cursor:not-allowed;background:#E4EDEA;border:1.5px solid #176B67}
+.row.locked .maint-dot{width:10px;height:10px;border-radius:50%;background:#176B67;flex:none;display:inline-block;vertical-align:-1px;margin-right:6px}
 .btn-sm{min-height:36px;padding:8px 14px;font-size:13px;white-space:nowrap;flex:none}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E7C86'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23176B67'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETA%3C/text%3E%3C/svg%3E">
 <script src="tree.js?v=4"></script>
 <script src="labels.js"></script>
 <script src="app-mode.js"></script>
@@ -93,7 +96,7 @@
       upBtn=document.getElementById('up-btn'), countEl=document.getElementById('count'),
       q=document.getElementById('q'), path=[], shown=8;
   var label=window.taLabel||function(n){return String(n);};
-  var folderColor=window.taFolderColor||function(){return '#0E7C86';};
+  var folderColor=window.taFolderColor||function(){return '#176B67';};
   var FOLDER_SVG='<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 8a4 4 0 0 1 4-4h10l4 4h20a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="currentColor" opacity=".72"/><path d="M3 15a4 4 0 0 1 4-4h34a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M3 15a4 4 0 0 1 4-4h34a4 4 0 0 1 4 4v6H3z" fill="#fff" opacity=".28"/></svg>';
   var DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>';
   var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
