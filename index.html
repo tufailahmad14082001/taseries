@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://taseries.goatcounter.com; connect-src 'self' https://taseries.goatcounter.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>TA SERIES – Free BS Nursing Study Library</title>
-<meta name="description" content="TA SERIES – BS Nursing Study Resources. Study materials, solved past papers, practice tests, results and academic tools in one place. 1,083 study files, 171 results, 17 past-paper books.">
+<meta name="description" content="TA SERIES – BS Nursing Study Resources. Study materials, solved past papers, practice tests, results and academic tools in one place.">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="canonical" href="https://taseries.com/">
 <meta property="og:type" content="website">
@@ -116,7 +116,7 @@ p{margin:0}
 
 /* ---------- hero (light base, teal accent) ---------- */
 .hero{background:var(--base);color:var(--ink);position:relative;overflow:hidden}
-.hero-in{max-width:1080px;margin:0 auto;padding:48px 20px 40px;position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero-in{max-width:1080px;margin:0 auto;padding:48px 20px 40px;position:relative;display:block}
 .hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-dark)}
 .hero-kicker::before{content:"";width:24px;height:2px;background:var(--teal);border-radius:2px}
 .hero h1{font-family:var(--font-display);font-size:clamp(34px,6vw,52px);font-weight:400;letter-spacing:0;line-height:1.08;margin:16px 0 16px;max-width:640px;color:var(--ink)}
@@ -125,20 +125,12 @@ p{margin:0}
 .hero-cta:hover{transform:translateY(-1px);background:var(--teal-dark)}
 .hero-cta:active{transform:scale(.98)}
 .hero-cta svg{width:22px;height:22px}
-.hero-photo{margin:0}
-.hero-photo img{display:block;width:100%;height:auto;border-radius:14px;object-fit:cover;aspect-ratio:16/10;object-position:65% center;background:var(--teal-soft)}
 @media (max-width:640px){
   .hero-in{grid-template-columns:1fr;padding:32px 20px 24px;gap:20px}
   .hero h1{font-size:38px}
   .hero p{font-size:14px;line-height:1.5}
-  .hero-photo img{aspect-ratio:16/9}
 }
 
-/* ---------- slim stats strip ---------- */
-.strip{display:flex;justify-content:space-around;gap:12px;max-width:1080px;margin:8px auto 0;padding:16px 20px;border-radius:999px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-sm);font-size:13px;color:var(--muted);text-align:center;line-height:1.3}
-.strip b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
-@media (max-width:1120px){.strip{margin-left:20px;margin-right:20px}}
-@media (max-width:560px){.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-radius:18px}}
 
 /* ---------- rotating banner ---------- */
 .banner{max-width:1080px;margin:8px auto 0;position:relative}
@@ -535,7 +527,7 @@ p{margin:0}
 </header>
 
 <main>
-  <!-- Handbook hero: editorial split, study-desk photo -->
+  <!-- Hero: title + search only, no photo -->
   <section class="hero">
     <div class="hero-in">
       <div class="hero-copy">
@@ -550,11 +542,9 @@ p{margin:0}
       </div>
       <div id="home-results" aria-live="polite"></div>
       </div>
-      <figure class="hero-photo"><img src="assets/images/ta-series-hero-study-desk.webp" alt="Study desk with navy books and a stethoscope" width="1200" height="675" fetchpriority="high"></figure>
     </div>
   </section>
 
-  <div class="strip"><span><b data-count="1083">1,083</b> Study Files</span><span><b data-count="171">171</b> Results</span><span><b data-count="11322">11,322</b> Practice MCQs</span><span id="visitors-wrap" style="display:none"><b id="visitors">0</b>Visitors</span></div>
 
   <!-- Cards -->
   <section class="section"><div class="container">
@@ -562,7 +552,7 @@ p{margin:0}
       <a class="card card-h" href="material.html">
         <span class="tile teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4 7 3.5 9.5 4.5c1.2.5 2 .5 2.5.5s1.3 0 2.5-.5C17 3.5 20 4 22 5.5v13c-2-1.5-5-2-7.5-1-1.2.5-2 .5-2.5.5s-1.3 0-2.5-.5C7 16.5 4 17 2 18.5v-13z"/><path d="M12 5v13"/></svg></span>
         <span class="card-body"><h3>Study Materials</h3>
-        <span class="meta"><span id="meta-material">1,083 files</span> <span class="go">&rarr;</span></span></span>
+        <span class="meta"><span class="go">&rarr;</span></span></span>
       </a>
       <a class="card card-h" href="examination.html">
         <span class="tile teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>
@@ -582,7 +572,7 @@ p{margin:0}
       <a class="card card-h" href="mega.html">
         <span class="tile pdf"><b style="font-size:13px">PDF</b></span>
         <span class="card-body"><h3><span class="t-full">Solved Past Paper Books</span><span class="t-short">Solved Papers</span></h3>
-        <span class="meta"><span id="meta-mega">17 books</span> <span class="go">&rarr;</span></span></span>
+        <span class="meta"><span class="go">&rarr;</span></span></span>
       </a>
       <a class="card card-h" href="nursing-entrance.html">
         <span class="tile gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
@@ -808,26 +798,12 @@ const MEGA = [{"name": "Nursing Ethics Past Papers Book by TA Series.pdf", "size
 <script>
 (function(){
   "use strict";
-  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
-  /* Card counts also come from the data, never typed here. */
-  set("meta-material",(typeof MATERIAL!=="undefined"?MATERIAL.length:0).toLocaleString("en-US")+" files");
-  if(typeof MATERIAL!=="undefined"){var slides=0;MATERIAL.forEach(function(m){if(m.cat==="TA SERIES Slides Book")slides++;});set("meta-slides",slides.toLocaleString("en-US")+" files");}
-  set("meta-mega",(typeof MEGA!=="undefined"?MEGA.length:0).toLocaleString("en-US")+" books");
-})();
-</script>
-<script>
-(function(){
-  "use strict";
   /* Home search: searches study material, results and publications together
      (from data.js) — the same search the live home had before v2. */
   var q = document.getElementById('home-q');
   var box = document.getElementById('home-results');
   var go = document.getElementById('home-go');
   if(!q || !box) return;
-  var totalFiles = (typeof RESULTS !== 'undefined' ? RESULTS.length : 0)
-    + (typeof MATERIAL !== 'undefined' ? MATERIAL.length : 0)
-    + (typeof MEGA !== 'undefined' ? MEGA.length : 0);
-  q.placeholder = 'Search ' + totalFiles.toLocaleString('en-US') + '+ files\u2026';
   function cleanName(name){ return String(name).replace(/\.(pdf|docx|pptx|ppt|zip|xlsx?|mp4)$/i,""); }
   function semWord(n){ return n + (n===1?"st":n===2?"nd":n===3?"rd":"th"); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1044,37 +1020,6 @@ const MEGA = [{"name": "Nursing Ethics Past Papers Book by TA Series.pdf", "size
       open(footLink);
     });
   }
-})();
-</script>
-<script>
-(function(){
-  /* Stats count-up: 0 to the real number on page load */
-  var els=document.querySelectorAll('.strip b[data-count]');
-  els.forEach(function(el){
-    var target=parseInt(el.getAttribute('data-count'),10), start=null, dur=1200;
-    el.textContent='0';
-    function step(ts){
-      if(!start) start=ts;
-      var p=Math.min((ts-start)/dur,1), v=Math.round(target*(1-Math.pow(1-p,3)));
-      el.textContent=v.toLocaleString('en-US');
-      if(p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
-})();
-/* Visitors: fetch the live total from GoatCounter (cached 1 hour) and count it up like the other numbers */
-(function(){
-  var wrap=document.getElementById('visitors-wrap'), el=document.getElementById('visitors');
-  if(!wrap||!el) return;
-  fetch('/api/visitors').then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); }).then(function(d){
-    var total=d && typeof d.total==='number' ? d.total : 0;
-    if(total<=0) return;
-    wrap.style.display='';
-    var start=null, dur=1200;
-    el.textContent='0';
-    function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/dur,1), v=Math.round(total*(1-Math.pow(1-p,3))); el.textContent=v.toLocaleString('en-US'); if(p<1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-  }).catch(function(){ /* keep the Visitors item hidden if the count cannot be read */ });
 })();
 </script>
 <script data-goatcounter="https://taseries.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
