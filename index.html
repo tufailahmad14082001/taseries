@@ -908,6 +908,87 @@
   [data-page="test-results"] .big-score{font-family:Manrope,Arial,sans-serif}
   @media (prefers-reduced-motion: reduce){.ta-grad,.ta-hero-sub,[data-page="home"] .rows .row,[data-page="home"] .row-num,[data-page="home"] .row .arrow,.ta-dl::after{animation:none !important}}
 
+
+  /* ===== ALL FINAL PICKS 2026-12-13 (demo only) =====
+     GPA 3, CGPA 3, PDF 5 Report Card; Flash Cards live; Medical 3;
+     22.3 skeleton, 23.16 toast, 24.2 fade, 25.1 fade-up, 26 existing top;
+     5.4 stagger, 6.5 skeleton, 8.7 glow, 9.1 file card, 10 cover simple. */
+  /* 24.2 Fade In page change */
+  .page.active{animation:taPageFade .35s ease both}
+  @keyframes taPageFade{from{opacity:0}to{opacity:1}}
+  /* 25.1 Fade Up Cards scroll reveal */
+  .ta-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .ta-reveal.ta-in{opacity:1;transform:none}
+  /* 8.7 Search focus glow ring */
+  .search-field:focus-within,input[type="search"]:focus{border-color:#49651E !important;box-shadow:0 0 0 3px #C5E86C,0 0 14px rgba(197,232,108,.75);outline:none}
+  /* 22.3 + 6.5 Skeleton Shimmer Bars */
+  .ta-skel{padding:16px var(--gutter)}
+  .ta-skel i{display:block;height:16px;border-radius:8px;margin:0 0 12px;background:linear-gradient(90deg,#E9ECE2 25%,#F7F8F2 50%,#E9ECE2 75%);background-size:200% 100%;animation:taSkel 1.2s linear infinite}
+  .ta-skel i:nth-child(2){width:82%}.ta-skel i:nth-child(3){width:64%}
+  @keyframes taSkel{to{background-position:-200% 0}}
+  /* 23.16 Info toast slides down */
+  #ta-toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-140%);z-index:120;background:#171A17;color:#fff;border-left:5px solid #C5E86C;border-radius:10px;padding:12px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 28px rgba(23,26,23,.25);transition:transform .35s ease;max-width:92vw;text-align:center}
+  #ta-toast.show{transform:translate(-50%,0)}
+  /* 5.4 Entrance Exam cards stagger in */
+  .ta-entrance-cards{display:grid;gap:10px;margin-top:14px}
+  .ta-entrance-card{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #E5E7E0;border-left:5px solid #C5E86C;border-radius:12px;padding:14px;color:#171A17;text-decoration:none;font-weight:800;animation:taStagger .55s ease both}
+  .ta-entrance-card:nth-child(2){animation-delay:.14s}
+  .ta-entrance-card span{color:#49651E}
+  [data-page="entrance-exam"] .row,[data-page="mdcat"] .urow{animation:taStagger .55s ease both}
+  [data-page="entrance-exam"] .row:nth-child(2),[data-page="mdcat"] .urow:nth-of-type(3){animation-delay:.12s}
+  @keyframes taStagger{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* Latest Resources */
+  .ta-latest{padding:24px var(--gutter) 0}
+  .ta-latest-item{display:block;background:#fff;border:1px solid #E5E7E0;border-radius:12px;padding:14px;margin-top:10px;color:#171A17;text-decoration:none}
+  .ta-latest-item b{display:block}.ta-latest-item span{color:#62675F;font-size:13px}
+  /* 9.1 File card list, big cover left; 10 cover simple no animation */
+  [data-page="study-library"] .card{display:grid;grid-template-columns:92px 1fr;gap:14px;background:#fff;border:1px solid #E5E7E0;border-radius:14px;padding:14px;margin:0 0 12px}
+  .ta-cover{width:92px;min-height:124px;border-radius:8px;background:linear-gradient(160deg,#49651E,#2F4712);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px;animation:none !important;transition:none !important}
+  .ta-cover b{font-family:Manrope,Arial,sans-serif;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+  .ta-cover span{color:#C5E86C;font-size:11px;font-weight:800;letter-spacing:.08em}
+  .ta-file-main{min-width:0}.ta-file-main h3{font-size:16px;line-height:1.35}
+  .ta-file-main h3 a{color:#171A17;text-decoration:none}
+  .ta-by{color:#49651E;font-weight:700;font-size:13px;margin:4px 0}
+  .ta-file-meta{color:#62675F;font-size:13px;line-height:1.5}
+  .ta-progress{height:6px;background:#E5E7E0;border-radius:99px;margin:10px 0 4px;overflow:hidden}
+  .ta-progress i{display:block;height:100%;background:#8FBF3F}
+  .ta-progress-label{font-size:12px;color:#62675F}
+  .ta-file-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .ta-file-actions .btn-primary,.ta-file-actions .btn-secondary{height:44px;padding:0 16px}
+  .ta-file-star{width:44px;height:44px;border:1px solid #E5E7E0;background:#fff;border-radius:10px;font-size:20px;color:#9AA08F;cursor:pointer}
+  .ta-file-star.on{color:#49651E;border-color:#C5E86C;background:#EFF3E8}
+  /* GPA 3 Recommended + CGPA 3 Recommended */
+  [data-page="gpa-calculator"] .panel{background:#fff;border:1px solid #E5E7E0;border-top:5px solid #C5E86C;border-radius:14px;padding:16px;margin:16px var(--gutter) 0}
+  [data-page="gpa-calculator"] .subj{border-bottom:1px solid #E5E7E0;padding:12px 0}
+  [data-page="gpa-calculator"] .subj .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  [data-page="gpa-calculator"] .subj .top span{font-size:11px;color:#62675F;white-space:nowrap}
+  [data-page="gpa-calculator"] .inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  [data-page="gpa-calculator"] .inputs.single{grid-template-columns:1fr}
+  [data-page="gpa-calculator"] .box{display:flex;justify-content:flex-end}
+  [data-page="gpa-calculator"] input[type="number"]{width:112px;max-width:100%;height:44px;text-align:right;border:1px solid #D8DCD0;border-radius:9px;padding:0 10px;font:inherit;font-weight:700;background:#FAFAF6}
+  [data-page="gpa-calculator"] [data-pill]{display:none !important} /* grade only at end */
+  [data-page="gpa-calculator"] .cgpa-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid #E5E7E0}
+  [data-page="gpa-calculator"] .cgpa-row input{width:86px}
+  [data-page="gpa-calculator"] .cgpa-row .fld:last-child input{width:64px;font-size:13px;color:#62675F}
+  [data-page="gpa-calculator"] .result{display:flex;align-items:center;gap:14px;background:#EFF3E8;border:1px solid #DCE8C8;border-radius:12px;padding:12px 14px;margin:14px var(--gutter) 0}
+  [data-page="gpa-calculator"] .result .big{font-family:Manrope,Arial,sans-serif;font-size:32px;font-weight:800;color:#49651E;line-height:1}
+  [data-page="gpa-calculator"] .result .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:#49651E}
+  [data-page="gpa-calculator"] .result p{font-size:13px;color:#62675F;line-height:1.4}
+  [data-page="gpa-calculator"] .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px var(--gutter) 0}
+  [data-page="gpa-calculator"] .btn-row .btn-primary,[data-page="gpa-calculator"] .btn-row .btn-secondary{height:44px;min-height:44px;padding:0 16px;font-size:14px}
+  .ta-loading{opacity:.75;pointer-events:none}
+  .ta-spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(23,26,23,.25);border-top-color:#49651E;border-radius:50%;margin-right:8px;vertical-align:-3px;animation:taSpin .7s linear infinite}
+  @keyframes taSpin{to{transform:rotate(360deg)}}
+  /* Flash Cards exactly like live + Medical 3 Recommended + Nursing theme only */
+  .ta-live-page{padding:24px var(--gutter) 0}
+  .ta-live-page h1{font-size:28px;margin:8px 0}
+  .ta-subject-card{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;border:1px solid #E5E7E0;border-left:5px solid #C5E86C;border-radius:14px;padding:16px;margin-top:12px;color:#171A17;text-decoration:none}
+  .ta-subject-card b{font-size:17px}.ta-subject-card span{display:block;color:#62675F;font-size:13px;margin-top:3px}
+  .ta-live-badge{background:#EFF3E8;color:#49651E;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+  [data-page="mdcat"] .urow,[data-page="nursing-entrance"] .urow{background:#fff;border:1px solid #E5E7E0;border-left:5px solid #C5E86C;border-radius:14px;padding:14px;margin:10px var(--gutter)}
+  [data-page="mdcat"] .tile,[data-page="nursing-entrance"] .tile{background:#49651E;color:#fff;border-radius:10px}
+  @media (prefers-reduced-motion: reduce){.page.active,.ta-entrance-card,[data-page="entrance-exam"] .row,[data-page="mdcat"] .urow,.ta-skel i,.ta-spinner{animation:none !important}.ta-reveal{opacity:1;transform:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -922,9 +1003,10 @@
       <a href="#/study-library"><span class="m-num">02</span>Study Library<span class="m-arrow">&rarr;</span></a>
       <a href="#/practice-tests"><span class="m-num">03</span>Practice Tests<span class="m-arrow">&rarr;</span></a>
       <a href="#/academic-tools"><span class="m-num">04</span>Examination<span class="m-arrow">&rarr;</span></a>
-      <a href="#/entrance-exam"><span class="m-num">05</span>Entrance Exam Preparation<span class="m-arrow">&rarr;</span></a>
-      <a href="#/about"><span class="m-num">06</span>About<span class="m-arrow">&rarr;</span></a>
-      <a href="#/contact"><span class="m-num">07</span>Contact<span class="m-arrow">&rarr;</span></a>
+      <a href="#/flash-cards"><span class="m-num">05</span>Flash Cards<span class="m-arrow">&rarr;</span></a>
+      <a href="#/entrance-exam"><span class="m-num">06</span>Entrance Exam Preparation<span class="m-arrow">&rarr;</span></a>
+      <a href="#/about"><span class="m-num">07</span>About<span class="m-arrow">&rarr;</span></a>
+      <a href="#/contact"><span class="m-num">08</span>Contact<span class="m-arrow">&rarr;</span></a>
     </nav>
   </header>
 
@@ -970,14 +1052,33 @@
         </span>
         <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></span>
       </a>
+      <a class="row" href="#/flash-cards">
+        <span class="row-num">04</span>
+        <span class="row-text">
+          <h3>Flash Cards</h3>
+          <p>Quick revision cards — tap a subject to start.</p>
+        </span>
+        <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></span>
+      </a>
     </div>
   </section>
 
   <div class="entrance">
     <h3>Entrance Exam Preparation</h3>
     <p>MDCAT and Nursing Entrance Test resources.</p>
-    <a class="btn-primary" href="#/entrance-exam">Explore Resources</a>
+    <div class="ta-entrance-cards">
+      <a class="ta-entrance-card" href="#/mdcat">Medical &amp; Dental Entry Tests <span>&rarr;</span></a>
+      <a class="ta-entrance-card" href="#/nursing-entrance">Nursing Entrance Tests <span>&rarr;</span></a>
+    </div>
   </div>
+
+  <section class="ta-latest" data-latest-resources>
+    <h2>Latest Resources</h2>
+    <div class="ta-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+    <a class="ta-latest-item" href="#/study-library" hidden><b>FON CHAPTER 1 by TA SERIES</b><span>Fundamental of Nursing &middot; PDF &middot; 1.2 MB</span></a>
+    <a class="ta-latest-item" href="#/study-library" hidden><b>A &amp; P Ch#01 McQs By Husain.Z</b><span>Anatomy and Physiology &middot; PDF &middot; 1.9 MB</span></a>
+    <a class="ta-latest-item" href="#/study-library" hidden><b>CHN by Mr.Amjad Baig</b><span>CHN I &middot; PDF &middot; 12 MB</span></a>
+  </section>
 
   <section class="about">
     <h2>About TA SERIES</h2>
@@ -1523,8 +1624,9 @@
     </div>
   </div>
   <div class="btn-row">
-    <button class="btn-primary" type="button" data-action="calculate-semester">Calculate</button>
+    <button class="btn-primary" type="button" data-action="calculate-semester">Calculate GPA</button>
     <button class="btn-secondary" type="button" data-action="reset-semester">Reset</button>
+    <button class="btn-secondary" type="button" data-pdf-result="gpa">Get Result in PDF</button>
   </div>
   <p class="form-error" data-role="semester-error" aria-live="polite">Enter marks between 0 and 100. A mark outside 0&ndash;100 is not counted.</p>
   <div class="result" data-role="semester-result">
@@ -1566,7 +1668,8 @@
     <p data-role="cgpa-result-detail">2 semesters counted &middot; 33 of 135 credit hours &middot; worked from the example above.</p>
   </div>
   <div class="btn-row">
-    <button class="btn-secondary btn-block" type="button" data-action="clear-cgpa">Clear CGPA</button>
+    <button class="btn-secondary" type="button" data-action="clear-cgpa">Clear CGPA</button>
+    <button class="btn-primary" type="button" data-pdf-result="cgpa">Get Result in PDF</button>
   </div>
   <div class="panel">
     <h2>Grading Scale</h2>
@@ -1633,6 +1736,24 @@
   </div>
 </section>
 
+
+<section class="page" data-page="flash-cards">
+  <div class="ta-live-page">
+    <div class="eyebrow">TA SERIES</div>
+    <h1>Flash Cards</h1>
+    <p>Quick revision cards — tap a subject to start.</p>
+    <h2 style="margin-top:24px">Subjects</h2>
+    <a class="ta-subject-card" href="https://taseries.com/flashcards" target="_blank" rel="noopener">
+      <span><b>Pharmacology II</b><span>485 cards &middot; 21 chapters</span></span>
+      <span class="ta-live-badge">Live &rsaquo;</span>
+    </a>
+    <div class="ta-subject-card" aria-disabled="true">
+      <span><b>More subjects</b><span>Coming soon</span></span>
+      <span class="ta-live-badge">Coming Soon &rsaquo;</span>
+    </div>
+  </div>
+</section>
+
 <section class="page" data-page="entrance-exam">
 
   <div class="page-head">
@@ -1668,7 +1789,7 @@
 
   <div class="page-head">
     <div class="eyebrow">ENTRANCE EXAM PREPARATION</div>
-    <h1>MDCAT</h1>
+    <h1>Medical &amp; Dental Entry Tests</h1>
     <p>Medical &amp; Dental Entry Tests &mdash; MDCAT and university entry test preparation for MBBS and BDS across Pakistan.</p>
     <p class="count"><span>25 papers &middot; 4,586 MCQs</span> &middot; official keys only</p>
   </div>
@@ -2316,16 +2437,22 @@ window.TA_PAGES = window.TA_PAGES || {};
     var meta1 = r.k === 'r'
       ? 'Region: <b>' + esc(r.r) + '</b> &middot; Batch: <b>' + esc(r.b) + '</b>'
       : 'Subject: <b>' + esc(r.j || 'Not listed') + '</b>';
-    var size = r.s ? '<b>' + esc(r.s) + '</b>' : '<b>Not listed</b>';
-    var meta2 = 'Semester: <b>' + esc(semLabel(r)) + '</b> &middot; Format: <b>' + esc(r.f) + '</b> &middot; Size: ' + size;
-    return '<article class="card">' +
-      '<div class="type-tag">' + esc(tagOf(r)) + '</div>' +
+    var size = r.s ? esc(r.s) : 'Not listed';
+    var starred = false, progress = 0;
+    try { starred = !!localStorage.getItem('ta-star-' + idx); progress = parseInt(localStorage.getItem('ta-file-progress-' + idx) || '0', 10) || 0; } catch (e) {}
+    return '<article class="card ta-file-card">' +
+      '<div class="ta-cover" aria-hidden="true"><span>' + esc(tagOf(r)) + '</span><b>' + esc(r.j || r.y || 'TA SERIES') + '</b><span>TA SERIES</span></div>' +
+      '<div class="ta-file-main">' +
       '<h3><a href="#/resource-detail" data-resource="' + idx + '">' + esc(r.t) + '</a></h3>' +
-      '<div class="meta">' + meta1 + '<br>' + meta2 + '</div>' +
-      '<div class="card-actions">' +
-      '<button class="btn-primary" type="button" data-view="' + idx + '">View</button>' +
-      '<a class="btn-secondary" href="' + esc(driveDownloadUrl(r.u)) + '" target="_blank" rel="noopener">Download</a>' +
-      '</div></article>';
+      '<div class="ta-by">By: Tufail Ahmad</div>' +
+      '<div class="ta-file-meta">' + meta1 + '<br>' + esc(r.f || 'PDF') + ' &middot; ' + size + ' &middot; ' + esc(semLabel(r)) + '</div>' +
+      '<div class="ta-progress"><i style="width:' + progress + '%"></i></div>' +
+      '<div class="ta-progress-label">' + progress + '%</div>' +
+      '<div class="ta-file-actions">' +
+      '<button class="btn-primary" type="button" data-view="' + idx + '">Open</button>' +
+      '<a class="btn-secondary ta-dl" href="' + esc(driveDownloadUrl(r.u)) + '" target="_blank" rel="noopener">Download</a>' +
+      '<button class="ta-file-star' + (starred ? ' on' : '') + '" type="button" data-star="' + idx + '" aria-label="Save file">' + (starred ? '\u2605' : '\u2606') + '</button>' +
+      '</div></div></article>';
   }
   function matchesFilters(r, st) {
     if (st.sem && semList(r).indexOf(st.sem) === -1) return false;
@@ -3646,8 +3773,8 @@ window.TA_PAGES = window.TA_PAGES || {};
 
 (function () {
   "use strict";
-  var TITLES = {"home": "TA SERIES — Making Nursing Simple", "study-library": "Study Library — TA SERIES", "resource-detail": "Resource — TA SERIES", "practice-tests": "Practice Tests — TA SERIES", "test-interface": "Practice Test — TA SERIES", "test-results": "Test Results — TA SERIES", "academic-tools": "Examination — TA SERIES", "examination-results": "Examination Results — TA SERIES", "gpa-calculator": "GPA & CGPA Calculator — TA SERIES", "transcript-tools": "Transcript — TA SERIES", "entrance-exam": "Entrance Exam Preparation — TA SERIES", "mdcat": "MDCAT — TA SERIES", "nursing-entrance": "Nursing Entrance Tests — TA SERIES", "about": "About TA SERIES", "contact": "Contact — TA SERIES", "feedback": "Feedback — TA SERIES", "privacy-policy": "Privacy Policy — TA SERIES", "terms-of-use": "Terms of Use — TA SERIES", "file-viewer": "File Viewer — TA SERIES"};
-  var PAGES = ["home", "study-library", "resource-detail", "practice-tests", "test-interface", "test-results", "academic-tools", "examination-results", "gpa-calculator", "transcript-tools", "entrance-exam", "mdcat", "nursing-entrance", "about", "contact", "feedback", "privacy-policy", "terms-of-use", "file-viewer"];
+  var TITLES = {"home": "TA SERIES — Making Nursing Simple", "study-library": "Study Library — TA SERIES", "resource-detail": "Resource — TA SERIES", "practice-tests": "Practice Tests — TA SERIES", "test-interface": "Practice Test — TA SERIES", "test-results": "Test Results — TA SERIES", "academic-tools": "Examination — TA SERIES", "examination-results": "Examination Results — TA SERIES", "gpa-calculator": "GPA & CGPA Calculator — TA SERIES", "transcript-tools": "Transcript — TA SERIES", "flash-cards": "Flash Cards — TA SERIES", "entrance-exam": "Entrance Exam Preparation — TA SERIES", "mdcat": "Medical & Dental Entry Tests — TA SERIES", "nursing-entrance": "Nursing Entrance Tests — TA SERIES", "about": "About TA SERIES", "contact": "Contact — TA SERIES", "feedback": "Feedback — TA SERIES", "privacy-policy": "Privacy Policy — TA SERIES", "terms-of-use": "Terms of Use — TA SERIES", "file-viewer": "File Viewer — TA SERIES"};
+  var PAGES = ["home", "study-library", "resource-detail", "practice-tests", "test-interface", "test-results", "academic-tools", "examination-results", "gpa-calculator", "transcript-tools", "flash-cards", "entrance-exam", "mdcat", "nursing-entrance", "about", "contact", "feedback", "privacy-policy", "terms-of-use", "file-viewer"];
   var current = null;
   var menu = document.getElementById("ta-menu");
   var menuBtn = document.getElementById("ta-menu-btn");
@@ -3809,6 +3936,71 @@ setInterval(function(){
   }
 },1000);
 syncProgress();
+})();
+</script>
+
+
+<script>
+/* ALL FINAL PICKS behaviour (demo only) */
+(function(){
+"use strict";
+function toast(msg){var t=document.getElementById('ta-toast');if(!t){t=document.createElement('div');t.id='ta-toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=msg;t.classList.remove('show');void t.offsetWidth;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2600);}
+window.taToast=toast;
+/* 22.3 skeleton on page change */
+function skeleton(){var page=document.querySelector('.page.active');if(!page||page.querySelector('.ta-skel'))return;var d=document.createElement('div');d.className='ta-skel';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i>';page.insertBefore(d,page.firstChild);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},420);}
+window.addEventListener('hashchange',function(){setTimeout(skeleton,30);});
+/* 25.1 fade-up reveal */
+function reveal(){var els=document.querySelectorAll('.card,.urow,.test,.ta-subject-card,.ta-latest-item');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('ta-in');});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ta-in');io.unobserve(e.target);}});},{threshold:.08});els.forEach(function(e){if(!e.classList.contains('ta-reveal')){e.classList.add('ta-reveal');io.observe(e);}});}
+reveal();window.addEventListener('hashchange',function(){setTimeout(reveal,80);});
+setInterval(reveal,1600);
+/* 6.5 Latest Resources skeleton then real items */
+var latest=document.querySelector('[data-latest-resources]');
+if(latest){setTimeout(function(){latest.querySelectorAll('.ta-latest-item').forEach(function(e){e.hidden=false;});var sk=latest.querySelector('.ta-skel');if(sk)sk.remove();reveal();},900);}
+/* star + toast + loading buttons */
+document.addEventListener('click',function(e){
+ var star=e.target.closest?e.target.closest('.ta-file-star'):null;
+ if(star){star.classList.toggle('on');star.textContent=star.classList.contains('on')?'\u2605':'\u2606';try{localStorage.setItem('ta-star-'+star.dataset.star,star.classList.contains('on')?'1':'');}catch(x){}toast(star.classList.contains('on')?'Saved to favourites':'Removed from favourites');return;}
+ var btn=e.target.closest?e.target.closest('button,a.btn-primary,a.btn-secondary'):null;
+ if(btn&&/download/i.test(btn.textContent||''))toast('Download started');
+ if(btn&&btn.dataset&&btn.dataset.action&&/calculate|reset|clear/.test(btn.dataset.action)){
+   var old=btn.innerHTML;btn.classList.add('ta-loading');btn.innerHTML='<span class="ta-spinner"></span>'+(/reset|clear/.test(btn.dataset.action)?'Resetting...':'Calculating...');
+   setTimeout(function(){btn.innerHTML=old;btn.classList.remove('ta-loading');toast(/reset|clear/.test(btn.dataset.action)?'Reset done':'Result ready');},650);
+ }
+});
+/* PDF 5 Report Card: real PDF download matching design */
+function pdfEsc(x){return String(x).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+function makePdf(title,result,detail){
+ var lines=['TA SERIES  |  '+title,'BS Nursing Resources  |  Examination  |  GPA & CGPA Calculator','',title+': '+result,detail,'','Generated: '+new Date().toLocaleDateString('en-GB'),'TA SERIES - Making Nursing Simple. Empowering Future Nurses.'];
+ var content='BT /F1 20 Tf 48 790 Td ('+pdfEsc(lines[0])+') Tj ET\n';
+ content+='0.29 0.40 0.12 rg 48 772 499 4 re f 0 0 0 rg\n';
+ content+='BT /F1 11 Tf 48 748 Td ('+pdfEsc(lines[1])+') Tj ET\n';
+ content+='BT /F1 26 Tf 48 700 Td ('+pdfEsc(lines[3])+') Tj ET\n';
+ content+='BT /F1 12 Tf 48 668 Td ('+pdfEsc(lines[4].slice(0,92))+') Tj ET\n';
+ content+='BT /F1 11 Tf 48 620 Td ('+pdfEsc(lines[6])+') Tj ET\n';
+ content+='BT /F1 11 Tf 48 596 Td ('+pdfEsc(lines[7])+') Tj ET\n';
+ var objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream'];
+ var pdf='%PDF-1.4\n',off=[0];
+ objs.forEach(function(o,i){off.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+ var xref=pdf.length;pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ for(var i=1;i<=objs.length;i++)pdf+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+='trailer << /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ return new Blob([pdf],{type:'application/pdf'});
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-pdf-result]'):null;if(!b)return;
+ var kind=b.dataset.pdfResult,sec=document.querySelector('[data-page="gpa-calculator"]');
+ var val=sec.querySelector(kind==='cgpa'?'[data-role="cgpa-result-value"]':'[data-role="semester-result-value"]');
+ var det=sec.querySelector(kind==='cgpa'?'[data-role="cgpa-result-detail"]':'[data-role="semester-result-detail"]');
+ var label=sec.querySelector('[data-role="semester-result-label"]');
+ var title=kind==='cgpa'?'Overall CGPA Result':((label?label.textContent:'Semester GPA')+' Result');
+ var old=b.innerHTML;b.classList.add('ta-loading');b.innerHTML='<span class="ta-spinner"></span>Preparing PDF...';
+ setTimeout(function(){
+   var url=URL.createObjectURL(makePdf(title,val?val.textContent:'-',det?det.textContent:''));
+   var a=document.createElement('a');a.href=url;a.download='TA-SERIES-'+(kind==='cgpa'?'CGPA':'GPA')+'-Result.pdf';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url);},2000);
+   b.innerHTML=old;b.classList.remove('ta-loading');toast('PDF result downloaded');
+ },650);
+});
 })();
 </script>
 
