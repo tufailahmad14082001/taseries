@@ -4154,5 +4154,42 @@ if(pastSec&&DATA.length&&window.TA_CARD_HTML){
 }
 })();
 </script>
-</body>
+
+<style id="space-match-fix">
+/* Space-match fixes 2026-12-14 */
+header .brand-sub,.brand-sub{color:#62675f!important;font-weight:500!important}
+button[aria-label*="menu" i],.menu-btn,.hamburger{border:1px solid #e5e7e0!important;border-radius:12px!important;background:#fff!important;width:46px;height:46px}
+.search-row button,.search-field+button{background:#C5E86C!important;color:#171A17!important;border:0!important;font-weight:700}
+.ta-hero-h1{background:linear-gradient(90deg,#171A17,#49651E,#8fbf3f,#171A17);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taGrad 2.4s linear infinite}
+.ta-hero-sub{background:linear-gradient(90deg,#3c423c,#49651E,#7aa832,#3c423c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:taGrad 2.4s linear infinite}
+@keyframes taGrad{to{background-position:200% 0}}
+/* fade-up must never leave cards faded */
+.fade-up,.reveal,.ta-reveal{opacity:1!important;transform:none!important}
+/* 9.1 file card */
+.ta-file-card{display:grid!important;grid-template-columns:118px 1fr;gap:14px;padding:14px!important;border-radius:18px!important;background:#fff}
+.ta-file-card>*:first-child{min-height:210px;border-radius:12px;background:linear-gradient(160deg,#49651E,#334d14)!important;color:#fff!important;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.ta-file-card>*:first-child *{color:#fff!important;word-break:normal!important}
+.ta-file-main{display:flex;flex-direction:column;gap:6px;position:relative}
+.ta-file-star{position:absolute;top:0;right:0;width:38px;height:38px;border-radius:50%;background:#C5E86C!important;border:0;font-size:18px}
+.ta-file-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.ta-file-actions button,.ta-file-actions a{width:100%!important;min-height:46px;border-radius:12px;font-weight:700}
+.ta-file-actions>*:first-child{background:#49651E!important;color:#fff!important;border:0}
+.ta-file-actions>*:nth-child(2){background:#fff!important;color:#171A17!important;border:1.5px solid #49651E!important}
+.ta-file-size{font-weight:800}
+/* GPA 3 lime result */
+.result-box,.gpa-result,.calc-result{background:#C5E86C!important;border-radius:16px!important;color:#171A17!important}
+/* flash cards icon tiles */
+.flash-card-row,.subject-card{border-left:4px solid #C5E86C!important}
+</style>
+<script id="space-match-js">
+document.addEventListener('DOMContentLoaded',function(){
+ // rotating short placeholder 3.20
+ var words=['Search notes...','Search books...','Search past papers...','Search subjects...'],i=0;
+ setInterval(function(){i=(i+1)%words.length;document.querySelectorAll('.search-field input,.search-row input').forEach(function(el){if(!el.value)el.placeholder=words[i];});},2200);
+ document.querySelectorAll('.search-field input,.search-row input').forEach(function(el){el.placeholder=words[0];});
+ // hide ugly Options: lines in filters
+ document.querySelectorAll('p,div,small').forEach(function(el){if(el.children.length===0&&/^Options:/.test(el.textContent.trim()))el.style.display='none';});
+});
+</script>
+<style id='space-match-fix2'>.rows .row{opacity:1!important}.ta-file-actions .ta-file-star{position:absolute;top:0;right:0;width:38px!important;min-height:38px!important;height:38px;border-radius:50%;background:#C5E86C!important;color:#171A17!important;border:0}.ta-file-main h3{padding-right:44px;margin:0}.ta-file-actions{flex-direction:column}.ta-cover b{overflow-wrap:normal;hyphens:none}</style><style id='space-match-fix3'>.rows .row,.rows .row *{opacity:1!important}.rows .row h3,.rows .row strong,.rows .row b{color:#171A17!important}.flash-card-row,.subject-card{opacity:1!important}</style></body>
 </html>
