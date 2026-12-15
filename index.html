@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="ta-demo-version" content="2026-12-13-mistake-fixes">
+<meta name="ta-demo-version" content="2026-12-15-esum-fixes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1647,27 +1647,6 @@
     <p class="soon-note">Semesters 1, 3, 5 and 7 &mdash; practice tests coming soon.</p>
   </section>
   <section>
-    <h2>Test formats</h2>
-    <div class="formats">
-      <div class="format">
-        <div class="fmt-tag">90</div>
-        <div><b>Exam Mode</b><p>70 questions in 90 minutes, like the KMU paper. Timed, with a result, weakest chapter and full review at the end.</p></div>
-      </div>
-      <div class="format">
-        <div class="fmt-tag">20</div>
-        <div><b>Quick 20</b><p>20 questions for a short practice round.</p></div>
-      </div>
-      <div class="format">
-        <div class="fmt-tag">FT</div>
-        <div><b>Full Test</b><p>Every question in the book, in one sitting.</p></div>
-      </div>
-      <div class="format">
-        <div class="fmt-tag">Ch</div>
-        <div><b>Practice by Chapter</b><p>Pick one chapter and practise only its questions.</p></div>
-      </div>
-    </div>
-  </section>
-  <section>
     <h2 data-list-title>Semester 2 tests</h2>
     <p class="list-count" data-list-count>9 subjects &middot; live now</p>
     <div class="test-list" data-test-list>
@@ -1892,20 +1871,6 @@
     <label class="visually-hidden" for="results-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Search results</label>
     <input class="search-field" id="results-search" type="search" placeholder="Search results, e.g. BSN 4th 22-26&hellip;" aria-label="Search results">
     <button class="btn-primary" type="button" data-action="search-results">Search</button>
-  </div>
-  <div class="panel">
-    <h2>How to find your result</h2>
-    <p>Results are published as PDF files. Narrow them down step by step:</p>
-    <ol class="steps">
-      <li><span><b>Choose exam type</b> &mdash; Regular or Makeup exam.</span></li>
-      <li><span><b>Choose region</b> &mdash; Hazara, Kohat, Malakand, Mardan or Peshawar.</span></li>
-      <li><span><b>Choose batch</b> &mdash; 20-24, 21-25, 22-26, 23-27, 24-28 or 25-29.</span></li>
-      <li><span><b>Choose semester</b> &mdash; 1st to 8th semester, then open the PDF.</span></li>
-    </ol>
-  </div>
-  <div class="panel">
-    <h2>What is available</h2>
-    <p><b>171 KMU result PDFs</b> are listed here, covering Batches 20-24 to 25-29 across all five regions. Exam types are Regular (Normal, Fall, Spring) and Makeup. Each result opens as a PDF.</p>
   </div>
   <section>
     <h2>Results</h2>
@@ -3392,7 +3357,7 @@ window.TA_PAGES = window.TA_PAGES || {};
           '<span class="row-num">' + String(c.num).padStart(2, '0') + '</span>' +
           '<span class="row-text"><h3>Ch ' + c.num + ' \u00b7 ' + esc(c.name) + '</h3>' +
           '<p>' + c.count + ' questions' + (playable ? ' \u00b7 included in this file' : ' \u00b7 not included in this file yet') + '</p></span>' +
-          '<span class="arrow">\u2192</span></button>';
+          '</button>';
       }).join('');
       div.innerHTML = '<section><h2>Choose a chapter</h2>' +
         '<p class="section-note">Pick one chapter and practise only its questions.</p>' +
@@ -4314,7 +4279,6 @@ document.addEventListener('click',function(e){
  var star=e.target.closest?e.target.closest('.ta-file-star'):null;
  if(star){star.classList.toggle('on');star.textContent=star.classList.contains('on')?'\u2605':'\u2606';try{localStorage.setItem('ta-star-'+star.dataset.star,star.classList.contains('on')?'1':'');}catch(x){}toast(star.classList.contains('on')?'Saved to favourites':'Removed from favourites');return;}
  var btn=e.target.closest?e.target.closest('button,a.btn-primary,a.btn-secondary'):null;
- if(btn&&/download/i.test(btn.textContent||''))toast('Download started');
  if(btn&&btn.dataset&&btn.dataset.action&&/calculate|reset|clear/.test(btn.dataset.action)){
    var old=btn.innerHTML;btn.classList.add('ta-loading');btn.innerHTML='<span class="ta-spinner"></span>'+(/reset|clear/.test(btn.dataset.action)?'Resetting...':'Calculating...');
    setTimeout(function(){btn.innerHTML=old;btn.classList.remove('ta-loading');toast(/reset|clear/.test(btn.dataset.action)?'Reset done':'Result ready');},650);
@@ -4326,7 +4290,7 @@ function makePdf(title,result,detail,kind,rows){
  var esc=pdfEsc, content='';
  function text(x,y,size,str,bold){content+='BT /'+(bold?'F2':'F1')+' '+size+' Tf '+x+' '+y+' Td ('+esc(str)+') Tj ET\n';}
  function rect(x,y,w,h,r,g,b){content+=r+' '+g+' '+b+' rg '+x+' '+y+' '+w+' '+h+' re f 0 0 0 rg\n';}
- if(kind==='gpa'){
+ if(true){
   /* PDF 5 Report Card: TA box + SERIES left, title right one line, small line below, table, result band */
   rect(0,842-92,595,92,0.98,0.98,0.96);
   rect(48,842-72,44,44,0.29,0.40,0.12);
@@ -4338,11 +4302,11 @@ function makePdf(title,result,detail,kind,rows){
   text(48,842-126,10,'Examination  |  GPA & CGPA Calculator  |  TA SERIES',false);
   var y=842-170;
   rect(48,y-8,499,26,0.94,0.95,0.91);
-  text(60,y,11,'Subject',true); text(430,y,11,'Marks %',true);
+  if(kind==='cgpa'){text(60,y,11,'SEMESTER',true);text(300,y,11,'CREDIT HRS',true);text(450,y,11,'GPA',true);}else{text(60,y,11,'Subject',true);text(300,y,11,'CREDIT HRS',true);text(450,y,11,'MARKS %',true);}
   y-=30;
-  (rows||[]).forEach(function(r){text(60,y,11,String(r[0]).slice(0,58),false);text(445,y,11,String(r[1]),true);rect(48,y-9,499,1,0.90,0.91,0.88);y-=26;});
+  (rows||[]).forEach(function(r){text(60,y,11,String(r[0]).slice(0,34),false);text(315,y,11,String(r[1]==null?'':r[1]),false);text(455,y,11,String(r[2]==null?'':r[2]),true);rect(48,y-9,499,1,0.90,0.91,0.88);y-=26;});
   y-=14; rect(48,y-38,499,58,0.94,0.95,0.91); rect(48,y-38,6,58,0.29,0.40,0.12);
-  text(68,y+2,12,'SEMESTER GPA',true); text(68,y-24,26,result,true);
+  text(68,y+2,12,kind==='cgpa'?'OVERALL CGPA':'SEMESTER GPA',true); text(68,y-24,26,result,true);
   text(300,y-8,10,String(detail).slice(0,52),false);
   text(48,64,10,'Generated: '+new Date().toLocaleDateString('en-GB')+'  |  TA SERIES - Making Nursing Simple.',false);
  } else {
@@ -4371,12 +4335,12 @@ document.addEventListener('click',function(e){
  var old=b.innerHTML;b.classList.add('ta-loading');b.innerHTML='<span class="ta-spinner"></span>Preparing PDF...';
  setTimeout(function(){
    var rows=[];
-   if(kind==='gpa'){sec.querySelectorAll('[data-role="semester-form"] .subj').forEach(function(sub){var nm=sub.querySelector('.top b');var vals=[].slice.call(sub.querySelectorAll('input')).map(function(i){return i.value;}).filter(function(v){return v!=='';});if(nm&&vals.length)rows.push([nm.textContent,vals.join(' / ')]);});}
-   else{for(var n=1;n<=8;n++){var g=sec.querySelector('#cgpa-gpa-'+n),c=sec.querySelector('#cgpa-ch-'+n);if(g&&g.value)rows.push(['Semester '+n,'GPA '+g.value+' - '+(c?c.value:'')+' CH']);}}
+   if(true){sec.querySelectorAll('[data-role="semester-form"] .subj').forEach(function(sub){var nm=sub.querySelector('.top b');var pill=sub.querySelector('.ta-cr-pill');var cr=pill?pill.textContent.replace(/[^0-9.]/g,''):'';var vals=[].slice.call(sub.querySelectorAll('input')).map(function(i){return i.value;}).filter(function(v){return v!=='';});if(nm&&vals.length)rows.push([nm.textContent,vals.join(' / ')]);});}
+   else{for(var n=1;n<=8;n++){var g=sec.querySelector('#cgpa-gpa-'+n),c=sec.querySelector('#cgpa-ch-'+n);if(g&&g.value)rows.push(['Semester '+n,(c?c.value:''),Number(g.value).toFixed(2)]);}}
    var url=URL.createObjectURL(makePdf(title,val?val.textContent:'-',det?det.textContent:'',kind,rows));
    var a=document.createElement('a');a.href=url;a.download='TA-SERIES-'+(kind==='cgpa'?'CGPA':'GPA')+'-Result.pdf';document.body.appendChild(a);a.click();a.remove();
    setTimeout(function(){URL.revokeObjectURL(url);},2000);
-   b.innerHTML=old;b.classList.remove('ta-loading');toast('PDF result downloaded');
+   b.innerHTML=old;b.classList.remove('ta-loading');
  },650);
 });
 })();
@@ -4476,11 +4440,183 @@ button[aria-label*="menu" i],.menu-btn,.hamburger{border:1px solid #e5e7e0!impor
 document.addEventListener('DOMContentLoaded',function(){
  // rotating short placeholder 3.20
  var words=['Search notes...','Search books...','Search past papers...','Search subjects...'],i=0;
- setInterval(function(){i=(i+1)%words.length;document.querySelectorAll('.search-field input,.search-row input').forEach(function(el){if(!el.value)el.placeholder=words[i];});},2200);
- document.querySelectorAll('.search-field input,.search-row input').forEach(function(el){el.placeholder=words[0];});
+ setInterval(function(){i=(i+1)%words.length;document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){if(!el.value)el.placeholder=words[i];});},2200);
+ document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){el.placeholder=words[0];});
  // hide ugly Options: lines in filters
  document.querySelectorAll('p,div,small').forEach(function(el){if(el.children.length===0&&/^Options:/.test(el.textContent.trim()))el.style.display='none';});
 });
 </script>
-<style id='space-match-fix2'>.rows .row{opacity:1!important}.ta-file-actions .ta-file-star{position:absolute;top:0;right:0;width:38px!important;min-height:38px!important;height:38px;border-radius:50%;background:#C5E86C!important;color:#171A17!important;border:0}.ta-file-main h3{padding-right:44px;margin:0}.ta-file-actions{flex-direction:column}.ta-cover b{overflow-wrap:normal;hyphens:none}</style><style id='space-match-fix3'>.rows .row,.rows .row *{opacity:1!important}.rows .row h3,.rows .row strong,.rows .row b{color:#171A17!important}.flash-card-row,.subject-card{opacity:1!important}</style></body>
+<style id='space-match-fix2'>.rows .row{opacity:1!important}.ta-file-actions .ta-file-star{position:absolute;top:0;right:0;width:38px!important;min-height:38px!important;height:38px;border-radius:50%;background:#C5E86C!important;color:#171A17!important;border:0}.ta-file-main h3{padding-right:44px;margin:0}.ta-file-actions{flex-direction:column}.ta-cover b{overflow-wrap:normal;hyphens:none}</style><style id='space-match-fix3'>.rows .row,.rows .row *{opacity:1!important}.rows .row h3,.rows .row strong,.rows .row b{color:#171A17!important}.flash-card-row,.subject-card{opacity:1!important}</style>
+<style id="esum-fixes-2026-12-15">
+/* 10 no shaking: kill movement animations on buttons/rows/cards (hero book is shadow DOM, untouched) */
+.rows .row,.row,.test,.card,.chip,.btn-primary,.btn-secondary,button,a.btn-primary,a.btn-secondary,.ta-entrance-card,.urow{animation:none!important}
+.rows .row .row-num,.rows .row .arrow{animation:none!important;transform:none!important}
+button:active,a:active{transform:none!important}
+.ta-reveal,.fade-up,.reveal{opacity:1!important;transform:none!important;animation:none!important}
+/* 9 whole search bar: pill, deep-green animated fill-sweep button, rotating placeholder + live highlight */
+.search-row{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid #dfe5d2;border-radius:999px;padding:4px;box-shadow:0 4px 16px rgba(73,101,30,.08);position:relative}
+.search-row .search-field,.search-row input.search-field{flex:1;min-width:0;height:44px;border:0!important;background:transparent!important;border-radius:999px;padding:0 14px;font-size:15px;outline:none;box-shadow:none!important}
+.search-row .search-field input{border:0;outline:none;background:transparent;width:100%;height:100%;font-size:15px}
+.search-row button{background:linear-gradient(90deg,#49651E 50%,#C5E86C 50%)!important;background-size:200% 100%!important;background-position:0 0!important;color:#fff!important;border:0!important;border-radius:999px!important;height:44px;padding:0 22px;font-weight:800;font-family:Manrope,sans-serif;transition:background-position .45s ease,color .45s ease;flex:none}
+.search-row button:active,.search-row button:hover{background-position:100% 0!important;color:#171A17!important}
+.ta-suggest{position:absolute;left:4px;right:4px;top:calc(100% + 6px);background:#fff;border:1px solid #e5e7e0;border-radius:14px;box-shadow:0 14px 34px rgba(23,26,23,.16);z-index:60;overflow:hidden}
+.ta-suggest button{display:block;width:100%;text-align:left;background:#fff!important;color:#171A17!important;border:0;border-bottom:1px solid #eef1e4;border-radius:0!important;height:auto;padding:11px 14px;font-size:14px;font-weight:600}
+.ta-suggest mark{background:#C5E86C;color:#171A17;padding:0 1px;border-radius:2px}
+/* 1 study folders */
+[data-page="study-library"] .filters{display:none!important}
+.ta-folders{padding:18px var(--gutter) 0}
+.ta-folders h2{font-size:19px;margin-bottom:4px}
+.ta-folder{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:13px 14px;margin-top:9px;font-family:inherit;cursor:pointer}
+.ta-folder .fi{flex:none;width:40px;height:40px;border-radius:11px;background:#EFF3E8;color:#49651E;display:grid;place-items:center;font-weight:800;font-family:Manrope,sans-serif}
+.ta-folder b{display:block;font-size:15.5px;color:#171A17}
+.ta-folder small{display:block;font-size:13px;color:#62675F;margin-top:1px}
+.ta-crumbline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ta-crumbline button{background:#EFF3E8;border:0;border-radius:999px;padding:7px 13px;font-weight:700;color:#49651E;font-family:inherit;cursor:pointer}
+.ta-crumbline span{font-size:13.5px;color:#62675F;font-weight:600}
+/* 2 footer clean separate */
+footer{padding:26px var(--gutter) 96px}
+footer .tagline{margin:6px 0 18px}
+footer nav{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 18px}
+footer nav a{display:block;padding:9px 0;border-bottom:1px solid #eef1e4;font-size:14.5px;font-weight:600}
+/* 4 chapter cards compact, no arrow */
+.chpick .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:11px 13px;margin-top:9px;font-family:inherit;cursor:pointer}
+.chpick .row-num{flex:none;width:38px;height:38px;border-radius:11px;background:#C5E86C;color:#171A17;display:grid;place-items:center;font-weight:800;font-size:14px;padding:0}
+.chpick .row-text h3{font-size:15.5px;margin:0}
+.chpick .row-text p{font-size:13px;margin-top:1px}
+.chpick .arrow{display:none!important}
+/* practice test cards compact */
+[data-page="practice-tests"] .test{padding:14px!important}
+[data-page="practice-tests"] .test h3{font-size:16px}
+[data-page="practice-tests"] .test .meta{margin:8px 0 10px}
+/* 5 options compact */
+[data-page="test-interface"] .qcard{padding:14px!important}
+[data-page="test-interface"] .opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px!important;margin-top:8px!important;border-radius:12px;font-size:15px;line-height:1.4;min-height:0!important}
+[data-page="test-interface"] .opt .letter{flex:none;width:28px;height:28px;font-size:13px}
+[data-page="test-interface"] .opt .mark{margin-left:auto;flex:none;font-size:12.5px;font-weight:800}
+[data-page="test-interface"] .why{padding:12px 14px!important;margin-top:12px!important}
+/* 6/7 results compact full width */
+.res-row{display:block!important;background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:13px 14px;margin-top:10px}
+.res-row .body b{display:block;font-size:15.5px;line-height:1.35;color:#171A17;word-break:normal}
+.res-row .body span{display:block;font-size:13px;color:#62675F;margin-top:3px;line-height:1.45}
+.res-row .res-actions{display:flex;gap:8px;margin-top:11px;width:100%}
+.res-row .res-actions a{flex:1 1 0!important;width:auto!important;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-weight:800;text-decoration:none;font-size:14.5px}
+.res-row .res-actions a:first-child{background:#49651E;color:#fff}
+.res-row .res-actions a:last-child{background:#fff;color:#171A17;border:1.5px solid #49651E}
+/* GPA/CGPA Space Design 3 */
+[data-page="gpa-calculator"] .panel{background:#fff;border:1px solid #e5e7e0;border-radius:20px;padding:18px 16px}
+[data-page="gpa-calculator"] .subj{display:grid;grid-template-columns:1fr 58px 104px;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #eef1e4}
+[data-page="gpa-calculator"] .subj .top{display:block}
+[data-page="gpa-calculator"] .subj .top b{font-size:15.5px;line-height:1.3;display:block}
+[data-page="gpa-calculator"] .subj .top span{font-size:12px;color:#62675F}
+.ta-cr-pill{background:#EFF3E8;color:#49651E;border-radius:999px;padding:6px 4px;text-align:center;font-weight:800;font-size:14px}
+.ta-cr-pill small{font-size:10px;font-weight:700}
+[data-page="gpa-calculator"] .subj .inputs{display:flex;flex-direction:column;gap:6px}
+[data-page="gpa-calculator"] .subj .fld label{font-size:11px;font-weight:700;color:#62675F;display:block;margin-bottom:2px}
+[data-page="gpa-calculator"] .subj input{width:100%;height:44px;border:1px solid #dfe5d2;border-radius:11px;text-align:center;font-size:16px;background:#fff}
+[data-page="gpa-calculator"] .cgpa-row{display:grid;grid-template-columns:1fr 92px 92px;align-items:end;gap:8px;padding:10px 0;border-bottom:1px solid #eef1e4}
+[data-page="gpa-calculator"] .cgpa-row .fld label{font-size:11px;font-weight:700;color:#62675F;display:block;margin-bottom:2px}
+[data-page="gpa-calculator"] .cgpa-row input{width:100%;height:44px;border:1px solid #dfe5d2;border-radius:11px;text-align:center;font-size:16px}
+[data-page="gpa-calculator"] .cgpa-row .fld:nth-child(2){order:3}
+[data-page="gpa-calculator"] .cgpa-row .fld:nth-child(3){order:2}
+[data-page="gpa-calculator"] .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px var(--gutter) 0}
+[data-page="gpa-calculator"] .btn-row button{min-height:50px;border-radius:999px;font-weight:800;font-family:Manrope,sans-serif;font-size:15px}
+[data-page="gpa-calculator"] [data-action="calculate-semester"]{background:#49651E!important;color:#fff!important;border:0}
+[data-page="gpa-calculator"] [data-action="reset-semester"],[data-page="gpa-calculator"] [data-action="clear-cgpa"]{background:#fff!important;color:#49651E!important;border:1.5px solid #49651E!important}
+[data-page="gpa-calculator"] [data-pdf-result]{grid-column:1/-1;background:#171A17!important;color:#fff!important;border:0}
+[data-page="gpa-calculator"] .result{background:#EFF3E8!important;border-radius:18px;padding:16px;margin:14px var(--gutter) 0;text-align:center}
+[data-page="gpa-calculator"] .result .big{font-size:42px;font-weight:800;font-family:Manrope,sans-serif}
+</style>
+<script id="esum-fixes-js-2026-12-15">
+(function(){"use strict";
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+/* search: rotating placeholder (home+study only) + live highlight suggestions */
+var words=['Search notes...','Search books...','Search past papers...','Search subjects...'],wi=0;
+function searchInputs(){return document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input');}
+setInterval(function(){wi=(wi+1)%words.length;searchInputs().forEach(function(el){if(!el.value)el.placeholder=words[wi];});},2300);
+searchInputs().forEach(function(el){
+ el.placeholder=words[0];
+ el.addEventListener('input',function(){
+  var row=el.closest('.search-row'); if(!row)return;
+  var old=row.querySelector('.ta-suggest'); if(old)old.remove();
+  var q=el.value.trim(); if(q.length<2||!window.TA_RESOURCES)return;
+  var hits=window.TA_RESOURCES.filter(function(d){return d.t.toLowerCase().indexOf(q.toLowerCase())>=0;}).slice(0,6);
+  if(!hits.length)return;
+  var box=document.createElement('div');box.className='ta-suggest';
+  box.innerHTML=hits.map(function(d){
+    var t=esc(d.t),i=t.toLowerCase().indexOf(q.toLowerCase());
+    if(i>=0)t=t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length);
+    return '<button type="button" data-q="'+esc(d.t)+'">'+t+'</button>';}).join('');
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;
+    window.TA_STATE=window.TA_STATE||{};window.TA_STATE.homeQuery=b.getAttribute('data-q');
+    box.remove();location.hash='#/study-library';});
+  row.appendChild(box);
+ });
+ el.addEventListener('blur',function(){setTimeout(function(){var r=el.closest('.search-row');var b=r&&r.querySelector('.ta-suggest');if(b)b.remove();},180);});
+});
+var ri=document.querySelector('#results-search');if(ri){ri.placeholder='Search results...';setInterval(function(){if(!ri.value)ri.placeholder='Search results...';},1000);}
+/* study folders: semesters direct -> subject folders -> files */
+var sec=document.querySelector('[data-page="study-library"]');
+if(sec&&window.TA_RESOURCES){
+ var list=sec.querySelector('.list'), host=document.createElement('div');
+ host.className='ta-folders'; host.setAttribute('data-ta-folders','');
+ list.parentNode.insertBefore(host,list);
+ var mats=window.TA_RESOURCES.map(function(d,i){return{d:d,i:i};}).filter(function(x){return x.d.k==='m';});
+ function folderBtn(icon,title,sub,attrs){return '<button type="button" class="ta-folder" '+attrs+'><span class="fi">'+icon+'</span><span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span></button>';}
+ function showSemesters(){
+   list.style.display='none';
+   var html='<h2>Semesters</h2><p class="section-note">Open a semester, then a subject folder.</p>';
+   for(var n=1;n<=8;n++){var c=mats.filter(function(x){return x.d.e===n;}).length;
+     html+=folderBtn(n,'Semester '+n,c+' files','data-sem-folder="'+n+'"');}
+   host.innerHTML=html;
+ }
+ function showSubjects(n){
+   list.style.display='none';
+   var subs={}; mats.filter(function(x){return x.d.e===n;}).forEach(function(x){var j=x.d.j||'Other';subs[j]=(subs[j]||0)+1;});
+   var html='<div class="ta-crumbline"><button type="button" data-back-sem>Semesters</button><span>Semester '+n+'</span></div><h2 style="margin-top:12px">Subject folders</h2>';
+   Object.keys(subs).sort().forEach(function(j){html+=folderBtn('▸',j,subs[j]+' files','data-sub-folder="'+esc(j)+'" data-sem-n="'+n+'"');});
+   host.innerHTML=html;
+ }
+ function showFiles(n,subj){
+   var items=mats.filter(function(x){return x.d.e===n&&(x.d.j||'Other')===subj;});
+   host.innerHTML='<div class="ta-crumbline"><button type="button" data-back-sem>Semesters</button><button type="button" data-back-sub="'+n+'">Semester '+n+'</button><span>'+esc(subj)+'</span></div>';
+   list.style.display='';
+   var h=list.querySelector('h2'); if(h)h.textContent=subj;
+   var note=list.querySelector('[data-list-note]'); if(note)note.textContent=items.length+' files · Semester '+n;
+   var el=list.querySelector('[data-resource-list]');
+   if(el&&window.TA_CARD_HTML)el.innerHTML=items.slice(0,30).map(function(x){return window.TA_CARD_HTML(x.d,x.i);}).join('');
+   var lm=list.querySelector('[data-loadmore-wrap]'); if(lm)lm.style.display='none';
+ }
+ host.addEventListener('click',function(e){
+   var a=e.target.closest('[data-sem-folder]'); if(a){showSubjects(+a.getAttribute('data-sem-folder'));return;}
+   var b=e.target.closest('[data-sub-folder]'); if(b){showFiles(+b.getAttribute('data-sem-n'),b.getAttribute('data-sub-folder'));return;}
+   if(e.target.closest('[data-back-sem]')){showSemesters();return;}
+   var c=e.target.closest('[data-back-sub]'); if(c)showSubjects(+c.getAttribute('data-back-sub'));
+ });
+ var si=sec.querySelector('[data-search-input]');
+ if(si)si.addEventListener('input',function(){ if(si.value.trim()){host.style.display='none';list.style.display='';}else{host.style.display='';showSemesters();} });
+ window.addEventListener('hashchange',function(){setTimeout(function(){
+   if(location.hash.indexOf('study-library')>=0&&!(si&&si.value.trim())){host.style.display='';showSemesters();}
+ },60);});
+ showSemesters();
+}
+/* GPA credit pill transform, re-run when form regenerates */
+function gpaPills(){
+ document.querySelectorAll('[data-page="gpa-calculator"] .subj').forEach(function(sub){
+  if(sub.querySelector('.ta-cr-pill'))return;
+  var span=sub.querySelector('.top span'); if(!span)return;
+  var m=/(\d+(?:\.\d+)?)\s*CH/.exec(span.textContent); if(!m)return;
+  span.textContent=span.textContent.replace(/·?\s*\d+(?:\.\d+)?\s*CH/,'').trim();
+  var pill=document.createElement('div');pill.className='ta-cr-pill';
+  pill.innerHTML=m[1]+' <small>CR</small>';
+  sub.insertBefore(pill,sub.querySelector('.inputs'));
+ });
+}
+gpaPills();
+var form=document.querySelector('[data-role="semester-form"]');
+if(form&&window.MutationObserver)new MutationObserver(gpaPills).observe(form,{childList:true});
+document.addEventListener('click',function(e){if(e.target.closest('[data-page="gpa-calculator"] .sem-chips'))setTimeout(gpaPills,30);});
+})();
+</script>
+
+</body>
 </html>
