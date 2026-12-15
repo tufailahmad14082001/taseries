@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="ta-demo-version" content="2026-12-15-ospe-separate-box">
+<meta name="ta-demo-version" content="2026-12-15-results-live-arrangement">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1866,17 +1866,18 @@
     <div class="eyebrow">EXAMINATION</div>
     <h1>Examination Results</h1>
     <p>KMU BS Nursing result PDFs by region, semester and batch.</p>
+    <p class="res-thanks">With thanks to Noman Ahmad &middot; Admin Professor Nurse, KMU IHS Peshawar</p>
   </div>
-  <div class="search-row">
-    <label class="visually-hidden" for="results-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Search results</label>
-    <input class="search-field" id="results-search" type="search" placeholder="Search results, e.g. BSN 4th 22-26&hellip;" aria-label="Search results">
-    <button class="btn-primary" type="button" data-action="search-results">Search</button>
-  </div>
-  <section>
-    <h2>Results</h2>
-    <p class="section-note" data-results-count>171 KMU result PDFs. Search, then View or Download.</p>
+  <label class="res-search-pill" for="results-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+    <input id="results-search" type="search" placeholder="Search results, e.g. BSN 4th 22-26&hellip;" aria-label="Search results">
+  </label>
+  <section class="res-steps">
+    <p class="res-crumbs" data-res-crumbs>Results</p>
+    <button type="button" class="res-up" data-res-up hidden>&uarr; Up one level</button>
+    <h2 class="res-step" data-res-step>Step 1 &mdash; Choose exam type</h2>
+    <p class="res-note" data-res-note hidden></p>
     <div data-all-results></div>
-    <div class="loadmore"><button class="btn-secondary" type="button" data-results-more>Load more results</button></div>
     <div class="res-row" data-static-example data-search-text="BSN 4TH 22-26 PESHAWAR REGION Peshawar 4th Semester Batch 22-26">
       <div class="body"><b>BSN 4TH 22-26 PESHAWAR REGION</b><span>Peshawar &middot; 4th Semester &middot; Batch 22-26 &middot; 29.1 MB</span></div>
       <a class="view" href="https://drive.google.com/file/d/12sUCcbeOlm1sAQ1MuLQmQ9I_re6DlHX0/view?usp=drivesdk" target="_blank" rel="noopener">View</a>
@@ -1889,13 +1890,8 @@
       <div class="body"><b>BSN 2ND 24-28 FL MALAKAND REGION</b><span>Malakand &middot; 2nd Semester &middot; Batch 24-28 &middot; Fall &middot; 104.7 MB</span></div>
       <a class="view" href="https://drive.google.com/file/d/1ku2SCW9RFmZQqYMy-_ushrXXn8khcbKF/view?usp=drivesdk" target="_blank" rel="noopener">View</a>
     </div>
-    <p class="res-empty" data-role="results-empty"><b>No example result matches that search.</b><br>Try a region, batch or semester &mdash; for example &ldquo;Peshawar&rdquo;, &ldquo;22-26&rdquo; or &ldquo;1st&rdquo;.</p>
+    <p class="res-empty" data-role="results-empty"><b>No results for this combination</b><br>Try going up one level and choosing a different combination.</p>
   </section>
-  <div class="note">
-    <h2>Please note</h2>
-    <p>These are <b>published KMU result PDFs</b> shared on TA SERIES. This page does not look up an individual student&rsquo;s record &mdash; choose your region, batch and semester, then open the PDF to find your result.</p>
-    <p>With thanks to Noman Ahmad &middot; Admin Professor Nurse, KMU IHS Peshawar.</p>
-  </div>
 </section>
 
 <section class="page" data-page="gpa-calculator">
@@ -4387,33 +4383,139 @@ document.addEventListener('click',function(e){
   var a=e.target.closest?e.target.closest('[data-latest-list] [data-resource],[data-past-list] [data-resource]'):null;
   if(a){e.preventDefault();window.TA_STATE=window.TA_STATE||{};window.TA_STATE.resourceIndex=parseInt(a.getAttribute('data-resource'),10);location.hash='#/resource-detail';}
 });
-/* Examination Results: all 171 real PDFs, search + load more */
+/* Examination Results: arranged exactly like live — search pill, Step 1
+   exam type, Step 2 region, Step 3 batch, Step 4 semester, then files.
+   Demo colours only; View/Download links keep working. */
 var resSec=document.querySelector('[data-page="examination-results"]');
 if(resSec&&DATA.length){
   var results=DATA.map(function(d,i){return {d:d,i:i};}).filter(function(x){return x.d.k==='r';});
   var host=resSec.querySelector('[data-all-results]'), input=resSec.querySelector('#results-search'),
-      moreBtn=resSec.querySelector('[data-results-more]'), count=resSec.querySelector('[data-results-count]'),
+      crumbs=resSec.querySelector('[data-res-crumbs]'), upBtn=resSec.querySelector('[data-res-up]'),
+      stepEl=resSec.querySelector('[data-res-step]'), noteEl=resSec.querySelector('[data-res-note]'),
       empty=resSec.querySelector('[data-role="results-empty"]');
   resSec.querySelectorAll('[data-static-example]').forEach(function(el){el.hidden=true;});
-  var shown=20;
-  function renderResults(){
-    var q=(input?input.value:'').toLowerCase().split(/\s+/).filter(Boolean);
-    var matched=results.filter(function(x){var hay=(x.d.t+' '+x.d.r+' '+x.d.b+' '+x.d.p+' semester '+(Array.isArray(x.d.e)?x.d.e.join(' '):x.d.e)).toLowerCase();return q.every(function(w){return hay.indexOf(w)>=0;});});
-    host.innerHTML=matched.slice(0,shown).map(function(x){
-      var d=x.d, sem=Array.isArray(d.e)?d.e.join(', '):d.e;
-      return '<div class="res-row"><div class="body"><b>'+esc(d.t)+'</b><span>'+esc(d.r)+' &middot; Semester '+esc(sem)+' &middot; Batch '+esc(d.b)+' &middot; '+esc(d.p)+' &middot; '+esc(d.s||'')+'</span></div>'+
+  var REGULAR={Normal:1,Fall:1,Spring:1};
+  var REGIONS=['Hazara','Kohat','Malakand','Mardan','Peshawar'];
+  var BATCHES=['20-24','21-25','22-26','23-27','24-28','25-29'];
+  var ORD={1:'1st',2:'2nd',3:'3rd',4:'4th',5:'5th',6:'6th',7:'7th',8:'8th'};
+  var FOLDER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>';
+  var sel={exam:null,region:null,batch:null,sem:null};
+  function isRegular(d){return !!REGULAR[d.p];}
+  function filtered(q){
+    return results.filter(function(x){var d=x.d;
+      if(q.exam && (q.exam==='Regular')!==isRegular(d))return false;
+      if(q.region){ if(q.region==='__centralized__'){ if(d.r!=='All Regions')return false; } else if(d.r!==q.region)return false; }
+      if(q.batch){ if(q.batch==='__none__'){ if(d.b)return false; } else if(d.b!==q.batch)return false; }
+      if(q.sem && (d.e||[]).indexOf(q.sem)===-1)return false;
+      return true;});
+  }
+  function count(q){return filtered(q).length;}
+  function withSel(patch){var q={exam:sel.exam,region:sel.region,batch:sel.batch,sem:sel.sem};for(var k in patch)q[k]=patch[k];return q;}
+  function folderRow(name,sub,n,act){
+    return '<button type="button" class="res-folder" data-act="'+act+'">'+
+      '<span class="res-folder-ic">'+FOLDER+'</span>'+
+      '<span class="res-folder-body"><b>'+esc(name)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</span>'+
+      '<span class="res-count">'+n+' result'+(n===1?'':'s')+'</span>'+
+      '<span class="res-chev" aria-hidden="true">&rsaquo;</span></button>';
+  }
+  function fileRow(x){
+    var d=x.d, sem=(d.e||[]).map(function(n){return ORD[n];}).join(', ');
+    var session=isRegular(d)?'Regular':(d.p==='Makeup'?'Makeup Exam':d.p);
+    return '<div class="res-row"><div class="body"><b>'+esc(d.t)+'</b><span>'+
+      esc(session)+' &middot; '+esc(d.r||'All Regions')+' &middot; '+esc(sem)+' Semester &middot; '+
+      (d.b?('Batch '+esc(d.b)):'No batch')+(d.s?(' &middot; '+esc(d.s)):'')+'</span></div>'+
       '<div class="res-actions"><a class="view" href="'+esc(d.u)+'" target="_blank" rel="noopener">View</a>'+
       '<a class="view ta-dl" href="'+esc(driveDl(d.u))+'" target="_blank" rel="noopener">Download</a></div></div>';
-    }).join('');
-    if(count)count.textContent=matched.length+' of '+results.length+' KMU result PDFs. Search, then View or Download.';
-    if(empty)empty.classList.toggle('show',matched.length===0);
-    if(moreBtn)moreBtn.style.display=matched.length>shown?'':'none';
   }
-  if(input)input.addEventListener('input',function(){shown=20;renderResults();});
-  var sbtn=resSec.querySelector('[data-action="search-results"]');
-  if(sbtn)sbtn.addEventListener('click',renderResults);
-  if(moreBtn)moreBtn.addEventListener('click',function(){shown+=20;renderResults();});
-  renderResults();
+  function renderCrumbs(){
+    var parts=[{label:'Results',act:'top'}];
+    if(sel.exam)parts.push({label:sel.exam+' Exam',act:'exam'});
+    if(sel.region)parts.push({label:sel.region==='__centralized__'?'Centralized System Results':sel.region,act:'region'});
+    if(sel.batch)parts.push({label:sel.batch==='__none__'?'No batch':'Batch '+sel.batch,act:'batch'});
+    if(sel.sem)parts.push({label:'BSN '+ORD[sel.sem]+' Semester',act:'sem'});
+    crumbs.innerHTML=parts.map(function(p,i){
+      if(i===parts.length-1)return '<b>'+esc(p.label)+'</b>';
+      return '<a href="#" data-crumb="'+p.act+'">'+esc(p.label)+'</a>';
+    }).join(' &rsaquo; ');
+  }
+  function render(){
+    var term=(input?input.value:'').trim().toLowerCase();
+    if(term){
+      var words=term.split(/\s+/).filter(Boolean);
+      var list=results.filter(function(x){var d=x.d;
+        var hay=(d.t+' '+d.r+' '+d.b+' '+d.p+' semester '+((d.e||[]).join(' '))).toLowerCase();
+        return words.every(function(w){return hay.indexOf(w)>=0;});});
+      crumbs.textContent='Results';
+      upBtn.hidden=true; noteEl.hidden=true;
+      stepEl.textContent='Search results \u2014 '+list.length+' found';
+      host.innerHTML=list.map(fileRow).join('');
+      empty.classList.toggle('show',list.length===0);
+      return;
+    }
+    empty.classList.remove('show');
+    renderCrumbs();
+    if(sel.region==='__centralized__'){
+      noteEl.innerHTML='<b>Important Notice:</b> The results system is now decentralized. Please visit the relevant regional folder to access the available results.';
+      noteEl.hidden=false;
+    }else{noteEl.hidden=true;}
+    upBtn.hidden=!sel.exam&&!sel.region&&!sel.batch&&!sel.sem;
+    var html='';
+    if(!sel.exam){
+      stepEl.textContent='Step 1 \u2014 Choose exam type';
+      html+=folderRow('Regular Exam','Normal, Fall and Spring exams',count({exam:'Regular'}),'exam:Regular');
+      html+=folderRow('Special Exam','Summer, Winter and Makeup exams',count({exam:'Special'}),'exam:Special');
+    }else if(!sel.region){
+      stepEl.textContent='Step 2 \u2014 Choose region';
+      var cen=count(withSel({region:'__centralized__'}));
+      if(cen>0)html+=folderRow('Centralized System Results','Old curriculum, all regions together',cen,'region:__centralized__');
+      REGIONS.forEach(function(g){var n=count(withSel({region:g}));
+        if(n>0)html+=folderRow(g,'Results for '+g,n,'region:'+g);});
+    }else if(!sel.batch){
+      stepEl.textContent='Step 3 \u2014 Choose batch';
+      BATCHES.forEach(function(b){var n=count(withSel({batch:b}));
+        if(n>0)html+=folderRow('Batch '+b,'',n,'batch:'+b);});
+      var nb=count(withSel({batch:'__none__'}));
+      if(nb>0)html+=folderRow('No batch','Summer and Winter results with no batch',nb,'batch:__none__');
+    }else if(!sel.sem){
+      stepEl.textContent='Step 4 \u2014 Choose semester';
+      for(var n=1;n<=8;n++){var c=count(withSel({sem:n}));
+        if(c>0)html+=folderRow('BSN '+ORD[n]+' Semester','',c,'sem:'+n);}
+    }else{
+      stepEl.textContent='Results';
+      var list2=filtered(sel);
+      html=list2.map(fileRow).join('');
+      empty.classList.toggle('show',list2.length===0);
+    }
+    host.innerHTML=html;
+  }
+  host.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-act]'):null; if(!b)return;
+    var act=b.getAttribute('data-act').split(':');
+    if(act[0]==='exam'){sel.exam=act[1];sel.region=null;sel.batch=null;sel.sem=null;}
+    if(act[0]==='region'){sel.region=act[1];sel.batch=null;sel.sem=null;}
+    if(act[0]==='batch'){sel.batch=act[1];sel.sem=null;}
+    if(act[0]==='sem'){sel.sem=+act[1];}
+    render();
+  });
+  crumbs.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('[data-crumb]'):null; if(!a)return;
+    e.preventDefault();
+    var act=a.getAttribute('data-crumb');
+    if(act==='top')sel={exam:null,region:null,batch:null,sem:null};
+    if(act==='exam'){sel.region=null;sel.batch=null;sel.sem=null;}
+    if(act==='region'){sel.batch=null;sel.sem=null;}
+    if(act==='batch'){sel.sem=null;}
+    render();
+  });
+  upBtn.addEventListener('click',function(){
+    if(sel.sem)sel.sem=null;
+    else if(sel.batch)sel.batch=null;
+    else if(sel.region)sel.region=null;
+    else if(sel.exam)sel.exam=null;
+    render();
+  });
+  if(input)input.addEventListener('input',render);
+  render();
 }
 /* Past Papers: real books from data */
 var pastSec=document.querySelector('[data-page="past-papers"]');
@@ -4579,7 +4681,7 @@ searchInputs().forEach(function(el){
  });
  el.addEventListener('blur',function(){setTimeout(function(){var r=el.closest('.search-row');var b=r&&r.querySelector('.ta-suggest');if(b)b.remove();},180);});
 });
-var ri=document.querySelector('#results-search');if(ri){ri.placeholder='Search results...';setInterval(function(){if(!ri.value)ri.placeholder='Search results...';},1000);}
+var ri=document.querySelector('#results-search');if(ri){ri.placeholder='Search results, e.g. BSN 4th 22-26\u2026';}
 /* study folders: semesters direct -> subject folders -> files */
 var sec=document.querySelector('[data-page="study-library"]');
 if(sec&&window.TA_RESOURCES){
@@ -4702,6 +4804,31 @@ button:active,a:active,.chip:active,.row:active{transform:none!important}
 [data-page="gpa-calculator"] .subj .fld label{font-size:10.5px!important;margin-bottom:3px!important}
 [data-page="gpa-calculator"] .subj input{height:40px!important}
 button:active,a:active,.chip:active,.row:active{transform:none!important}
+</style>
+
+
+<style id="results-live-arrangement-2026-12-15">
+[data-page="examination-results"] .res-thanks{font-size:12.5px!important;color:#62675F;margin-top:6px!important}
+[data-page="examination-results"] .res-search-pill{display:flex;align-items:center;gap:10px;margin:16px var(--gutter) 0;background:#fff;border:1px solid #E5E7E0;border-radius:999px;padding:0 18px;height:54px;color:#49651E;cursor:text}
+[data-page="examination-results"] .res-search-pill svg{flex:none;width:21px;height:21px}
+[data-page="examination-results"] .res-search-pill input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15.5px;color:#171A17;height:100%}
+[data-page="examination-results"] .res-search-pill input::placeholder{color:#62675F}
+[data-page="examination-results"] .res-steps{padding:0 var(--gutter)}
+[data-page="examination-results"] .res-crumbs{font-size:14px;font-weight:700;color:#171A17;margin-top:18px}
+[data-page="examination-results"] .res-crumbs a{color:#49651E;text-decoration:none}
+[data-page="examination-results"] .res-up{margin-top:12px;background:#49651E;color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+[data-page="examination-results"] .res-step{font-size:20px;font-weight:800;color:#171A17;margin-top:14px}
+[data-page="examination-results"] .res-note{margin-top:10px;background:#EFF3E8;border:1px solid #dfe5d2;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.5;color:#171A17}
+[data-page="examination-results"] .res-folder{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1px solid #E5E7E0;border-radius:18px;padding:14px;margin-top:11px;font-family:inherit;cursor:pointer}
+[data-page="examination-results"] .res-folder-ic{flex:none;width:56px;height:56px;border-radius:15px;background:#49651E;color:#fff;display:grid;place-items:center}
+[data-page="examination-results"] .res-folder-ic svg{width:28px;height:28px}
+[data-page="examination-results"] .res-folder-body{flex:1;min-width:0}
+[data-page="examination-results"] .res-folder-body b{display:block;font-size:16.5px;color:#171A17;line-height:1.3}
+[data-page="examination-results"] .res-folder-body span{display:block;font-size:13.5px;color:#62675F;line-height:1.4;margin-top:2px}
+[data-page="examination-results"] .res-count{flex:none;font-size:12.5px;color:#62675F;white-space:nowrap}
+[data-page="examination-results"] .res-chev{flex:none;font-size:18px;color:#62675F}
+[data-page="examination-results"] [data-static-example]{display:none!important}
+button:active,a:active{transform:none!important}
 </style>
 
 </body>
