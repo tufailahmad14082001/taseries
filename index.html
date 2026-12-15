@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="ta-demo-version" content="2026-12-15-remaining-fixes">
+<meta name="ta-demo-version" content="2026-12-15-ospe-separate-box">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1922,31 +1922,51 @@
     <h2 data-role="semester-title">Semester 1 &middot; 16 credit hours</h2>
     <p>Enter your marks (%) for each subject. A subject left empty is not counted. Subjects with Theory and OSPE are graded separately &mdash; enter both marks.</p>
     <div data-role="semester-form">
-      <div class="subj">
-        <div class="top"><b>Fundamentals of Nursing-I</b><span>NU-101 &middot; 4 CH</span></div>
-        <div class="inputs">
+      <div class="subj theory-subj">
+        <div class="top"><b>Fundamentals of Nursing-I</b><span>NU-101 &middot; 2 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-0-0">Theory marks %</label><div class="box"><input id="gpa-s1-0-0" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Theory marks in Fundamentals of Nursing-I, Semester 1"></div></div>
+        </div>
+      </div>
+      <div class="subj ospe-subj">
+        <div class="top"><b>Fundamentals of Nursing-I OSPE</b><span>NU-101 &middot; 2 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-0-1">OSPE marks %</label><div class="box"><input id="gpa-s1-0-1" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="OSPE marks in Fundamentals of Nursing-I, Semester 1"></div></div>
         </div>
       </div>
-      <div class="subj">
-        <div class="top"><b>Microbiology</b><span>NU-102 &middot; 3 CH</span></div>
-        <div class="inputs">
+      <div class="subj theory-subj">
+        <div class="top"><b>Microbiology</b><span>NU-102 &middot; 2.5 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-1-0">Theory marks %</label><div class="box"><input id="gpa-s1-1-0" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Theory marks in Microbiology, Semester 1"></div></div>
+        </div>
+      </div>
+      <div class="subj ospe-subj">
+        <div class="top"><b>Microbiology OSPE</b><span>NU-102 &middot; 0.5 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-1-1">OSPE marks %</label><div class="box"><input id="gpa-s1-1-1" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="OSPE marks in Microbiology, Semester 1"></div></div>
         </div>
       </div>
-      <div class="subj">
-        <div class="top"><b>Anatomy and Physiology-I</b><span>NU-103 &middot; 3 CH</span></div>
-        <div class="inputs">
+      <div class="subj theory-subj">
+        <div class="top"><b>Anatomy and Physiology-I</b><span>NU-103 &middot; 2 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-2-0">Theory marks %</label><div class="box"><input id="gpa-s1-2-0" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Theory marks in Anatomy and Physiology-I, Semester 1"></div></div>
+        </div>
+      </div>
+      <div class="subj ospe-subj">
+        <div class="top"><b>Anatomy and Physiology-I OSPE</b><span>NU-103 &middot; 1 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-2-1">OSPE marks %</label><div class="box"><input id="gpa-s1-2-1" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="OSPE marks in Anatomy and Physiology-I, Semester 1"></div></div>
         </div>
       </div>
-      <div class="subj">
-        <div class="top"><b>Biochemistry for Nurses</b><span>NU-104 &middot; 3 CH</span></div>
-        <div class="inputs">
+      <div class="subj theory-subj">
+        <div class="top"><b>Biochemistry for Nurses</b><span>NU-104 &middot; 2 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-3-0">Theory marks %</label><div class="box"><input id="gpa-s1-3-0" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="Theory marks in Biochemistry for Nurses, Semester 1"></div></div>
+        </div>
+      </div>
+      <div class="subj ospe-subj">
+        <div class="top"><b>Biochemistry for Nurses OSPE</b><span>NU-104 &middot; 1 CH</span></div>
+        <div class="inputs single">
           <div class="fld"><label for="gpa-s1-3-1">OSPE marks %</label><div class="box"><input id="gpa-s1-3-1" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="OSPE marks in Biochemistry for Nurses, Semester 1"></div></div>
         </div>
       </div>
@@ -3643,21 +3663,27 @@ window.TA_PAGES = window.TA_PAGES || {};
     var html = '';
     sem.subjects.forEach(function (sub, idx) {
       var code = sub[0], name = sub[1], ch = sub[2], parts = sub[3];
-      html += '<div class="subj"><div class="top"><b>' + esc(name) + '</b><span>' +
-        esc(code) + ' &middot; ' + ch + ' CH</span></div>';
       if (parts) {
-        html += '<div class="inputs">';
+        /* Subject box separate; OSPE box separate BELOW it, headed
+           '<Subject> OSPE' (Esum approved 2026-12-15, not side by side).
+           Input ids unchanged, so the KMU calculation is untouched. */
         parts.forEach(function (part, pi) {
           var val = (Array.isArray(marks[idx]) && marks[idx][pi]) || '';
           var g = gradeFor(val);
-          html += '<div class="fld"><label for="gpa-s' + n + '-' + idx + '-' + pi + '">' +
+          var heading = pi === 0 ? name : name + ' ' + part[0];
+          html += '<div class="subj' + (pi === 0 ? ' theory-subj' : ' ospe-subj') + '">' +
+            '<div class="top"><b>' + esc(heading) + '</b><span>' +
+            esc(code) + ' &middot; ' + part[1] + ' CH</span></div>' +
+            '<div class="inputs single">' +
+            '<div class="fld"><label for="gpa-s' + n + '-' + idx + '-' + pi + '">' +
             esc(part[0]) + ' marks %</label><div class="box">' +
             '<input id="gpa-s' + n + '-' + idx + '-' + pi + '" type="number" min="0" max="100" step="any" inputmode="decimal" aria-label="' + esc(part[0]) + ' marks in ' + esc(name) + ', Semester ' + n + '">' +
             '' +
-            '</div></div>';
+            '</div></div></div></div>';
         });
-        html += '</div>';
       } else {
+        html += '<div class="subj"><div class="top"><b>' + esc(name) + '</b><span>' +
+          esc(code) + ' &middot; ' + ch + ' CH</span></div>';
         var val1 = (typeof marks[idx] === 'string' && marks[idx]) || '';
         var g1 = gradeFor(val1);
         html += '<div class="inputs single">' +
@@ -4335,7 +4361,7 @@ document.addEventListener('click',function(e){
  var old=b.innerHTML;b.classList.add('ta-loading');b.innerHTML='<span class="ta-spinner"></span>Preparing PDF...';
  setTimeout(function(){
    var rows=[];
-   if(true){sec.querySelectorAll('[data-role="semester-form"] .subj').forEach(function(sub){var nm=sub.querySelector('.top b');var pill=sub.querySelector('.ta-cr-pill');var cr=pill?pill.textContent.replace(/[^0-9.]/g,''):'';var vals=[].slice.call(sub.querySelectorAll('input')).map(function(i){return i.value;}).filter(function(v){return v!=='';});if(nm&&vals.length)rows.push([nm.textContent,vals.join(' / ')]);});}
+   if(kind!=='cgpa'){sec.querySelectorAll('[data-role="semester-form"] .subj').forEach(function(sub){var nm=sub.querySelector('.top b');var pill=sub.querySelector('.ta-cr-pill');var cr=pill?pill.textContent.replace(/[^0-9.]/g,''):'';var vals=[].slice.call(sub.querySelectorAll('input')).map(function(i){return i.value;}).filter(function(v){return v!=='';});if(nm&&vals.length)rows.push([nm.textContent,cr,vals.join(' / ')]);});}
    else{for(var n=1;n<=8;n++){var g=sec.querySelector('#cgpa-gpa-'+n),c=sec.querySelector('#cgpa-ch-'+n);if(g&&g.value)rows.push(['Semester '+n,(c?c.value:''),Number(g.value).toFixed(2)]);}}
    var url=URL.createObjectURL(makePdf(title,val?val.textContent:'-',det?det.textContent:'',kind,rows));
    var a=document.createElement('a');a.href=url;a.download='TA-SERIES-'+(kind==='cgpa'?'CGPA':'GPA')+'-Result.pdf';document.body.appendChild(a);a.click();a.remove();
@@ -4655,6 +4681,26 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-page="g
 [data-page="gpa-calculator"] .cgpa-row .sem-lbl{width:auto!important;padding-bottom:10px!important;font-size:14.5px!important;white-space:nowrap}
 [data-page="gpa-calculator"] .cgpa-row input{height:42px!important}
 /* no shaking anywhere */
+button:active,a:active,.chip:active,.row:active{transform:none!important}
+</style>
+
+
+<style id="ospe-separate-box-2026-12-15">
+/* Esum approved: subject box separate, OSPE box separate BELOW it with
+   '<Subject> OSPE' heading. Compact Space Design 3 row inside each box:
+   name left, credit pill middle, marks right. No side-by-side Theory/OSPE. */
+[data-page="gpa-calculator"] .panel{padding:14px 12px!important}
+[data-page="gpa-calculator"] .subj{display:grid!important;grid-template-columns:minmax(0,1fr) 50px 98px;align-items:center;column-gap:8px;background:#fff;border:1px solid #E5E7E0;border-radius:14px;padding:10px 10px!important;margin-top:8px}
+[data-page="gpa-calculator"] .subj.ospe-subj{background:#FAFAF6;border-color:#dfe5d2;box-shadow:inset 3px 0 0 #C5E86C}
+[data-page="gpa-calculator"] .subj .top{display:block!important;padding-right:0!important;min-width:0}
+[data-page="gpa-calculator"] .subj .top b{font-size:15px!important;line-height:1.3!important}
+[data-page="gpa-calculator"] .subj .top span{font-size:11.5px!important;margin-top:1px}
+[data-page="gpa-calculator"] .ta-cr-pill{position:static!important;width:50px;padding:6px 0!important}
+[data-page="gpa-calculator"] .subj .inputs{display:block!important;margin-top:0!important}
+[data-page="gpa-calculator"] .subj .inputs.single .fld{grid-column:auto!important}
+[data-page="gpa-calculator"] .subj .fld{padding:5px 6px 6px!important}
+[data-page="gpa-calculator"] .subj .fld label{font-size:10.5px!important;margin-bottom:3px!important}
+[data-page="gpa-calculator"] .subj input{height:40px!important}
 button:active,a:active,.chip:active,.row:active{transform:none!important}
 </style>
 
