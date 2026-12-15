@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="ta-demo-version" content="2026-12-15-esum-fixes">
+<meta name="ta-demo-version" content="2026-12-15-remaining-fixes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -4617,6 +4617,46 @@ if(form&&window.MutationObserver)new MutationObserver(gpaPills).observe(form,{ch
 document.addEventListener('click',function(e){if(e.target.closest('[data-page="gpa-calculator"] .sem-chips'))setTimeout(gpaPills,30);});
 })();
 </script>
+
+
+<style id="remaining-fixes-2026-12-15">
+/* Remove repeated EXAMINATION eyebrow (breadcrumb already says it) */
+[data-page="examination"] .eyebrow,[data-page="examination-results"] .eyebrow,[data-page="gpa-calculator"] .eyebrow,[data-page="transcript"] .eyebrow{display:none!important}
+[data-page="examination"] .pagehead,[data-page="gpa-calculator"] .pagehead{padding-top:10px!important}
+/* Examination 01/02/03 cards compact, no wasted arrow circle, no note box */
+[data-page="examination"] .rows{margin-top:14px!important}
+[data-page="examination"] a.row{display:flex!important;align-items:center;gap:12px;background:#fff;border:1px solid #e5e7e0;border-radius:14px;padding:12px 14px!important;margin-top:9px;min-height:0!important}
+[data-page="examination"] .row-num{flex:none;width:38px;height:38px;border-radius:11px;background:#C5E86C;color:#171A17;display:grid;place-items:center;font-weight:800;font-size:14px;padding:0!important}
+[data-page="examination"] .row-text{flex:1;min-width:0}
+[data-page="examination"] .row-text h3{font-size:16px!important;line-height:1.25!important;margin:0!important}
+[data-page="examination"] .row-text p{font-size:13.5px!important;line-height:1.4!important;margin-top:2px!important;color:#62675F}
+[data-page="examination"] .arrow{display:none!important}
+[data-page="examination"] .note{display:none!important}
+/* Semester chips: neat 3x3 grid, compact */
+[data-page="gpa-calculator"] .sem-chips{display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px var(--gutter) 0}
+[data-page="gpa-calculator"] .sem-chips .chip{min-height:42px!important;padding:8px 4px!important;font-size:13.5px!important;border-radius:11px!important;white-space:nowrap}
+[data-page="gpa-calculator"] .sem-chips .chip.on{background:#49651E!important;border-color:#49651E!important;color:#fff!important}
+[data-page="gpa-calculator"] .sem-chips .chip.cgpa{color:#49651E;font-weight:800}
+/* GPA subjects: Space Design 3 — name left full width, credit pill right on same line,
+   Theory and OSPE as separate clean options side by side below (never stacked squeezed) */
+[data-page="gpa-calculator"] .panel{padding:16px 14px!important;margin-top:14px!important}
+[data-page="gpa-calculator"] .subj{display:block!important;position:relative;padding:12px 0!important}
+[data-page="gpa-calculator"] .subj .top{display:block!important;padding-right:62px}
+[data-page="gpa-calculator"] .subj .top b{font-size:16px!important;line-height:1.3!important;display:block}
+[data-page="gpa-calculator"] .subj .top span{font-size:12px!important;color:#62675F;display:block;margin-top:1px}
+[data-page="gpa-calculator"] .ta-cr-pill{position:absolute;top:12px;right:0;width:54px;padding:6px 0!important}
+[data-page="gpa-calculator"] .subj .inputs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+[data-page="gpa-calculator"] .subj .inputs.single{grid-template-columns:1fr 1fr;max-width:none!important}
+[data-page="gpa-calculator"] .subj .inputs.single .fld{grid-column:2}
+[data-page="gpa-calculator"] .subj .fld{background:#FAFAF6;border:1px solid #eef1e4;border-radius:12px;padding:7px 8px 8px;min-width:0}
+[data-page="gpa-calculator"] .subj .fld label{font-size:11.5px!important;font-weight:800!important;color:#49651E!important;margin-bottom:4px!important;white-space:nowrap}
+[data-page="gpa-calculator"] .subj input{height:42px!important;border-radius:9px!important}
+[data-page="gpa-calculator"] .cgpa-row{grid-template-columns:86px 1fr 1fr!important;gap:8px!important;padding:9px 0!important}
+[data-page="gpa-calculator"] .cgpa-row .sem-lbl{width:auto!important;padding-bottom:10px!important;font-size:14.5px!important;white-space:nowrap}
+[data-page="gpa-calculator"] .cgpa-row input{height:42px!important}
+/* no shaking anywhere */
+button:active,a:active,.chip:active,.row:active{transform:none!important}
+</style>
 
 </body>
 </html>
