@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="ta-demo-version" content="2026-12-15-gpa-semester-folders">
+<meta name="ta-demo-version" content="2026-12-15-unslop-fix">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1047,6 +1047,81 @@
   .res-actions a{min-height:44px;display:inline-flex;align-items:center}
   @media (prefers-reduced-motion: reduce){.ta-reveal{transform:none}}
 </style>
+
+<style id="unslop-fix-2026-12-15">
+/* Unslop nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion.
+   Quiet hierarchy: weight 400/500 body, 600 headings rare, sentence-case labels,
+   one accent per screen, compact rows, radius by size. Approved layout untouched. */
+body{font-weight:400}
+h1{font-weight:700!important;letter-spacing:-.01em}
+h2{font-weight:600!important}
+h3{font-weight:600!important}
+p,li,td{font-weight:400}
+b,strong{font-weight:600}
+/* eyebrows/province labels: sentence case, quiet, no dot, no tracking shout */
+.eyebrow{display:none!important}.prov{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:14px!important;color:#62675F!important}
+.eyebrow::before,.prov::before{display:none!important;content:none!important}
+/* header brand: one treatment, subtitle quiet */
+header .brand,header .brand *{letter-spacing:0!important}
+header .brand small,header .brand-sub,.brand-sub{font-weight:400!important;color:#62675F!important}
+/* breadcrumb one treatment everywhere */
+.crumb,.crumbs,.ta-crumbline,.res-crumbs{font-size:14px!important;font-weight:400!important;color:#62675F!important;letter-spacing:0!important}
+.crumb a,.crumbs a,.ta-crumbline a,.res-crumbs a{color:#62675F!important;font-weight:400!important}
+.crumb b,.crumbs b,.crumb strong,.res-crumbs b{color:#171A17!important;font-weight:500!important}
+/* number tiles: quiet text, no lime decoration */
+.row-num,.m-num{background:transparent!important;color:#62675F!important;font-weight:500!important;font-size:14px!important;width:auto!important;min-width:28px!important;height:auto!important;border-radius:0!important;box-shadow:none!important}
+/* compact rows/cards, radius by size */
+.row,.urow,.sem-folder,.test,.card,.ta-file-card,.ta-subject-card,.result-card{border-radius:12px!important}
+.row{padding:12px 16px!important;gap:12px!important}
+.rows{gap:8px!important}
+.row-text h3{font-size:16px!important;margin-bottom:2px!important}
+.row-text p{font-size:14px!important;line-height:1.45!important}
+.arrow{width:32px!important;height:32px!important;flex:none!important}
+/* university rows: full-width name, no squeeze, no lime bar, aligned like rest */
+[data-page="mdcat"] .urow,[data-page="nursing-entrance"] .urow{margin-left:0!important;padding:12px 16px!important;border-left:1px solid #E5E7E0!important;gap:12px!important;align-items:center!important}
+[data-page="mdcat"] .tile,[data-page="nursing-entrance"] .tile{width:48px!important;height:48px!important;background:#EFF3E8!important;color:#49651E!important;border:0!important;border-radius:8px!important;font-weight:600!important;font-size:12px!important}
+.urow-text{min-width:0!important;flex:1!important}
+.urow-text h3{font-size:16px!important;font-weight:600!important;line-height:1.35!important}
+.urow-text p{font-size:14px!important;color:#62675F!important}
+.not-open{font-size:14px!important;font-weight:400!important;color:#62675F!important;max-width:none!important;white-space:nowrap!important}
+/* GPA semester folders compact, folder tile quieter, progress only when entered */
+.sem-folder{padding:12px 16px!important;gap:12px!important}
+.sem-folder-tile{width:44px!important;height:44px!important;border-radius:8px!important}
+.sem-folder-body b{font-weight:600!important;font-size:16px!important}
+.sem-folder-meta{font-weight:400!important;font-size:14px!important}
+.sem-progress{height:4px!important;margin-top:8px!important}
+/* meta pills -> quiet text */
+.pill,.chip{font-weight:500!important}
+.meta .pill,.ta-file-meta .pill,.test .pill{background:transparent!important;border:0!important;padding:0!important;color:#62675F!important;border-radius:0!important}
+.chip{border-radius:8px!important}
+.chip.active,.chip.act{background:#49651E!important;color:#fff!important}
+.chip::before,.chip.active::before,.chip.act::before{display:none!important;content:none!important}
+.test .meta span,.meta span{background:transparent!important;border:0!important;padding:0!important;color:#62675F!important;font-weight:400!important}
+.test .meta{gap:12px!important}
+/* buttons: one primary colour, radius by size, weight 500/600 */
+.btn-primary,button[type="submit"]{font-weight:600!important}
+.btn-secondary{font-weight:500!important}
+/* footer quiet: links normal weight ink, divider hairline neutral, no gradient */
+.ta-foot-divider{background:#E5E7E0!important;height:1px!important}
+footer nav a{color:#171A17!important;font-weight:400!important}
+footer .brand{letter-spacing:0!important;font-weight:600!important}
+footer .tagline{font-weight:400!important;color:#62675F!important}
+/* accent restraint: headings ink, links ink/green only where action */
+.page-head h1{color:#171A17!important}
+.section-note,.list-count,.soon-note{font-weight:400!important;color:#62675F!important}
+/* type scale clean: kill half-pixel sizes via inheritance on common text */
+.page-head p{font-size:16px!important;line-height:1.55!important;font-weight:400!important}
+/* motion: remove loops/shimmer/float/pulse/gradient; keep search fill, book, page fade */
+*{animation-name:none!important}
+.page.active,section.page{animation:taPageFade .3s ease both!important}
+@keyframes taPageFade{from{opacity:0}to{opacity:1}}
+/* search button animated fill sweep kept (approved) */
+.search-row .btn-primary,.search-form .btn-primary,form .btn-primary{transition:background-color .25s ease,color .25s ease!important}
+/* coming soon quiet, honest, not a badge shout */
+.status,.ta-live-badge{font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
+/* past papers cover: quieter, star unexplained removed visually */
+.ta-file-card .star,.file-star{display:none!important}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -1084,7 +1159,7 @@
 (function(){
   var host=document.getElementById("ta-hero-design10");
   var root=host.attachShadow({mode:"open"});
-  root.innerHTML='<style>'+"\n  :root{\n    --warm:#FAFAF6; --lime:#C5E86C; --deep:#49651E; --charcoal:#171A17;\n    --bg:var(--warm); --ink:var(--charcoal); --muted:#5c6656;\n    --card:#ffffff; --line:#e4e8da; --chip:#eef3df;\n    --shadow:0 10px 30px rgba(38,54,20,.10), 0 2px 8px rgba(38,54,20,.06);\n  }\n  @media (prefers-color-scheme: dark){\n    :root{ --bg:#11150f; --ink:#f2f4ea; --muted:#a9b39c; --card:#1a2016; --line:#2c3524; --chip:#232c1b;\n      --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3); }\n  }\n  *{box-sizing:border-box}\n  html{scroll-behavior:smooth}\n  body{\n    margin:0; background:var(--bg); color:var(--ink);\n    font-family:\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));\n    -webkit-font-smoothing:antialiased;\n  }\n  h1,h2,h3{font-family:Manrope, system-ui, sans-serif; margin:0}\n  .wrap{max-width:1120px; margin:0 auto; padding:20px 16px 56px}\n\n  /* ---------- header ---------- */\n  .brand{display:flex; align-items:center; gap:10px}\n  .brand .ta{\n    background:var(--deep); color:var(--lime); font-family:Manrope,sans-serif; font-weight:800;\n    font-size:20px; line-height:1; padding:9px 10px; border-radius:9px; letter-spacing:.5px;\n  }\n  .brand .series{font-family:Manrope,sans-serif; font-weight:800; font-size:19px; letter-spacing:3px}\n  .brand .sub{display:block; font-size:12.5px; color:var(--muted); letter-spacing:.4px; margin-top:2px}\n  .hero{padding:26px 2px 8px; text-align:left}\n  .hero h1{font-size:clamp(30px,7vw,46px); font-weight:800; line-height:1.08; letter-spacing:-.5px; max-width:16ch}\n  .hero h1 .hl{color:var(--deep); background:linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 94%, transparent 94%); padding:0 2px}\n  @media (prefers-color-scheme: dark){ .hero h1 .hl{color:var(--lime); background:linear-gradient(transparent 62%, rgba(197,232,108,.28) 62%, rgba(197,232,108,.28) 94%, transparent 94%)} }\n  .hero p{margin:12px 0 0; font-size:17px; color:var(--muted)}\n  .hero-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}\n  .pick-chip{\n    display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:8px 16px; border-radius:999px;\n    background:var(--deep); color:#fff; font-weight:700; font-size:15px;\n  }\n  .pick-chip b{color:var(--lime)}\n  .hero-note{font-size:14.5px; color:var(--muted)}\n\n  /* ---------- grid / cards ---------- */\n  .grid{display:grid; grid-template-columns:1fr; gap:22px; margin-top:26px}\n  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }\n  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow)}\n  .stage{\n    position:relative; overflow:hidden; min-height:392px;\n    display:flex; flex-direction:column; align-items:center; justify-content:center;\n    gap:20px; padding:34px 20px 30px; text-align:center; color:var(--charcoal);\n  }\n  .stage.above{flex-direction:column-reverse}\n  .stage-text{position:relative; z-index:3; max-width:34ch}\n  .stage-text h2{font-size:25px; font-weight:800; line-height:1.15; letter-spacing:-.3px}\n  .stage-text p{margin:7px 0 0; font-size:15.5px; opacity:.78}\n  .stage.big-text .stage-text h2{font-size:33px}\n  .stage.small-text .stage-text h2{font-size:21px}\n  .stage.serif .stage-text h2{font-family:Georgia,\"Times New Roman\",serif; font-weight:700; letter-spacing:0}\n  .mini-brand{display:inline-flex; align-items:center; gap:7px; margin-bottom:12px; font-family:Manrope,sans-serif; font-weight:800; letter-spacing:2.5px; font-size:12px}\n  .mini-brand .ta{background:var(--deep); color:var(--lime); padding:4px 6px; border-radius:5px; letter-spacing:.5px; font-size:12px}\n  .dots{display:inline-flex; gap:6px; margin-top:14px}\n  .dots i{width:8px; height:8px; border-radius:50%; background:var(--deep); opacity:.25; animation:dotPulse 1.6s ease-in-out infinite}\n  .dots i:nth-child(2){animation-delay:.22s}.dots i:nth-child(3){animation-delay:.44s}\n  @keyframes dotPulse{0%,100%{opacity:.22; transform:translateY(0)}50%{opacity:1; transform:translateY(-3px)}}\n\n  /* stage themes */\n  .v1{background:var(--warm)}\n  .v2{background:#eef6d8}\n  .v3{background:radial-gradient(120% 90% at 50% 30%, #24381a 0%, #141f10 62%, #0f180c 100%); color:#f4f7ea}\n  .v3 .stage-text p{opacity:.82}\n  .v4{background:#ffffff}\n  .v5{background:linear-gradient(150deg,#f3f8e2 0%, var(--warm) 48%, #e6f0c9 100%)}\n  .v6{background:var(--warm)}\n  .v7{background:linear-gradient(180deg,#f6fae9, var(--warm) 70%)}\n  .v8{background:linear-gradient(180deg, var(--lime) 0 46%, var(--warm) 46% 100%)}\n  .v9{background:#f7f1e3; color:#3a3524}\n  .v10{background:var(--warm)}\n  .v3 .dots i{background:var(--lime)}\n  .ring{\n    position:absolute; z-index:1; width:330px; height:330px; border-radius:50%;\n    border:2px dashed rgba(73,101,30,.45); top:44%; left:50%; margin:-165px 0 0 -165px;\n    animation:ringSpin 26s linear infinite; pointer-events:none;\n  }\n  .ring::after{content:\"\"; position:absolute; inset:16px; border-radius:50%; border:1.5px solid rgba(197,232,108,.8)}\n  @keyframes ringSpin{to{transform:rotate(360deg)}}\n  .halo{\n    position:absolute; z-index:1; width:300px; height:300px; border-radius:50%;\n    background:radial-gradient(circle, rgba(197,232,108,.34) 0%, rgba(197,232,108,0) 68%);\n    top:40%; left:50%; margin:-150px 0 0 -150px; pointer-events:none;\n  }\n  .float-dot{position:absolute; z-index:1; border-radius:50%; background:var(--lime); opacity:.75; pointer-events:none;\n    animation:floaty 4.4s ease-in-out infinite alternate}\n  @keyframes floaty{from{transform:translate3d(0,6px,0)}to{transform:translate3d(0,-10px,0)}}\n\n  /* ---------- the book ---------- */\n  .book-scene{position:relative; z-index:2; perspective:1150px; padding:6px 0 2px}\n  .book-float{will-change:transform}\n  .bobbing{animation:bob 3.8s ease-in-out infinite alternate}\n  @keyframes bob{from{transform:translate3d(0,5px,0)}to{transform:translate3d(0,-7px,0)}}\n  .book-shift{position:relative; will-change:transform}\n  .book{\n    position:relative; width:min(252px,70vw); aspect-ratio:252/178; container-type:inline-size;\n    transform-style:preserve-3d; transform:rotateX(7deg) rotateZ(var(--tilt,-2deg));\n  }\n  .book.size-s{width:min(208px,60vw)}\n  .book.size-l{width:min(288px,78vw)}\n  .book.size-wide{width:min(292px,80vw); aspect-ratio:292/168}\n  .book-shadow{\n    position:absolute; left:8%; right:2%; bottom:-16px; height:26px; border-radius:50%;\n    transform-origin:75% 50%; will-change:transform;\n    background:radial-gradient(50% 50% at 50% 50%, rgba(30,45,16,.34), rgba(30,45,16,0) 72%);\n    pointer-events:none;\n  }\n  .base{position:absolute; top:0; height:100%; border-radius:4px 12px 12px 4px}\n  .base.back-cover{left:50%; width:50%; background:var(--cover-base,#3c5518);\n    box-shadow:5px 7px 16px rgba(30,45,16,.28)}\n  .base.stack{top:2.6%; height:94.8%; width:47.4%; background:var(--page,#fffdf4);\n    box-shadow:inset 0 0 0 1px rgba(73,101,30,.10)}\n  .base.stack.right{left:50.6%; border-radius:2px 9px 9px 2px}\n  .base.stack.left{left:2%; border-radius:9px 2px 2px 9px}\n  .base .lines{position:absolute; inset:12% 12% 10% 14%}\n  .base.stack.left .lines{inset:12% 14% 10% 12%}\n  .spine{\n    position:absolute; top:1%; height:98%; left:calc(50% - 7px); width:14px; z-index:24; pointer-events:none;\n    background:linear-gradient(90deg, rgba(40,58,20,0), rgba(40,58,20,.20) 46%, rgba(40,58,20,.30) 50%, rgba(40,58,20,.20) 54%, rgba(40,58,20,0));\n  }\n  .sheet{\n    position:absolute; left:50%; top:0; width:50%; height:100%;\n    transform-origin:0% 50%; transform-style:preserve-3d; will-change:transform;\n  }\n  .sheet.page{top:2.6%; height:94.8%; width:47.4%; left:50.6%}\n  .face{\n    position:absolute; inset:0; overflow:hidden;\n    backface-visibility:hidden; -webkit-backface-visibility:hidden;\n    border-radius:3px 11px 11px 3px;\n  }\n  .face.back{transform:rotateY(180deg); border-radius:11px 3px 3px 11px}\n  .face.page-face{background:var(--page,#fffdf4); box-shadow:inset 0 0 0 1px rgba(73,101,30,.10)}\n  .face .shade{position:absolute; inset:0; opacity:0; pointer-events:none;\n    background:linear-gradient(90deg, rgba(35,50,18,.55), rgba(35,50,18,.06) 55%, rgba(255,255,255,.35));}\n  .face.back .shade{background:linear-gradient(270deg, rgba(35,50,18,.55), rgba(35,50,18,.06) 55%, rgba(255,255,255,.35))}\n  .lines{\n    background-image:repeating-linear-gradient(to bottom, rgba(90,105,80,.34) 0 3px, transparent 3px 13px);\n    border-radius:2px;\n  }\n  .page-inner{position:absolute; inset:11% 12% 9% 15%; display:flex; flex-direction:column; gap:9px}\n  .face.back .page-inner{inset:11% 15% 9% 12%}\n  .page-inner .bar{height:11px; width:56%; border-radius:4px; background:var(--accent,#49651E); flex:none}\n  .page-inner .bar.lime{background:var(--lime)}\n  .page-inner .block{height:34%; border-radius:7px; flex:none;\n    background:linear-gradient(140deg, var(--accent-soft,#dcebb8), var(--lime)); position:relative; overflow:hidden}\n  .page-inner .block::after{content:\"\"; position:absolute; width:46px; height:46px; border-radius:50%;\n    border:3px solid rgba(255,255,255,.75); right:8px; top:8px}\n  .page-inner .lines{flex:1}\n  .page-inner .pageno{align-self:flex-end; font-size:10px; font-weight:700; color:rgba(73,101,30,.65); flex:none}\n  .face.back .page-inner .pageno{align-self:flex-start}\n\n  /* cover face */\n  .cover-face{color:#fff; display:flex; flex-direction:column; padding:11% 12% 9% 15%}\n  .cover-face .c-ta{\n    align-self:flex-start; background:var(--lime); color:var(--deep);\n    font-family:Manrope,sans-serif; font-weight:800; font-size:17px; font-size:6.8cqw; line-height:1;\n    padding:7px 8px; padding:2.8cqw 3.2cqw; border-radius:7px; letter-spacing:.5px;\n  }\n  .cover-face .c-series{font-family:Manrope,sans-serif; font-weight:800; letter-spacing:4px; letter-spacing:1.6cqw; font-size:15px; font-size:6cqw; margin-top:12px; margin-top:4.5cqw}\n  .cover-face .c-sub{font-size:11.5px; font-size:4.6cqw; opacity:.85; margin-top:4px; letter-spacing:.4px; line-height:1.35}\n  .cover-face .c-rule{height:3px; width:44%; border-radius:3px; background:currentColor; opacity:.55; margin-top:auto}\n  .cover-face .c-foot{font-size:10px; font-size:4cqw; font-weight:700; letter-spacing:1px; letter-spacing:.5cqw; text-transform:uppercase; white-space:nowrap; opacity:.85; margin-top:9px; margin-top:3.5cqw}\n  .cover-face::before{content:\"\"; position:absolute; width:120px; height:120px; border-radius:50%;\n    border:2px solid currentColor; opacity:.22; right:-46px; top:-46px}\n  .cover-face::after{content:\"\"; position:absolute; width:74px; height:74px; border-radius:50%;\n    border:2px solid currentColor; opacity:.16; right:-20px; top:-20px}\n  .cover-face.foil .c-rule{background:var(--lime); opacity:1}\n  .cover-face.outline{box-shadow:inset 0 0 0 2.5px var(--deep)}\n  .inside-face{background:var(--inside,#e9f2d2)}\n  .inside-face .page-inner{inset:14% 16% 12% 13%}\n  .inside-face .big-ta{font-family:Manrope,sans-serif; font-weight:800; font-size:34px; color:rgba(73,101,30,.28); line-height:1}\n\n  /* ---------- card footer ---------- */\n  .card-foot{display:flex; align-items:flex-start; gap:12px; padding:14px 16px 16px}\n  .num{\n    flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;\n    background:var(--deep); color:var(--lime); font-family:Manrope,sans-serif; font-weight:800; font-size:19px;\n  }\n  .card-foot .meta{min-width:0; flex:1}\n  .card-foot h3{font-size:16.5px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap}\n  .rec{font-size:11px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;\n    background:var(--lime); color:var(--deep); padding:3px 8px; border-radius:999px}\n  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}\n  .tag{font-size:12.5px; font-weight:600; color:var(--muted); background:var(--chip); padding:3px 9px; border-radius:999px}\n  .pause-btn{\n    margin-top:1px; position:relative; overflow:hidden; flex:none; min-height:40px; min-width:76px;\n    border:1.5px solid var(--deep); background:transparent; color:var(--deep);\n    font-family:Manrope,sans-serif; font-weight:800; font-size:13.5px; border-radius:999px;\n    padding:9px 16px; cursor:pointer; -webkit-tap-highlight-color:transparent;\n  }\n  @media (prefers-color-scheme: dark){ .pause-btn{color:var(--lime); border-color:var(--lime)} }\n  .pause-btn span{position:relative; z-index:1; transition:color .25s ease}\n  .pause-btn::before{content:\"\"; position:absolute; inset:0; background:var(--deep);\n    transform:scaleX(0); transform-origin:left center; transition:transform .35s cubic-bezier(.22,.8,.3,1)}\n  .pause-btn:active::before, .pause-btn[aria-pressed=\"true\"]::before{transform:scaleX(1)}\n  .pause-btn:active span, .pause-btn[aria-pressed=\"true\"] span{color:var(--lime)}\n  .pause-btn:focus-visible{outline:3px solid var(--lime); outline-offset:2px}\n\n  .foot-note{margin-top:30px; text-align:center; color:var(--muted); font-size:15px}\n  .foot-note b{color:var(--ink)}\n\n  @media (prefers-reduced-motion: reduce){\n    .bobbing,.ring,.float-dot,.dots i{animation:none}\n  }\n\n:host{display:block;font-family:\"Source Sans 3\",system-ui,sans-serif}\n.grid{display:block}\n.card{border:0;box-shadow:none;border-radius:20px;overflow:hidden;background:transparent}\n.card-foot{display:none!important}\n.stage{padding:28px 16px 30px}\n@media(max-width:480px){.ring{width:290px;height:290px;margin:-145px 0 0 -145px}}\n"+'</style><main class="grid" id="grid" aria-label="TA Series upgrading book animation"></main>';
+  root.innerHTML='<style>'+"\n  :root{\n    --warm:#FAFAF6; --lime:#C5E86C; --deep:#49651E; --charcoal:#171A17;\n    --bg:var(--warm); --ink:var(--charcoal); --muted:#5c6656;\n    --card:#ffffff; --line:#e4e8da; --chip:#eef3df;\n    --shadow:0 10px 30px rgba(38,54,20,.10), 0 2px 8px rgba(38,54,20,.06);\n  }\n  @media (prefers-color-scheme: dark){\n    :root{ --bg:#11150f; --ink:#f2f4ea; --muted:#a9b39c; --card:#1a2016; --line:#2c3524; --chip:#232c1b;\n      --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3); }\n  }\n  *{box-sizing:border-box}\n  html{scroll-behavior:smooth}\n  body{\n    margin:0; background:var(--bg); color:var(--ink);\n    font-family:\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));\n    -webkit-font-smoothing:antialiased;\n  }\n  h1,h2,h3{font-family:Manrope, system-ui, sans-serif; margin:0}\n  .wrap{max-width:1120px; margin:0 auto; padding:20px 16px 56px}\n\n  /* ---------- header ---------- */\n  .brand{display:flex; align-items:center; gap:10px}\n  .brand .ta{\n    background:var(--deep); color:var(--lime); font-family:Manrope,sans-serif; font-weight:800;\n    font-size:20px; line-height:1; padding:9px 10px; border-radius:9px; letter-spacing:.5px;\n  }\n  .brand .series{font-family:Manrope,sans-serif; font-weight:800; font-size:19px; letter-spacing:3px}\n  .brand .sub{display:block; font-size:12.5px; color:var(--muted); letter-spacing:.4px; margin-top:2px}\n  .hero{padding:26px 2px 8px; text-align:left}\n  .hero h1{font-size:clamp(30px,7vw,46px); font-weight:800; line-height:1.08; letter-spacing:-.5px; max-width:16ch}\n  .hero h1 .hl{color:var(--deep); background:linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 94%, transparent 94%); padding:0 2px}\n  @media (prefers-color-scheme: dark){ .hero h1 .hl{color:var(--lime); background:linear-gradient(transparent 62%, rgba(197,232,108,.28) 62%, rgba(197,232,108,.28) 94%, transparent 94%)} }\n  .hero p{margin:12px 0 0; font-size:17px; color:var(--muted)}\n  .hero-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}\n  .pick-chip{\n    display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:8px 16px; border-radius:999px;\n    background:var(--deep); color:#fff; font-weight:700; font-size:15px;\n  }\n  .pick-chip b{color:var(--lime)}\n  .hero-note{font-size:14.5px; color:var(--muted)}\n\n  /* ---------- grid / cards ---------- */\n  .grid{display:grid; grid-template-columns:1fr; gap:22px; margin-top:26px}\n  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }\n  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow)}\n  .stage{\n    position:relative; overflow:hidden; min-height:392px;\n    display:flex; flex-direction:column; align-items:center; justify-content:center;\n    gap:20px; padding:34px 20px 30px; text-align:center; color:var(--charcoal);\n  }\n  .stage.above{flex-direction:column-reverse}\n  .stage-text{position:relative; z-index:3; max-width:34ch}\n  .stage-text h2{font-size:25px; font-weight:800; line-height:1.15; letter-spacing:-.3px}\n  .stage-text p{margin:7px 0 0; font-size:15.5px; opacity:.78}\n  .stage.big-text .stage-text h2{font-size:33px}\n  .stage.small-text .stage-text h2{font-size:21px}\n  .stage.serif .stage-text h2{font-family:Georgia,\"Times New Roman\",serif; font-weight:700; letter-spacing:0}\n  .mini-brand{display:inline-flex; align-items:center; gap:7px; margin-bottom:12px; font-family:Manrope,sans-serif; font-weight:800; letter-spacing:2.5px; font-size:12px}\n  .mini-brand .ta{background:var(--deep); color:var(--lime); padding:4px 6px; border-radius:5px; letter-spacing:.5px; font-size:12px}\n  .dots{display:inline-flex; gap:6px; margin-top:14px}\n  .dots i{width:8px; height:8px; border-radius:50%; background:var(--deep); opacity:.25; animation:dotPulse 1.6s ease-in-out infinite}\n  .dots i:nth-child(2){animation-delay:.22s}.dots i:nth-child(3){animation-delay:.44s}\n  @keyframes dotPulse{0%,100%{opacity:.22; transform:translateY(0)}50%{opacity:1; transform:translateY(-3px)}}\n\n  /* stage themes */\n  .v1{background:var(--warm)}\n  .v2{background:#eef6d8}\n  .v3{background:radial-gradient(120% 90% at 50% 30%, #24381a 0%, #141f10 62%, #0f180c 100%); color:#f4f7ea}\n  .v3 .stage-text p{opacity:.82}\n  .v4{background:#ffffff}\n  .v5{background:linear-gradient(150deg,#f3f8e2 0%, var(--warm) 48%, #e6f0c9 100%)}\n  .v6{background:var(--warm)}\n  .v7{background:linear-gradient(180deg,#f6fae9, var(--warm) 70%)}\n  .v8{background:linear-gradient(180deg, var(--lime) 0 46%, var(--warm) 46% 100%)}\n  .v9{background:#f7f1e3; color:#3a3524}\n  .v10{background:var(--warm)}\n  .v3 .dots i{background:var(--lime)}\n  .ring{\n    position:absolute; z-index:1; width:330px; height:330px; border-radius:50%;\n    border:2px dashed rgba(73,101,30,.45); top:44%; left:50%; margin:-165px 0 0 -165px;\n    animation:ringSpin 26s linear infinite; pointer-events:none;\n  }\n  .ring::after{content:\"\"; position:absolute; inset:16px; border-radius:50%; border:1.5px solid rgba(197,232,108,.8)}\n  @keyframes ringSpin{to{transform:rotate(360deg)}}\n  .halo{\n    position:absolute; z-index:1; width:300px; height:300px; border-radius:50%;\n    background:radial-gradient(circle, rgba(197,232,108,.34) 0%, rgba(197,232,108,0) 68%);\n    top:40%; left:50%; margin:-150px 0 0 -150px; pointer-events:none;\n  }\n  .float-dot{position:absolute; z-index:1; border-radius:50%; background:var(--lime); opacity:.75; pointer-events:none;\n    animation:floaty 4.4s ease-in-out infinite alternate}\n  @keyframes floaty{from{transform:translate3d(0,6px,0)}to{transform:translate3d(0,-10px,0)}}\n\n  /* ---------- the book ---------- */\n  .book-scene{position:relative; z-index:2; perspective:1150px; padding:6px 0 2px}\n  .book-float{will-change:transform}\n  .bobbing{animation:bob 3.8s ease-in-out infinite alternate}\n  @keyframes bob{from{transform:translate3d(0,5px,0)}to{transform:translate3d(0,-7px,0)}}\n  .book-shift{position:relative; will-change:transform}\n  .book{\n    position:relative; width:min(252px,70vw); aspect-ratio:252/178; container-type:inline-size;\n    transform-style:preserve-3d; transform:rotateX(7deg) rotateZ(var(--tilt,-2deg));\n  }\n  .book.size-s{width:min(208px,60vw)}\n  .book.size-l{width:min(288px,78vw)}\n  .book.size-wide{width:min(292px,80vw); aspect-ratio:292/168}\n  .book-shadow{\n    position:absolute; left:8%; right:2%; bottom:-16px; height:26px; border-radius:50%;\n    transform-origin:75% 50%; will-change:transform;\n    background:radial-gradient(50% 50% at 50% 50%, rgba(30,45,16,.34), rgba(30,45,16,0) 72%);\n    pointer-events:none;\n  }\n  .base{position:absolute; top:0; height:100%; border-radius:4px 12px 12px 4px}\n  .base.back-cover{left:50%; width:50%; background:var(--cover-base,#3c5518);\n    box-shadow:5px 7px 16px rgba(30,45,16,.28)}\n  .base.stack{top:2.6%; height:94.8%; width:47.4%; background:var(--page,#fffdf4);\n    box-shadow:inset 0 0 0 1px rgba(73,101,30,.10)}\n  .base.stack.right{left:50.6%; border-radius:2px 9px 9px 2px}\n  .base.stack.left{left:2%; border-radius:9px 2px 2px 9px}\n  .base .lines{position:absolute; inset:12% 12% 10% 14%}\n  .base.stack.left .lines{inset:12% 14% 10% 12%}\n  .spine{\n    position:absolute; top:1%; height:98%; left:calc(50% - 7px); width:14px; z-index:24; pointer-events:none;\n    background:linear-gradient(90deg, rgba(40,58,20,0), rgba(40,58,20,.20) 46%, rgba(40,58,20,.30) 50%, rgba(40,58,20,.20) 54%, rgba(40,58,20,0));\n  }\n  .sheet{\n    position:absolute; left:50%; top:0; width:50%; height:100%;\n    transform-origin:0% 50%; transform-style:preserve-3d; will-change:transform;\n  }\n  .sheet.page{top:2.6%; height:94.8%; width:47.4%; left:50.6%}\n  .face{\n    position:absolute; inset:0; overflow:hidden;\n    backface-visibility:hidden; -webkit-backface-visibility:hidden;\n    border-radius:3px 11px 11px 3px;\n  }\n  .face.back{transform:rotateY(180deg); border-radius:11px 3px 3px 11px}\n  .face.page-face{background:var(--page,#fffdf4); box-shadow:inset 0 0 0 1px rgba(73,101,30,.10)}\n  .face .shade{position:absolute; inset:0; opacity:0; pointer-events:none;\n    background:linear-gradient(90deg, rgba(35,50,18,.55), rgba(35,50,18,.06) 55%, rgba(255,255,255,.35));}\n  .face.back .shade{background:linear-gradient(270deg, rgba(35,50,18,.55), rgba(35,50,18,.06) 55%, rgba(255,255,255,.35))}\n  .lines{\n    background-image:repeating-linear-gradient(to bottom, rgba(90,105,80,.34) 0 3px, transparent 3px 13px);\n    border-radius:2px;\n  }\n  .page-inner{position:absolute; inset:11% 12% 9% 15%; display:flex; flex-direction:column; gap:9px}\n  .face.back .page-inner{inset:11% 15% 9% 12%}\n  .page-inner .bar{height:11px; width:56%; border-radius:4px; background:var(--accent,#49651E); flex:none}\n  .page-inner .bar.lime{background:var(--lime)}\n  .page-inner .block{height:34%; border-radius:7px; flex:none;\n    background:linear-gradient(140deg, var(--accent-soft,#dcebb8), var(--lime)); position:relative; overflow:hidden}\n  .page-inner .block::after{content:\"\"; position:absolute; width:46px; height:46px; border-radius:50%;\n    border:3px solid rgba(255,255,255,.75); right:8px; top:8px}\n  .page-inner .lines{flex:1}\n  .page-inner .pageno{align-self:flex-end; font-size:10px; font-weight:700; color:rgba(73,101,30,.65); flex:none}\n  .face.back .page-inner .pageno{align-self:flex-start}\n\n  /* cover face */\n  .cover-face{color:#fff; display:flex; flex-direction:column; padding:11% 12% 9% 15%}\n  .cover-face .c-ta{\n    align-self:flex-start; background:var(--lime); color:var(--deep);\n    font-family:Manrope,sans-serif; font-weight:800; font-size:17px; font-size:6.8cqw; line-height:1;\n    padding:7px 8px; padding:2.8cqw 3.2cqw; border-radius:7px; letter-spacing:.5px;\n  }\n  .cover-face .c-series{font-family:Manrope,sans-serif; font-weight:800; letter-spacing:4px; letter-spacing:1.6cqw; font-size:15px; font-size:6cqw; margin-top:12px; margin-top:4.5cqw}\n  .cover-face .c-sub{font-size:11.5px; font-size:4.6cqw; opacity:.85; margin-top:4px; letter-spacing:.4px; line-height:1.35}\n  .cover-face .c-rule{height:3px; width:44%; border-radius:3px; background:currentColor; opacity:.55; margin-top:auto}\n  .cover-face .c-foot{font-size:10px; font-size:4cqw; font-weight:700; letter-spacing:1px; letter-spacing:.5cqw; text-transform:uppercase; white-space:nowrap; opacity:.85; margin-top:9px; margin-top:3.5cqw}\n  .cover-face::before{content:\"\"; position:absolute; width:120px; height:120px; border-radius:50%;\n    border:2px solid currentColor; opacity:.22; right:-46px; top:-46px}\n  .cover-face::after{content:\"\"; position:absolute; width:74px; height:74px; border-radius:50%;\n    border:2px solid currentColor; opacity:.16; right:-20px; top:-20px}\n  .cover-face.foil .c-rule{background:var(--lime); opacity:1}\n  .cover-face.outline{box-shadow:inset 0 0 0 2.5px var(--deep)}\n  .inside-face{background:var(--inside,#e9f2d2)}\n  .inside-face .page-inner{inset:14% 16% 12% 13%}\n  .inside-face .big-ta{font-family:Manrope,sans-serif; font-weight:800; font-size:34px; color:rgba(73,101,30,.28); line-height:1}\n\n  /* ---------- card footer ---------- */\n  .card-foot{display:flex; align-items:flex-start; gap:12px; padding:14px 16px 16px}\n  .num{\n    flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;\n    background:var(--deep); color:var(--lime); font-family:Manrope,sans-serif; font-weight:800; font-size:19px;\n  }\n  .card-foot .meta{min-width:0; flex:1}\n  .card-foot h3{font-size:16.5px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap}\n  .rec{font-size:11px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;\n    background:var(--lime); color:var(--deep); padding:3px 8px; border-radius:999px}\n  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}\n  .tag{font-size:12.5px; font-weight:600; color:var(--muted); background:var(--chip); padding:3px 9px; border-radius:999px}\n  .pause-btn{\n    margin-top:1px; position:relative; overflow:hidden; flex:none; min-height:40px; min-width:76px;\n    border:1.5px solid var(--deep); background:transparent; color:var(--deep);\n    font-family:Manrope,sans-serif; font-weight:800; font-size:13.5px; border-radius:999px;\n    padding:9px 16px; cursor:pointer; -webkit-tap-highlight-color:transparent;\n  }\n  @media (prefers-color-scheme: dark){ .pause-btn{color:var(--lime); border-color:var(--lime)} }\n  .pause-btn span{position:relative; z-index:1; transition:color .25s ease}\n  .pause-btn::before{content:\"\"; position:absolute; inset:0; background:var(--deep);\n    transform:scaleX(0); transform-origin:left center; transition:transform .35s cubic-bezier(.22,.8,.3,1)}\n  .pause-btn:active::before, .pause-btn[aria-pressed=\"true\"]::before{transform:scaleX(1)}\n  .pause-btn:active span, .pause-btn[aria-pressed=\"true\"] span{color:var(--lime)}\n  .pause-btn:focus-visible{outline:3px solid var(--lime); outline-offset:2px}\n\n  .foot-note{margin-top:30px; text-align:center; color:var(--muted); font-size:15px}\n  .foot-note b{color:var(--ink)}\n\n  @media (prefers-reduced-motion: reduce){\n    .bobbing,.ring,.float-dot,.dots i{animation:none}\n  }\n\n:host{display:block;font-family:\"Source Sans 3\",system-ui,sans-serif}\n.grid{display:block}\n.card{border:0;box-shadow:none;border-radius:20px;overflow:hidden;background:transparent}\n.card-foot{display:none!important}.mini-brand{display:none!important}.stage-text h2{font-weight:700!important}.stage-text p{font-weight:400!important}\n.stage{padding:28px 16px 30px}\n@media(max-width:480px){.ring{width:290px;height:290px;margin:-145px 0 0 -145px}}\n"+'</style><main class="grid" id="grid" aria-label="TA Series book animation"></main>';
 
 (function(){
   "use strict";
@@ -1264,7 +1339,7 @@
     stage.setAttribute("role", "img");
     stage.setAttribute("aria-label",
       "Design 10" + ", " + cfg.name + ": an animated TA Series book opening and flipping its pages. " +
-      "We are upgrading the system. Please wait, coming back soon.");
+      "BS Nursing study resources for KMU students.");
 
     if(cfg.ring) stage.appendChild(el("div", "ring"));
     if(cfg.halo) stage.appendChild(el("div", "halo"));
@@ -1285,8 +1360,8 @@
     var text = el("div", "stage-text");
     text.innerHTML =
       (cfg.brand ? '<span class="mini-brand"><span class="ta">TA</span> SERIES</span>' : "") +
-      "<h2>We are upgrading the system</h2>" +
-      "<p>Please wait, coming back soon.</p>" +
+      "<h2>BS Nursing Study Resources</h2>" +
+      "<p>Notes, solved past papers, practice tests and results for KMU students.</p>" +
       (cfg.dots ? '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' : "");
     stage.appendChild(text);
     card.appendChild(stage);
@@ -1377,7 +1452,7 @@
   </div>
 
   <section>
-    <h2>Explore the Library</h2>
+    <h2>Library</h2>
     <div class="rows">
       <a class="row" href="#/study-library">
         <span class="row-num">01</span>
@@ -1432,7 +1507,7 @@
       <div class="row" aria-disabled="true">
         <span class="row-num">08</span>
         <span class="row-text"><h3>NCLEX Preparation</h3>
-        <p>Coming Soon.</p></span>
+        <p>Coming soon</p></span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </div>
     </div>
@@ -1631,12 +1706,12 @@
     <p>Pick a semester and subject to practise MCQs or take a timed Exam Mode test.</p>
   </div>
   <div class="search-row">
-    <input class="search-field" type="search" placeholder="Search tests, subjects and chapters..." aria-label="Search tests, subjects and chapters">
+    <input class="search-field" type="search" placeholder="Search tests..." aria-label="Search tests">
     <button class="btn-primary" type="button" data-search-btn>Search</button>
   </div>
   <section>
-    <h2>Filter by semester</h2>
-    <p class="section-note">Only semesters with live tests are shown.</p>
+    <h2>Semester</h2>
+    
     <div class="chips">
       <button class="chip" type="button" data-sem="all">All</button>
       <button class="chip active" type="button" data-sem="2"><span class="dot"></span>Semester 2</button>
@@ -1648,7 +1723,7 @@
   </section>
   <section>
     <h2 data-list-title>Semester 2 tests</h2>
-    <p class="list-count" data-list-count>9 subjects &middot; live now</p>
+    <p class="list-count" data-list-count>9 subjects</p>
     <div class="test-list" data-test-list>
       <div class="test" data-test-card="ap-ii">
         <h3>Anatomy &amp; Physiology II</h3>
@@ -1709,7 +1784,7 @@
   <div class="mdcat">
     <h3>MDCAT Practice Tests</h3>
     <p>University papers &mdash; KMU, UHS, DUHS, LUMHS, BUMHS, NUMS and SZABMU. Full Paper time is the real paper time: 1 minute per MCQ.</p>
-    <p class="status">Coming Soon.</p><p><a class="btn-secondary" href="#/mdcat">Open Medical &amp; Dental Entry Tests</a></p>
+    <p class="status">Coming soon</p><p><a class="btn-secondary" href="#/mdcat">Open Medical &amp; Dental Entry Tests</a></p>
   </div>
 </section>
 
@@ -1870,7 +1945,7 @@
   </div>
   <label class="res-search-pill" for="results-search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-    <input id="results-search" type="search" placeholder="Search results, e.g. BSN 4th 22-26&hellip;" aria-label="Search results">
+    <input id="results-search" type="search" placeholder="Search results..." aria-label="Search results">
   </label>
   <section class="res-steps">
     <p class="res-crumbs" data-res-crumbs>Results</p>
@@ -2156,7 +2231,7 @@
     <p class="count"><span data-past-count>17 books</span></p>
   </div>
   <div class="search-row">
-    <input class="search-field" type="search" placeholder="Search past paper books..." aria-label="Search past paper books" data-past-search>
+    <input class="search-field" type="search" placeholder="Search books..." aria-label="Search past paper books" data-past-search>
     <button class="btn-primary" type="button" data-past-search-btn>Search</button>
   </div>
   <section><div data-past-list></div>
@@ -2202,17 +2277,17 @@
   </div>
   <section>
     <div class="prov">Khyber Pakhtunkhwa</div>
-    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-kmu" target="_blank" rel="noopener"><div class="tile">KMU</div><div class="urow-text"><h3>Khyber Medical University</h3><p>3 papers &middot; 580 MCQs &middot; Tap to open</p></div><div class="not-open">Coming Soon &rsaquo;</div></a>
+    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-kmu" target="_blank" rel="noopener"><div class="tile">KMU</div><div class="urow-text"><h3>Khyber Medical University</h3><p>3 papers &middot; 580 MCQs</p></div><div class="not-open" aria-hidden="true">&rsaquo;</div></a>
     <div class="prov">Punjab</div>
-    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-uhs" target="_blank" rel="noopener"><div class="tile">UHS</div><div class="urow-text"><h3>University of Health Sciences</h3><p>10 papers &middot; 2,095 MCQs &middot; Tap to open</p></div><div class="not-open">Coming Soon &rsaquo;</div></a>
+    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-uhs" target="_blank" rel="noopener"><div class="tile">UHS</div><div class="urow-text"><h3>University of Health Sciences</h3><p>10 papers &middot; 2,095 MCQs</p></div><div class="not-open" aria-hidden="true">&rsaquo;</div></a>
     <div class="prov">Sindh</div>
-    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-duhs" target="_blank" rel="noopener"><div class="tile">DUHS</div><div class="urow-text"><h3>Dow University of Health Sciences</h3><p>2 papers &middot; 299 MCQs &middot; Tap to open</p></div><div class="not-open">Coming Soon &rsaquo;</div></a>
+    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-duhs" target="_blank" rel="noopener"><div class="tile">DUHS</div><div class="urow-text"><h3>Dow University of Health Sciences</h3><p>2 papers &middot; 299 MCQs</p></div><div class="not-open" aria-hidden="true">&rsaquo;</div></a>
     <div class="urow"><div class="tile">LUMHS</div><div class="urow-text"><h3>Liaquat University of Medical &amp; Health Sciences</h3><p>MDCAT &middot; MBBS &amp; BDS entry test</p></div><div class="not-open">Coming Soon</div></div>
     <div class="prov">Balochistan</div>
-    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-bumhs" target="_blank" rel="noopener"><div class="tile sm">BUMHS</div><div class="urow-text"><h3>Bolan University of Medical &amp; Health Sciences</h3><p>2 papers &middot; 360 MCQs &middot; Tap to open</p></div><div class="not-open">Coming Soon &rsaquo;</div></a>
+    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-bumhs" target="_blank" rel="noopener"><div class="tile sm">BUMHS</div><div class="urow-text"><h3>Bolan University of Medical &amp; Health Sciences</h3><p>2 papers &middot; 360 MCQs</p></div><div class="not-open" aria-hidden="true">&rsaquo;</div></a>
     <div class="prov">Federal</div>
-    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-nums" target="_blank" rel="noopener"><div class="tile">NUMS</div><div class="urow-text"><h3>National University of Medical Sciences</h3><p>4 papers &middot; 592 MCQs &middot; Tap to open</p></div><div class="not-open">Coming Soon &rsaquo;</div></a>
-    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-szabmu" target="_blank" rel="noopener"><div class="tile sm">SZABMU</div><div class="urow-text"><h3>Shaheed Zulfiqar Ali Bhutto Medical University</h3><p>2 papers &middot; 380 MCQs &middot; Tap to open</p></div><div class="not-open">Coming Soon &rsaquo;</div></a>
+    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-nums" target="_blank" rel="noopener"><div class="tile">NUMS</div><div class="urow-text"><h3>National University of Medical Sciences</h3><p>4 papers &middot; 592 MCQs</p></div><div class="not-open" aria-hidden="true">&rsaquo;</div></a>
+    <a class="urow ta-uni-link" href="https://taseries.com/mdcat-practice-tests.html#uni-szabmu" target="_blank" rel="noopener"><div class="tile sm">SZABMU</div><div class="urow-text"><h3>Shaheed Zulfiqar Ali Bhutto Medical University</h3><p>2 papers &middot; 380 MCQs</p></div><div class="not-open" aria-hidden="true">&rsaquo;</div></a>
   </section>
 </section>
 
@@ -2645,7 +2720,7 @@
   <footer>
     <div class="ta-foot-divider" aria-hidden="true"></div>
     <div class="brand"><span class="ta-tile ta-tile-sm">TA</span> SERIES</div>
-    <div class="tagline">Making Nursing Simple. Empowering Future Nurses.</div>
+    <div class="tagline">KMU BS Nursing notes, solved papers, tests and results.</div>
     <nav>
       <a href="#/study-library">Study Materials</a>
       <a href="#/past-papers">Past Papers</a>
@@ -3283,7 +3358,7 @@ window.TA_PAGES = window.TA_PAGES || {};
         cards.forEach(function (t) { html += cardHtml(t); shown++; });
       });
       var totalShown = groups.reduce(function (n, g) { return n + g.tests.length; }, 0);
-      countEl.textContent = shown + (shown === 1 ? ' subject' : ' subjects') + ' \u00b7 live now';
+      countEl.textContent = shown + (shown === 1 ? ' subject' : ' subjects');
       listEl.innerHTML = html || '<p class="no-match">No test matches that search. Try a subject or chapter name.</p>';
       sectionEl.querySelectorAll('[data-sem]').forEach(function (c) {
         c.classList.toggle('active', c.getAttribute('data-sem') === String(sem));
