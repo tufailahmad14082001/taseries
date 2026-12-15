@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="ta-demo-version" content="2026-12-15-results-live-arrangement">
+<meta name="ta-demo-version" content="2026-12-15-gpa-semester-folders">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1900,18 +1900,55 @@
   <div class="pagehead">
     <div class="eyebrow">EXAMINATION</div>
     <h1>GPA &amp; CGPA Calculator</h1>
-    <p>Calculate your semester GPA or CGPA. KMU BSN old syllabus &middot; 135 credit hours.</p>
+    <p>Calculate your semester GPA or CGPA.</p>
   </div>
-  <div class="sem-chips" role="group" aria-label="Choose a semester calculator">
-    <button class="chip on" type="button" data-sem="1" aria-pressed="true">Semester 1</button>
-    <button class="chip" type="button" data-sem="2" aria-pressed="false">Semester 2</button>
-    <button class="chip" type="button" data-sem="3" aria-pressed="false">Semester 3</button>
-    <button class="chip" type="button" data-sem="4" aria-pressed="false">Semester 4</button>
-    <button class="chip" type="button" data-sem="5" aria-pressed="false">Semester 5</button>
-    <button class="chip" type="button" data-sem="6" aria-pressed="false">Semester 6</button>
-    <button class="chip" type="button" data-sem="7" aria-pressed="false">Semester 7</button>
-    <button class="chip" type="button" data-sem="8" aria-pressed="false">Semester 8</button>
-    <button class="chip cgpa" type="button" data-sem="cgpa" aria-pressed="false">CGPA</button>
+  <p class="gpa-summary">8 semesters &middot; 1 CGPA calculator &middot; 135 credit hours</p>
+  <div class="sem-folders" role="group" aria-label="Choose a semester calculator">
+    <button class="sem-folder on" type="button" data-sem="1" aria-pressed="true">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 1</b><span class="sem-folder-meta" data-folder-meta="1">16 credit hours &middot; 0 of 6 subjects entered</span><span class="sem-progress"><i data-folder-bar="1" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="2" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 2</b><span class="sem-folder-meta" data-folder-meta="2">17 credit hours &middot; 0 of 7 subjects entered</span><span class="sem-progress"><i data-folder-bar="2" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="3" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 3</b><span class="sem-folder-meta" data-folder-meta="3">17 credit hours &middot; 0 of 6 subjects entered</span><span class="sem-progress"><i data-folder-bar="3" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="4" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 4</b><span class="sem-folder-meta" data-folder-meta="4">20 credit hours &middot; 0 of 7 subjects entered</span><span class="sem-progress"><i data-folder-bar="4" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="5" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 5</b><span class="sem-folder-meta" data-folder-meta="5">18 credit hours &middot; 0 of 4 subjects entered</span><span class="sem-progress"><i data-folder-bar="5" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="6" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 6</b><span class="sem-folder-meta" data-folder-meta="6">18 credit hours &middot; 0 of 6 subjects entered</span><span class="sem-progress"><i data-folder-bar="6" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="7" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 7</b><span class="sem-folder-meta" data-folder-meta="7">17 credit hours &middot; 0 of 5 subjects entered</span><span class="sem-progress"><i data-folder-bar="7" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder" type="button" data-sem="8" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>Semester 8</b><span class="sem-folder-meta" data-folder-meta="8">12 credit hours &middot; 0 of 3 subjects entered</span><span class="sem-progress"><i data-folder-bar="8" style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
+    <button class="sem-folder cgpa" type="button" data-sem="cgpa" aria-pressed="false">
+      <span class="sem-folder-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+      <span class="sem-folder-body"><b>CGPA Calculator</b><span class="sem-folder-meta" data-cgpa-meta>All semesters combined &middot; 135 credit hours</span><span class="sem-progress"><i data-cgpa-bar style="width:0%"></i></span></span>
+      <span class="sem-folder-chev" aria-hidden="true">&rsaquo;</span>
+    </button>
   </div>
   <div class="panel" data-role="semester-panel">
     <span class="tag" data-role="example-tag">SEMESTER GPA &middot; EXAMPLE VALUES SHOWN</span>
@@ -3751,6 +3788,32 @@ window.TA_PAGES = window.TA_PAGES || {};
     return { entered: entered, totalCH: totalCH, totalQP: totalQP, hasError: hasError };
   }
 
+  /* Live-style folder cards: 'N credit hours · X of Y subjects entered'
+     plus progress line, from the same marks state as the calculation. */
+  function updateFolderCounts(section) {
+    for (var n = 1; n <= 8; n++) {
+      var calc = calcSemester(n);
+      var total = SEMESTERS[n - 1].subjects.length;
+      var meta = section.querySelector('[data-folder-meta="' + n + '"]');
+      var bar = section.querySelector('[data-folder-bar="' + n + '"]');
+      if (meta) meta.textContent = SEMESTERS[n - 1].ch + ' credit hours \u00b7 ' +
+        calc.entered + ' of ' + total + ' subjects entered';
+      if (bar) bar.style.width = (total ? Math.round(calc.entered / total * 100) : 0) + '%';
+    }
+    var cgpaEntered = 0;
+    for (var i = 1; i <= 8; i++) {
+      var g = parseFloat(gpaState.cgpaGpa[i]);
+      var c = parseFloat(gpaState.cgpaCh[i]);
+      if (!isNaN(g) && g >= 0 && g <= 4 && !isNaN(c) && c > 0) cgpaEntered++;
+    }
+    var cgpaMeta = section.querySelector('[data-cgpa-meta]');
+    var cgpaBar = section.querySelector('[data-cgpa-bar]');
+    if (cgpaMeta) cgpaMeta.textContent = cgpaEntered > 0
+      ? cgpaEntered + ' of 8 semesters entered \u00b7 135 credit hours'
+      : 'All semesters combined \u00b7 135 credit hours';
+    if (cgpaBar) cgpaBar.style.width = Math.round(cgpaEntered / 8 * 100) + '%';
+  }
+
   function updateSemesterResult(section) {
     var n = gpaState.currentSem;
     var calc = calcSemester(n);
@@ -3778,6 +3841,7 @@ window.TA_PAGES = window.TA_PAGES || {};
     }
     var tag = section.querySelector('[data-role="example-tag"]');
     if (tag) tag.style.display = (n === 1 && marksEqualExample(gpaState.marks[1])) ? '' : 'none';
+    updateFolderCounts(section);
   }
 
   function renderSemester(section, n) {
@@ -3787,7 +3851,7 @@ window.TA_PAGES = window.TA_PAGES || {};
     if (title) title.textContent = 'Semester ' + n + ' · ' + sem.ch + ' credit hours';
     var form = section.querySelector('[data-role="semester-form"]');
     if (form) form.innerHTML = semesterFormHTML(n);
-    section.querySelectorAll('.sem-chips .chip').forEach(function (chip) {
+    section.querySelectorAll('.sem-folders .sem-folder').forEach(function (chip) {
       var isOn = chip.getAttribute('data-sem') === String(n);
       chip.classList.toggle('on', isOn);
       chip.setAttribute('aria-pressed', isOn ? 'true' : 'false');
@@ -3847,6 +3911,7 @@ window.TA_PAGES = window.TA_PAGES || {};
       value.textContent = '—';
       detail.textContent = 'Enter a GPA and credit hours for at least one semester.';
     }
+    updateFolderCounts(section);
   }
 
   /* ---- Page registrations ------------------------------------------ */
@@ -3931,11 +3996,11 @@ window.TA_PAGES = window.TA_PAGES || {};
       });
 
       section.addEventListener('click', function (ev) {
-        var chip = ev.target.closest ? ev.target.closest('.sem-chips .chip') : null;
+        var chip = ev.target.closest ? ev.target.closest('.sem-folders .sem-folder') : null;
         if (chip) {
           var sem = chip.getAttribute('data-sem');
           if (sem === 'cgpa') {
-            section.querySelectorAll('.sem-chips .chip').forEach(function (c) {
+            section.querySelectorAll('.sem-folders .sem-folder').forEach(function (c) {
               var on = c === chip;
               c.classList.toggle('on', on);
               c.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3943,6 +4008,8 @@ window.TA_PAGES = window.TA_PAGES || {};
             if (cgpaPanel) cgpaPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           } else {
             renderSemester(section, parseInt(sem, 10));
+            var semPanel = section.querySelector('[data-role="semester-panel"]');
+            if (semPanel) semPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
           return;
         }
@@ -4742,7 +4809,7 @@ function gpaPills(){
 gpaPills();
 var form=document.querySelector('[data-role="semester-form"]');
 if(form&&window.MutationObserver)new MutationObserver(gpaPills).observe(form,{childList:true});
-document.addEventListener('click',function(e){if(e.target.closest('[data-page="gpa-calculator"] .sem-chips'))setTimeout(gpaPills,30);});
+document.addEventListener('click',function(e){if(e.target.closest('[data-page="gpa-calculator"] .sem-folders'))setTimeout(gpaPills,30);});
 })();
 </script>
 
@@ -4829,6 +4896,25 @@ button:active,a:active,.chip:active,.row:active{transform:none!important}
 [data-page="examination-results"] .res-chev{flex:none;font-size:18px;color:#62675F}
 [data-page="examination-results"] [data-static-example]{display:none!important}
 button:active,a:active{transform:none!important}
+</style>
+
+
+<style id="gpa-semester-folders-2026-12-15">
+/* Esum approved: GPA semester selection exactly like live folder cards,
+   demo colours only (Warm White / Lime / Deep Green). No shaking. */
+[data-page="gpa-calculator"] .gpa-summary{margin:14px var(--gutter,16px) 0;font-weight:700;font-size:13.5px;white-space:nowrap;color:#171A17}
+[data-page="gpa-calculator"] .sem-folders{display:flex;flex-direction:column;gap:10px;margin:12px var(--gutter,16px) 0}
+[data-page="gpa-calculator"] .sem-folder{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #E5E7E0;border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:#171A17}
+[data-page="gpa-calculator"] .sem-folder.on{border-color:#49651E;box-shadow:inset 3px 0 0 #C5E86C}
+[data-page="gpa-calculator"] .sem-folder-tile{flex:none;width:58px;height:58px;border-radius:16px;background:#49651E;color:#fff;display:grid;place-items:center}
+[data-page="gpa-calculator"] .sem-folder-tile svg{width:28px;height:28px}
+[data-page="gpa-calculator"] .sem-folder-body{flex:1;min-width:0;display:block}
+[data-page="gpa-calculator"] .sem-folder-body b{display:block;font-size:17px;line-height:1.25}
+[data-page="gpa-calculator"] .sem-folder-meta{display:block;font-size:13.5px;line-height:1.4;color:#62675F;margin-top:2px}
+[data-page="gpa-calculator"] .sem-progress{display:block;height:5px;border-radius:999px;background:#EFF1E4;margin-top:9px;overflow:hidden}
+[data-page="gpa-calculator"] .sem-progress i{display:block;height:100%;border-radius:999px;background:#C5E86C;transition:width .35s ease}
+[data-page="gpa-calculator"] .sem-folder-chev{flex:none;font-size:22px;line-height:1;color:#62675F}
+[data-page="gpa-calculator"] .sem-folder:active{transform:none!important}
 </style>
 
 </body>
