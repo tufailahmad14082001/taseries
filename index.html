@@ -7,7 +7,7 @@
 <meta name="ta-demo-version" content="2026-12-15-unslop-fix">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <title>TA SERIES — BS Nursing Resources</title>
 <style>
   /* ============ TA SERIES shared design tokens (audit fix 2026-12-06) ============
@@ -2886,21 +2886,21 @@ window.TA_PAGES = window.TA_PAGES || {};
                    r.y === 'Slides' ? 'Slides' : r.y === 'MCQs' ? 'MCQs' :
                    r.y === 'Notes' ? 'Notes' : r.y === 'Syllabus' ? 'Document' : (r.y || 'File');
     var metaLine = [typeName, r.f || '', r.s || ''].filter(Boolean).join(' \u00b7 ');
-    var cover;
-    if (r.y === 'Slides') {
-      cover = '<span class="ta-file-cover ta-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8 21l4-2 4 2M7 12l3-3 2 2 4-4"/></svg><small>Slides</small></span>';
-    } else if (r.y === 'Books' || r.y === 'Solved Past Papers') {
-      cover = '<span class="ta-file-cover ta-file-bookcover" aria-hidden="true"><small>TA SERIES</small><b>' + esc(title) + '</b><small>Original PDF cover</small></span>';
-    } else {
-      cover = '<span class="ta-file-cover ta-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><small>' + esc(typeName) + '</small></span>';
-    }
+    var coverTitle = title.replace(/-/g,' ').replace(/\s*[-–—]\s*(II|III|IV|V|I|2|3|4|5)$/i,'').trim() || title;
+    var cover = '<span class="ta-file-cover ta-file-bookcover" aria-hidden="true">' +
+      '<small class="ta-cover-brand">TA SERIES</small>' +
+      '<b class="ta-cover-title">' + esc(coverTitle) + '</b>' +
+      '<small class="ta-cover-type">' + esc(typeName) + '</small>' +
+      '<i class="ta-cover-rule"></i>' +
+      (catLine ? '<small class="ta-cover-cat">' + esc(catLine) + '</small>' : '') +
+      '<small class="ta-cover-author">' + esc(author && author !== 'TA SERIES' ? author : 'Tufail Ahmad') + '</small></span>';
     return '<a class="card ta-file-card ta-file-row" href="#/resource-detail" data-resource="' + idx + '" aria-label="' + esc(title) + '">' +
       cover +
       '<span class="ta-file-main">' +
       '<span class="ta-file-title">' + esc(title) + '</span>' +
-      (author ? '<span class="ta-by">By: ' + esc(author) + '</span>' : '<span class="ta-by ta-by-empty" aria-hidden="true"></span>') +
+      (author ? '<span class="ta-by">By: ' + esc(author) + '</span>' : '') +
       '<span class="ta-file-platform">TA SERIES</span>' +
-      (catLine ? '<span class="ta-file-meta">' + esc(catLine) + '</span>' : '<span class="ta-file-meta" aria-hidden="true"></span>') +
+      (catLine ? '<span class="ta-file-meta">' + esc(catLine) + '</span>' : '') +
       '<span class="ta-file-size">' + esc(metaLine) + '</span>' +
       '</span></a>';
   }
@@ -5069,38 +5069,26 @@ button:active,a:active{transform:none!important}
 
 
 <style id="file-row-approved-2026-12-17">
-/* Approved 2026-12-15/17: balance not forced fill. Exact 390 measurements. */
-.ta-file-row{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;gap:12px!important;align-items:center!important;min-height:118px!important;height:118px!important;padding:5px 14px!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid #E6E7DF!important;border-radius:0!important;background:#FAFAF6!important;margin:0!important;text-decoration:none!important;color:#171A17!important;box-shadow:none!important}
+/* Correct approved 2026-12-17: Source Sans Pro, 89x124 icon cover, row 150. */
+.ta-file-row{display:grid!important;grid-template-columns:89px minmax(0,1fr)!important;gap:20px!important;align-items:center!important;min-height:150px!important;height:auto!important;padding:13px 20px!important;box-sizing:border-box!important;border:0!important;border-bottom:1px solid #E6E7DF!important;border-radius:0!important;background:#fff!important;margin:0!important;text-decoration:none!important;color:#171A17!important;box-shadow:none!important;font-family:"Source Sans Pro","Source Sans 3",Helvetica,Arial,sans-serif!important}
 .ta-file-row:focus-visible{outline:2px solid #49651E;outline-offset:-2px}
-.ta-file-cover{display:flex!important;width:76px!important;height:108px!important;min-height:108px!important;box-sizing:border-box;border:1px solid #E4E5DC;border-radius:3px;background:#fff;color:#49651E;overflow:hidden}
-.ta-file-bookcover{flex-direction:column;justify-content:space-between;padding:8px 7px;text-align:left}
-.ta-file-bookcover small{font-size:7.5px;line-height:1.25;color:#62675F;font-weight:500}
-.ta-file-bookcover b{font-size:11px;line-height:1.3;font-weight:600;color:#171A17;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.ta-file-icon{flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#EFF3E8}
-.ta-file-icon svg{width:34px;height:34px}
-.ta-file-icon small{font-size:10px;line-height:1;color:#49651E;font-weight:500}
-.ta-file-main{display:grid!important;grid-template-rows:38px 16px 14px 14px 14px;row-gap:2px;align-content:center;min-width:0;height:108px;padding:0!important}
-.ta-file-title{font-size:15.5px;line-height:19px;font-weight:600;color:#171A17;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.ta-file-main .ta-by{font-size:13.5px;line-height:16px;font-weight:500;color:#49651E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
-.ta-file-platform{font-size:11.5px;line-height:14px;font-weight:400;color:#171A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ta-file-main .ta-file-meta,.ta-file-main .ta-file-size{font-size:11.5px;line-height:14px;font-weight:400;color:#555B52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
-@media(max-width:340px){
- .ta-file-row{grid-template-columns:64px minmax(0,1fr)!important;gap:10px!important;min-height:101px!important;height:101px!important;padding-inline:12px!important}
- .ta-file-cover{width:64px!important;height:91px!important;min-height:91px!important}
- .ta-file-main{height:91px;grid-template-rows:33px 15px 13px 13px 13px;row-gap:1px}
- .ta-file-title{font-size:14.5px;line-height:16.5px}
- .ta-file-main .ta-by{font-size:12.5px;line-height:15px}
- .ta-file-platform,.ta-file-main .ta-file-meta,.ta-file-main .ta-file-size{font-size:10.75px;line-height:13px}
+.ta-file-row.ta-file-card>.ta-file-cover{display:flex!important;width:89px!important;height:124px!important;min-height:124px!important;box-sizing:border-box;border:1px solid #241b4d;border-radius:6px;background:linear-gradient(160deg,#2b2160,#1d1547)!important;color:#fff;overflow:hidden;box-shadow:0 2px 6px rgba(29,21,71,.25)}
+.ta-file-bookcover{flex-direction:column;padding:9px 8px;text-align:left}
+.ta-cover-brand{font-size:7px;line-height:1.2;letter-spacing:1.2px;color:#C5E86C!important;font-weight:700}
+.ta-cover-title{font-family:Georgia,"Times New Roman",serif;font-size:10px;line-height:1.25;font-weight:700;color:#fff!important;margin-top:5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:normal;overflow-wrap:normal;hyphens:none}
+.ta-cover-type{font-size:8px;line-height:1.3;color:#cfc9ec!important;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-cover-rule{display:block;height:1px;background:rgba(255,255,255,.35);margin:7px 0}
+.ta-cover-cat{font-size:8px;line-height:1.35;color:#cfc9ec!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:normal;overflow-wrap:normal}
+.ta-cover-author{font-size:8px;line-height:1.3;color:#fff!important;font-weight:600;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-file-main{display:flex!important;flex-direction:column;gap:4px;justify-content:center;min-width:0;height:auto;padding:0!important}
+.ta-file-title{font-size:16px;line-height:22px;font-weight:600;color:#171A17;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:normal;overflow-wrap:normal;hyphens:none}
+.ta-file-main .ta-by{font-size:14px;line-height:17px;font-weight:500;color:#49651E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.ta-file-platform{font-size:12px;line-height:15px;font-weight:400;color:#171A17;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-file-main .ta-file-meta,.ta-file-main .ta-file-size{font-size:12px;line-height:15px;font-weight:400;color:#555B52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+@media(max-width:360px){
+ .ta-file-row{gap:14px!important;padding-inline:16px!important}
 }
-
 [data-resource-list],[data-past-list],[data-latest-list]{margin-left:calc(-2*var(--gutter,16px));margin-right:calc(-2*var(--gutter,16px))}
-.ta-file-row>.ta-file-cover{background:#fff!important;color:#49651E!important;min-height:108px!important;border-radius:3px!important;padding:0!important}
-.ta-file-row>.ta-file-bookcover{padding:8px 7px!important}
-.ta-file-row>.ta-file-bookcover *{color:#171A17!important}
-.ta-file-row>.ta-file-bookcover small{color:#62675F!important}
-.ta-file-row>.ta-file-icon{background:#EFF3E8!important;color:#49651E!important}
-.ta-file-bookcover b{overflow-wrap:break-word;hyphens:auto}
-.ta-file-row>.ta-file-icon *{color:#49651E!important;stroke:#49651E}
 </style>
 </body>
 </html>
