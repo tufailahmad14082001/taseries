@@ -1507,7 +1507,7 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
       <div class="row" aria-disabled="true">
         <span class="row-num">08</span>
         <span class="row-text"><h3>NCLEX Preparation</h3>
-        <p>Coming soon</p></span>
+        <p>25 papers \u00b7 4,586 MCQs with official keys</p></span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </div>
     </div>
@@ -1784,7 +1784,7 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
   <div class="mdcat">
     <h3>MDCAT Practice Tests</h3>
     <p>University papers &mdash; KMU, UHS, DUHS, LUMHS, BUMHS, NUMS and SZABMU. Full Paper time is the real paper time: 1 minute per MCQ.</p>
-    <p class="status">Coming soon</p><p><a class="btn-secondary" href="#/mdcat">Open Medical &amp; Dental Entry Tests</a></p>
+    <p><a class="btn-secondary" href="#/mdcat">Open Medical &amp; Dental Entry Tests</a></p>
   </div>
 </section>
 
@@ -1842,7 +1842,7 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
 
 <section class="page" data-page="test-results">
 
-  <div class="crumb"><a href="#/practice-tests">Practice Tests</a> &nbsp;/&nbsp; FON II &nbsp;/&nbsp; <b>Your Result</b></div>
+  <div class="crumb" data-result-crumb><a href="#/practice-tests">Practice Tests</a> &nbsp;/&nbsp; <b>Your Result</b></div>
   <div class="sample-note" data-sample-note>Sample result &mdash; shows how the result screen looks for the Ch 1 test (65 questions). Not a real student&rsquo;s score.</div>
   <div class="result-card">
     <div class="eyebrow">TA SERIES &middot; FON II</div>
@@ -3237,22 +3237,61 @@ window.TA_PAGES = window.TA_PAGES || {};
      65 real questions, verbatim from fon-ii-practice-test.html.
      Fields: n (number), q (stem), o (options), ans (correct option index),
      why (rationale), src (source paper + question, e.g. "2017 - Q1"). */
-  var FON_CH1 = {
-    testId: 'fon-ii',
-    testShort: 'FON II',
-    testTitle: 'Fundamentals of Nursing II',
-    code: 'NU-151',
-    semester: 2,
-    chapterId: 'ch1',
-    chapterNum: 1,
-    chapterName: 'Nursing Process',
-    title: 'Ch 1 \u00b7 Nursing Process \u2014 Practice',
-    questions: [{"n": 1, "q": "The nursing process is utilized to:", "o": ["Provide a systemic, organized and comprehensive approach to meeting the needs of clients", "Encourage the family to make decisions regarding patient's care", "Increase involvement of allied healthcare professionals in decision-making", "None of the above"], "ans": 0, "why": "The nursing process exists to give a systematic, organized, comprehensive framework for meeting client needs.", "src": "2017 · Q1"}, {"n": 2, "q": "Objective data might include:", "o": ["Chest pain", "Complaint of dizziness", "An evaluation of blood pressure", "All of the above"], "ans": 2, "why": "Blood pressure evaluation is measured/observed (objective); chest pain and dizziness are patient-reported (subjective) — the paper marks 'dizziness,' flagged. [Book note: this answer is marked '(see note)' in the book.]", "src": "2017 · Q3"}, {"n": 3, "q": "Goal setting occurs during which phase of the nursing process?", "o": ["Assessment", "Diagnosis", "Planning", "Implementation"], "ans": 2, "why": "Goal setting is a core activity of the planning phase.", "src": "2017 · Q6"}, {"n": 4, "q": "In which step of the nursing process would the nurse ask a patient if the medication relieved his pain?", "o": ["Assessment", "Diagnosis", "Planning", "Evaluation"], "ans": 3, "why": "Checking whether an intervention worked is the evaluation step.", "src": "2017 · Q10"}, {"n": 5, "q": "After a client assessment the nurse suspects hypoxemia. This is based on which symptom:", "o": ["Restlessness", "Bradypnea", "Bradycardia", "Hypotension"], "ans": 0, "why": "Restlessness is an early sign of hypoxemia; bradypnea is wrong — hypoxemia causes tachypnea, not slow breathing (verified online: NCBI Nursing Skills).", "src": "2017 · Q11"}, {"n": 6, "q": "Nurse Petter is making an NCP for his patient. After the collection of data, he knows that all of the following are the subjective data except:", "o": ["Chest pain", "Anxiety", "Blue nails", "Headache"], "ans": 2, "why": "Blue nails (cyanosis) is directly observable — objective, unlike the self-reported symptoms.", "src": "2017 · Q13"}, {"n": 7, "q": "A pulse rate lower than 60 is termed as:", "o": ["Tachycardia", "Bradycardia", "Tachypnea", "Bradypnea"], "ans": 1, "why": "Bradycardia is a pulse rate under 60 bpm.", "src": "2017 · Q15"}, {"n": 8, "q": "Nurse in charge identifies a patient's responses to actual or potential health problems during which step of the nursing process?", "o": ["Assessing", "Diagnosing", "Planning", "Evaluating"], "ans": 1, "why": "Identifying responses to health problems is the nursing diagnosis step.", "src": "2017 · Q23"}, {"n": 9, "q": "Who is known as a lady of the Lamp in nursing history?", "o": ["Rufaida Alaslamiya", "Virginia", "Florence Nightingale", "Mary Seacole"], "ans": 2, "why": "Florence Nightingale is famously called 'The Lady with the Lamp.'", "src": "2017 · Q24"}, {"n": 10, "q": "Which of the following data should the nurse validate?", "o": ["The client's temperature is 101 C0", "The chart says the client is allergic to penicillin", "The client says, \"I feel like my blood sugar is high.\"", "The client's pulse is 104"], "ans": 2, "why": "A vague self-report needs validation with an objective measure (e.g., actual glucose check), unlike the already-measured vitals.", "src": "2017 · Q36"}, {"n": 11, "q": "Which of the following is subjective information to be entered in the client's medical record?", "o": ["Skin warm and dry", "Pain intensity 8 out of 10", "Breath sounds clear to auscultation", "Amber urine in sufficient quantities"], "ans": 1, "why": "Pain intensity as reported by the patient (a subjective rating scale) is subjective data.", "src": "2017 · Q53"}, {"n": 12, "q": "The implementation is in which phase of the nursing process?", "o": ["First", "Second", "Third", "Fourth"], "ans": 3, "why": "Implementation is the fourth step, following assessment, diagnosis, and planning.", "src": "2017 · Q54"}, {"n": 13, "q": "'Hypothermia' is an example of which of the following nursing diagnosis?", "o": ["Risk nursing diagnosis", "Actual nursing diagnosis", "Potential nursing diagnosis", "Wellness nursing diagnosis"], "ans": 1, "why": "Hypothermia, once present, is an actual (not risk/potential) nursing diagnosis.", "src": "2017 · Q55"}, {"n": 14, "q": "Blood pressure measurement is an important part of the patient's data base. It is considered to be:", "o": ["The basis of the nursing diagnosis", "Objective data", "An indicator of the patient's wellbeing", "Subjective data"], "ans": 1, "why": "Blood pressure is a directly measured value — objective data.", "src": "2017 · Q62"}, {"n": 15, "q": "An instrument placed against a patient's chest to hear both lung and heart sounds is known as:", "o": ["Stethoscope", "Otoscope", "Sphygmomanometer", "Ophthalmoscope"], "ans": 0, "why": "A stethoscope is used to auscultate lung and heart sounds.", "src": "2017 · Q66"}, {"n": 16, "q": "An assessment technique that is used to assess the lung sound is:", "o": ["Palpation", "Auscultation", "Inspection", "Percussion"], "ans": 1, "why": "Lung sounds are assessed via auscultation.", "src": "2017 · Q67"}, {"n": 17, "q": "All of the following are the characteristics of the Nursing process except:", "o": ["It is a dynamic Process", "It is a systematic Process", "It is an expensive process", "It is a universal Process"], "ans": 2, "why": "Cost is not a defining characteristic of the nursing process, unlike being dynamic, systematic, and universal.", "src": "2017 · Q69"}, {"n": 18, "q": "A nurse is caring for a patient who states he has had trouble sleeping ever since his job at a factory changed from the day shift to the night shift. Which diagnosis would be most appropriate for this patient?", "o": ["Ineffective Coping: Multiple Stressors of New Job", "Sleep Deprivation: Difficulty Falling Asleep", "Disturbed Sleep Pattern: Altered Sleep-Wake"], "ans": 2, "why": "A shift-related sleep-wake schedule change is best captured as disturbed sleep pattern.", "src": "2020 · Q9"}, {"n": 19, "q": "Assessment and evaluation of heart rate and respiratory rate is an example of which of the following data?", "o": ["Objective data", "Subjective data", "Secondary data", "None of the above"], "ans": 0, "why": "Directly measured vital signs are objective data.", "src": "2020 · Q10"}, {"n": 20, "q": "Which of the following is the purpose of assessment?", "o": ["Establish a database of client response to his or her health status", "Identify client strengths and problems", "Develop an individualized plan of care", "Implement care, prevent illness, and promote wellness"], "ans": 0, "why": "Building the client database is the specific purpose of the assessment phase.", "src": "2020 · Q15"}, {"n": 21, "q": "A nurse is performing an initial assessment for a client. Which is considered subjective information received during the assessment?", "o": ["The client's blood pressure increases when the provider enters the room.", "The client weighs 186 pounds.", "The client rates pain at a level of 6 on the numeric rating scale.", "The client has a pinpoint rash on the face and trunk."], "ans": 2, "why": "A patient-reported pain rating is subjective data.", "src": "2020 · Q19"}, {"n": 22, "q": "The planning step of the nursing process includes which of the following activity?", "o": ["Evaluating goals achievement", "Setting goals and selecting interventions", "Implementing nursing actions", "Assessing and data collection"], "ans": 1, "why": "Setting goals and selecting interventions is the core planning-phase activity.", "src": "2020 · Q21"}, {"n": 23, "q": "A 1st year nursing student developed a nursing care plan for an immunosuppressed patient; he stated that client will remain free from infection throughout hospitalization. This statement is an example of a:", "o": ["Nursing diagnoses", "Short term goal", "Long term goal", "Expected outcome"], "ans": 1, "why": "The goal described is short-term, not long-term (verified online: fundamentals of nursing references).", "src": "2020 · Q22"}, {"n": 24, "q": "Observable and measurable data obtained through physical examination & laboratory and diagnostic testing is called:", "o": ["Subjective data", "Objective data", "Primary data", "Secondary data"], "ans": 1, "why": "Measured/observed clinical findings are objective data.", "src": "2020 · Q28"}, {"n": 25, "q": "Which of the following is the nursing diagnosis?", "o": ["Breathing patterns, ineffective", "Remains constant until a cure is affected", "Breast cancer", "Cerebrovascular accident"], "ans": 0, "why": "'Ineffective breathing pattern' is a properly phrased nursing diagnosis; the others are medical diagnoses/descriptions.", "src": "2020 · Q32"}, {"n": 26, "q": "Which statement best reflects the nurse's assessment of the fifth vital sign?", "o": ["\"Do you have any complaints?\"", "\"Are you experiencing any discomfort right now?\"", "\"Is there anything I can do for you now?\"", "\"Do you have any complaints of pain?\""], "ans": 1, "why": "The fifth vital sign is pain; the best assessment asks directly about discomfort right now, not 'complaints of pain' (verified online: pain management references).", "src": "2021 · Q14"}, {"n": 27, "q": "One of the primary advantages of using a three-part diagnostic statement such as the problem-etiology-signs/symptoms (PES) format is that it:", "o": ["Clearly links the problem to its related cause", "Is quicker and easier to write", "Requires less clinical judgment", "Is preferred by all accreditation bodies"], "ans": 0, "why": "This question's exact wording/options were cut off in the scan; the standard textbook answer is that PES format clearly links the problem to its etiology — flagged as reconstructed. [Book note: this answer is marked '(reconstructed)' in the book.]", "src": "2021 · Q22"}, {"n": 29, "q": "Which of the following nursing diagnoses contains the proper components?", "o": ["Risk for Caregiver Role Strain related to unpredictable illness course", "Risk for Falls related to tendency to collapse when having difficulty breathing", "Impaired Communication related to stroke", "Sleep Deprivation related to fatigue and a noisy environment"], "ans": 0, "why": "All four are plausible properly-formatted diagnoses; this item is ambiguous without the original answer key. [Book note: this answer is marked '(low confidence)' in the book.]", "src": "2021 · Q24"}, {"n": 30, "q": "Hourly checking of vital signs of a feverish patient is the type of assessment?", "o": ["Time-lapsed reassessment", "Initial nursing assessment", "Problem-focused assessment", "Emergency assessment"], "ans": 2, "why": "The assessment described is problem-focused, not a time-lapsed reassessment (verified online: scientific process of nursing references).", "src": "2021 · Q36"}, {"n": 31, "q": "When a client has arrived at the nursing unit from surgery, the nurse is most likely to give priority to which of the following assessments?", "o": ["Pain tolerance", "Pain intensity", "Location of pain", "Pain history"], "ans": 1, "why": "Immediately post-op, assessing current pain intensity is the priority.", "src": "2021 · Q44"}, {"n": 32, "q": "Which of the following principles does the nurse use in selecting interventions for the care plan?", "o": ["Actions should address the etiology of the nursing diagnosis.", "Always select independent interventions when possible.", "There is one best intervention for each goal/outcome.", "Interventions should be 'doing,' not just 'monitoring.'"], "ans": 0, "why": "Interventions should target the underlying etiology (cause) of the diagnosis — the core planning principle.", "src": "2021 · Q46"}, {"n": 33, "q": "When an ethical issue arises, one of the most important nursing responsibilities in managing client care situations is which of the following?", "o": ["Be able to defend the morality of one's own actions", "Remain neutral and detached when making ethical decisions", "Ensure that a team is responsible for deciding ethical questions", "Follow the client and family's wishes exactly"], "ans": 0, "why": "A nurse's actions in an ethical dilemma must be defensible according to moral and ethical standards (Kozier & Erb, Fundamentals of Nursing, Ch. 5). (Verified online, third pass: original paper + Kozier.)", "src": "2021 · Q48"}, {"n": 34, "q": "The nurse with this condition manifests physical and emotional depletion and a negative attitude and self-concept?", "o": ["Caregiver Burden", "Burn out", "Turn over", "Fatigue"], "ans": 1, "why": "Burnout: the nurse with burnout manifests physical and emotional depletion, a negative attitude and low self-esteem (Kozier et al., 2004). (Verified online, third pass: original paper + Kozier/Maslach.)", "src": "2021 · Q49"}, {"n": 35, "q": "A major characteristic of the nursing process is which of the following?", "o": ["A focus on client needs", "Its static nature", "An emphasis on physiology and illness", "Its exclusive use by and with nurses"], "ans": 0, "why": "Client-centered focus is a defining characteristic of the nursing process.", "src": "2021 · Q52"}, {"n": 36, "q": "In the validating activity of the assessing phase of the nursing process, the nurse performs which of the following?", "o": ["Collects subjective data", "Applies a framework to the collected data", "Confirms data is complete and accurate", "Records data in the client record"], "ans": 2, "why": "Validating means confirming the collected data is accurate and complete.", "src": "2021 · Q56"}, {"n": 37, "q": "When initiating the implementation phase of the nursing process, the nurse performs which of the following phases first?", "o": ["Carrying out nursing interventions", "Determining the need for assistance", "Reassessing the client", "Documenting interventions"], "ans": 2, "why": "Reassessing the client's current status is the first step before actually implementing interventions.", "src": "2021 · Q70"}, {"n": 38, "q": "Narrative charting is a traditional part of?", "o": ["POMR", "SOR", "PIE", "CBE"], "ans": 1, "why": "The Source-Oriented Record (SOR) traditionally uses narrative charting.", "src": "2022 · Q36"}, {"n": 39, "q": "Progress notes are written in SOAP format in?", "o": ["POMR", "SOR", "PIE", "CBE"], "ans": 0, "why": "The Problem-Oriented Medical Record (POMR) uses SOAP-format progress notes.", "src": "2022 · Q37"}, {"n": 40, "q": "It uses specific assessment criteria in a particular format, such as human needs or functional health patterns & enables nurses to record nursing data quickly and concisely, and provides an easy-to-read record of the client's condition over time?", "o": ["The flow sheet", "Progress notes", "CBE", "PIE"], "ans": 0, "why": "Flow sheets are designed for quick, concise, structured recording of data over time.", "src": "2022 · Q38"}, {"n": 41, "q": "It is a documentation system in which only abnormal or significant findings or exceptions to norms are recorded?", "o": ["POMR", "SOR", "PIE", "CBE"], "ans": 3, "why": "Charting by Exception (CBE) records only abnormal/significant findings.", "src": "2022 · Q39"}, {"n": 42, "q": "Itching, pain, and feelings of worry are examples of ?", "o": ["Overt data", "Covert data", "Mixed data", "Subjective & objective data"], "ans": 1, "why": "Internal, felt sensations/feelings not directly observable by others are covert (subjective) data.", "src": "2022 · Q40"}, {"n": 43, "q": "A major characteristic of the nursing process is which of the following?", "o": ["A focus on client needs", "Its static nature", "An emphasis on physiology and illness", "Its exclusive use by and with nurses"], "ans": 0, "why": "Client-centered focus is a defining characteristic of the nursing process.", "src": "2022 · Q41"}, {"n": 44, "q": "In the case in which a client is vulnerable to developing a health problem, the nurse chooses which type of nursing diagnosis status?", "o": ["A risk nursing diagnosis", "A syndrome nursing diagnosis", "A health promotion nursing diagnosis", "An actual nursing diagnosis"], "ans": 0, "why": "Vulnerability (not yet occurring) matches a risk nursing diagnosis.", "src": "2022 · Q42"}, {"n": 45, "q": "Hourly checking of vital signs of fever patient?", "o": ["Initial nursing assessment", "Problem-focused assessment", "Emergency assessment", "Time-lapsed reassessment"], "ans": 1, "why": "The assessment described is problem-focused — centred on the identified problem — not a time-lapsed reassessment (verified online: nursing process references).", "src": "2022 · Q43"}, {"n": 46, "q": "This is often referred to as nursing health history or nursing assessment form?", "o": ["Organization of data", "Validation of data", "Documentation of data", "Dissemination of data"], "ans": 0, "why": "The step described is organisation of data, not documentation of data (verified online: nursing process and documentation references).", "src": "2022 · Q44"}, {"n": 47, "q": "A nurse helping a patient in bed. The nurse noticed that the patient has reddened heels; planned to place him on precaution of skin breakdown. It is an example of?", "o": ["Initial planning", "Standardize planning", "Ongoing planning", "Discharge planning"], "ans": 2, "why": "Adjusting the care plan based on a newly noticed finding during care is ongoing planning.", "src": "2022 · Q45"}, {"n": 48, "q": "There are ___ types of nursing intervention?", "o": ["Three", "Two", "Four", "Five"], "ans": 0, "why": "Nursing interventions are classically categorized as independent, dependent, and interdependent — three types.", "src": "2022 · Q46"}, {"n": 49, "q": "An element of quality improvement, rather than quality assurance, is which of the following?", "o": ["Focus is on individual outcomes.", "Evaluates organizational structures.", "Aims to confirm that quality exists.", "Plans corrective actions for problems"], "ans": 1, "why": "Evaluating whole organizational structures/systems is characteristic of quality improvement (vs. individual-focused QA).", "src": "2022 · Q47"}, {"n": 50, "q": "The purpose of the nursing process is to provide care that is:", "o": ["Outcome oriented", "Individualized", "Dynamic", "Systematic"], "ans": 1, "why": "A key purpose of the nursing process is to individualize/personalize care for each client.", "src": "2023 · Q2"}, {"n": 51, "q": "This type of nursing diagnosis has four components?", "o": ["Risk nursing diagnosis", "Actual nursing diagnosis", "Syndrome nursing diagnosis", "Possible nursing diagnosis"], "ans": 1, "why": "An actual nursing diagnosis includes label, definition, defining characteristics, and related factors — four components.", "src": "2023 · Q6"}, {"n": 52, "q": "Interview is one of the data collection methods in the assessment step of the nursing process. How many phases are there for the nurse-patient interview to be considered complete?", "o": ["Two", "Four", "Three", "Five"], "ans": 2, "why": "A complete interview has three phases: opening, body, and closing.", "src": "2023 · Q7"}, {"n": 53, "q": "Nurses often use ___ in the home setting due to logistics, equipment, and client lifestyle?", "o": ["Trial and error", "Insight", "Intuition", "Clinical judgment"], "ans": 0, "why": "Trial and error is the problem-solving approach described, not clinical judgment (verified online: nursing education references).", "src": "2023 · Q9"}, {"n": 54, "q": "To think critically, you need to be able to put aside any assumptions and judgments and merely (simply) analyze the information you receive?", "o": ["Analytical skills", "Identifying Biases", "Creativity", "Open Minded"], "ans": 3, "why": "Setting aside assumptions/judgments to analyze objectively is being open-minded.", "src": "2023 · Q12"}, {"n": 55, "q": "It consists of written notes that include routine care, normal findings, and client problems.", "o": ["Pie charting", "Narrative charting", "Focus charting", "Charting by Exception"], "ans": 1, "why": "Narrative charting captures routine notes on care, findings, and problems in free-text form.", "src": "2023 · Q18"}, {"n": 56, "q": "It includes cognitive flexibility & curiosity.", "o": ["Analytical skills", "Identifying Biases", "Creativity", "Communication"], "ans": 2, "why": "Cognitive flexibility and curiosity are hallmarks of creativity in critical thinking.", "src": "2023 · Q20"}, {"n": 57, "q": "The patient's refusal to look at or eat food is an example of data type:", "o": ["Covert data", "Overt data", "overt to covert data", "None"], "ans": 1, "why": "Directly observable behavior (refusing food) is overt data.", "src": "2023 · Q22"}, {"n": 58, "q": "When initiating the implementation phase of the nursing process, the nurse performs which of the following phases first?", "o": ["Carrying out nursing interventions", "Reassessing the client", "Documenting interventions", "Determining the need for assistance"], "ans": 1, "why": "Reassessing the client's current status comes first before carrying out interventions.", "src": "2023 · Q23"}, {"n": 59, "q": "This method of documentation uses the categories data, action, & response to facilitate charting?", "o": ["Focus charting", "Charting by Exception", "Case management model", "Pie charting"], "ans": 0, "why": "Focus charting uses the DAR (Data, Action, Response) format.", "src": "2023 · Q28"}, {"n": 60, "q": "Under what circumstances is it considered acceptable practice for the nurse to document a nursing activity before it is carried out?", "o": ["When documenting the activity that is routine (e.g., raising the bed rails)", "When the activity occurs at regular intervals (e.g., turning the client in bed)", "When the activity is to be carried out immediately (e.g., a stat medication)", "It is never acceptable."], "ans": 3, "why": "Nurses must always document AFTER performing an action, never before — charting in advance is never acceptable.", "src": "2023 · Q38"}, {"n": 61, "q": "Nursing process is an orderly progression of steps but in reality there is too much interaction & overlapping among all steps. This feature of the nursing process is described as?", "o": ["Dynamic", "Systematic", "Universal in applicability", "Outcome oriented"], "ans": 0, "why": "This overlapping, non-rigid flow between steps describes the process's dynamic nature.", "src": "2023 · Q40"}, {"n": 62, "q": "The purpose of this statement is to describe the health state of the patient as clearly & concisely as possible?", "o": ["Etiology", "Problem", "Defining characteristics", "All of these"], "ans": 1, "why": "The 'problem' statement describes the client's health state clearly and concisely.", "src": "2023 · Q44"}, {"n": 63, "q": "For which nursing diagnoses, no subjective and objective signs are present?", "o": ["Health promotional Nursing Diagnosis", "Risk Nursing Diagnosis", "Wellness Nursing Diagnosis", "Possible Nursing Diagnosis"], "ans": 1, "why": "A risk diagnosis addresses a problem that hasn't occurred yet, so no current signs are present.", "src": "2023 · Q56"}, {"n": 64, "q": "It identifies the physiologic, psychologic, sociologic, and environmental factors believed to be related to a problem as either a reason or a contributing factor?", "o": ["Etiology", "Problem", "Defining characteristics", "Related factors"], "ans": 0, "why": "In a nursing diagnosis, the cause is the etiology — 'related factors' is the NANDA wording for the same element, but the stem asks for etiology (verified online: nursing diagnosis references).", "src": "2023 · Q59"}, {"n": 65, "q": "All are ways to enhance critical thinking in nursing except?", "o": ["Information gathering", "Recognition", "Questioning", "Auditing"], "ans": 3, "why": "Auditing is a quality-review process, not itself a critical-thinking-enhancing technique like the others.", "src": "2023 · Q65"}, {"n": 66, "q": "This system consists of a client care assessment flow sheet and progress notes.", "o": ["POMR", "Charting by Exception", "Focus charting", "PIE charting"], "ans": 3, "why": "PIE charting is the method described (Problem, Intervention, Evaluation) — not charting by exception (verified online: methods for documenting nurses' notes).", "src": "2023 · Q67"}]
-  };
 
   function questionsFor(state) {
-    if (state && state.testId === 'fon-ii' && (!state.chapterId || state.chapterId === 'ch1')) return FON_CH1;
-    return null; /* only FON II Ch 1 is embedded in this single file */
+    return (state && state.currentSet) || null;
+  }
+  function shuffleCopy(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildSet(state) {
+    var data = window.TA_TEST_DATA && window.TA_TEST_DATA[state.testId];
+    var t = getTest(state.testId);
+    if (!data || !t) return null;
+    var all = [];
+    data.chapters.forEach(function (c) {
+      c.questions.forEach(function (q) {
+        var copy = {}; for (var k in q) copy[k] = q[k];
+        copy._chNum = c.num; copy._chName = c.name; all.push(copy);
+      });
+    });
+    var mode = state.mode || 'chapter', qs, label, chNum = null, chName = null;
+    if (mode === 'quick') { qs = shuffleCopy(all).slice(0, 20); label = 'Quick 20'; }
+    else if (mode === 'exam') { qs = shuffleCopy(all).slice(0, 70); label = 'Real Paper \u00b7 70 MCQs \u00b7 90 min'; }
+    else if (mode === 'full') { qs = all; label = 'Full Test \u00b7 all ' + all.length + ' questions'; }
+    else {
+      var ch = null;
+      data.chapters.forEach(function (c) { if (c.id === state.chapterId) ch = c; });
+      if (!ch) return null;
+      qs = all.filter(function (q) { return q._chNum === ch.num && q._chName === ch.name; });
+      label = 'Ch ' + ch.num + ' \u00b7 ' + ch.name; chNum = ch.num; chName = ch.name;
+    }
+    state.chapterName = chName || label;
+    return { title: t.title + ' \u2014 ' + label, chapterName: chName || label,
+             chapterNum: chNum, mode: mode, modeLabel: label, questions: qs };
+  }
+  function ensureSet(state, done) {
+    if (state.currentSet) { done(); return; }
+    if (window.TA_TEST_DATA && window.TA_TEST_DATA[state.testId]) {
+      state.currentSet = buildSet(state); done(); return;
+    }
+    if (state.loadingTest === state.testId) return;
+    state.loadingTest = state.testId;
+    var sc = document.createElement('script');
+    sc.src = 'tests-data/' + state.testId + '.js';
+    sc.onload = function () {
+      state.loadingTest = null;
+      state.currentSet = buildSet(state);
+      done();
+    };
+    sc.onerror = function () {
+      state.loadingTest = null; state.loadError = true; done();
+    };
+    document.head.appendChild(sc);
   }
   function scoreSoFar(state) {
     var set = questionsFor(state), n = 0;
@@ -3262,24 +3301,26 @@ window.TA_PAGES = window.TA_PAGES || {};
     }
     return n;
   }
-  function startTest(state, testId, chapterId) {
-    var t = getTest(testId) || FON_CH1;
+  function startTest(state, testId, chapterId, mode) {
+    var t = getTest(testId);
+    if (!t) { testId = 'fon-ii'; t = getTest(testId); }
     state.testId = testId;
-    state.testShort = t.short || t.testShort;
-    state.testTitle = t.title || t.testTitle;
+    state.testShort = t.short || t.title;
+    state.testTitle = t.title;
     state.code = t.code || '';
-    state.semester = t.semester;
+    state.semester = t.sem;
     state.chapterId = chapterId || null;
+    state.mode = mode || (chapterId ? 'chapter' : null);
     state.chapterName = null;
+    state.currentSet = null;
+    state.loadError = false;
     state.index = 0;
     state.answers = [];
     state.startedAt = Date.now();
+    state.deadline = state.mode === 'exam' ? Date.now() + 90 * 60 * 1000 : null;
     state.lastResult = null;
-    if (testId === 'fon-ii' && (!chapterId || chapterId === 'ch1')) {
-      state.chapterId = 'ch1';
-      state.chapterName = 'Nursing Process';
-      state.testTitle = FON_CH1.title;
-    } else if (chapterId && t.chapters) {
+    state.finished = false;
+    if (chapterId && t.chapters) {
       for (var i = 0; i < t.chapters.length; i++) {
         if (t.chapters[i].id === chapterId) state.chapterName = t.chapters[i].name;
       }
@@ -3297,7 +3338,7 @@ window.TA_PAGES = window.TA_PAGES || {};
     var seconds = state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : 0;
     state.lastResult = {
       testId: state.testId, testShort: state.testShort, testTitle: state.testTitle,
-      chapterName: state.chapterName || 'Nursing Process', total: total,
+      chapterName: state.chapterName || set.modeLabel || '', total: total,
       correct: correct, wrong: wrong, unanswered: total - correct - wrong,
       pct: total ? Math.round(correct / total * 100) : 0,
       seconds: seconds, answers: (state.answers || []).slice(),
@@ -3334,8 +3375,7 @@ window.TA_PAGES = window.TA_PAGES || {};
     section.querySelector('[data-test-list]').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-test]');
       if (!btn) return;
-      startTest(state, btn.getAttribute('data-test'),
-        btn.getAttribute('data-test') === 'fon-ii' ? 'ch1' : null);
+      startTest(state, btn.getAttribute('data-test'), null, null);
       location.hash = '#/test-interface';
     });
     renderList(section);
@@ -3391,7 +3431,7 @@ window.TA_PAGES = window.TA_PAGES || {};
   /* ---------------- 05 Test Interface ---------------- */
   window.TA_PAGES['test-interface'] = function (section) {
     var state = window.TA_STATE;
-    if (!state.testId) startTest(state, 'fon-ii', 'ch1');
+    if (!state.testId) startTest(state, 'fon-ii', null, null);
     if (section.dataset.bound !== '1') {
       section.dataset.bound = '1';
       section.querySelector('[data-prev]').addEventListener('click', function () {
@@ -3419,6 +3459,11 @@ window.TA_PAGES = window.TA_PAGES || {};
 
     function render(sectionEl) {
       var set = questionsFor(state);
+      if (!set && state.mode) {
+        renderChapterPicker(sectionEl, state, true);
+        ensureSet(state, function () { render(sectionEl); });
+        return;
+      }
       var crumb = sectionEl.querySelector('[data-crumb]');
       var titleEl = sectionEl.querySelector('[data-title]');
       var subEl = sectionEl.querySelector('[data-sub]');
@@ -3440,20 +3485,21 @@ window.TA_PAGES = window.TA_PAGES || {};
       if (picker) picker.remove();
       var hint = sectionEl.querySelector('.hint');
       if (hint) hint.style.display = '';
-      var t = getTest(state.testId) || FON_CH1;
+      var t = getTest(state.testId);
       var ch = set.chapterName, total = set.questions.length;
       var qi = state.index, q = set.questions[qi];
       var picked = state.answers ? state.answers[qi] : null;
       var answered = picked != null;
       crumb.innerHTML = '<a href="#/practice-tests">Practice Tests</a> &nbsp;/&nbsp; ' +
-        esc(state.testShort || 'FON II') + ' &nbsp;/&nbsp; <b>Ch ' + set.chapterNum + ' \u00b7 ' + esc(ch) + '</b>';
+        esc(state.testShort || '') + ' &nbsp;/&nbsp; <b>' + esc(set.modeLabel || ch) + '</b>';
       titleEl.textContent = set.title;
-      subEl.textContent = (state.testShort || 'FON II') + ' \u00b7 ' + (state.code || 'NU-151') +
-        ' \u00b7 Semester ' + (state.semester || 2) + ' \u00b7 ' + total + ' questions in this chapter';
+      subEl.textContent = (state.testShort || '') + (state.code ? ' \u00b7 ' + state.code : '') +
+        ' \u00b7 Semester ' + state.semester + ' \u00b7 ' + total + ' questions' +
+        (state.mode === 'exam' && state.deadline ? ' \u00b7 ' + Math.max(0, Math.ceil((state.deadline - Date.now()) / 60000)) + ' min left' : '');
       sectionEl.querySelector('[data-qof]').textContent = 'Question ' + (qi + 1) + ' of ' + total;
       sectionEl.querySelector('[data-score]').textContent = String(scoreSoFar(state));
       sectionEl.querySelector('[data-bar]').style.width = Math.round((qi + 1) / total * 100) + '%';
-      var tag = 'CH ' + set.chapterNum + ' \u00b7 ' + esc(ch.toUpperCase()) + ' \u00b7 Q ' + (qi + 1) + ' OF ' + total;
+      var tag = 'CH ' + (q._chNum || set.chapterNum || '') + ' \u00b7 ' + esc(String(q._chName || ch).toUpperCase()) + ' \u00b7 Q ' + (qi + 1) + ' OF ' + total;
       var opts = '';
       q.o.forEach(function (text, i) {
         var cls = 'opt', mark = '';
@@ -3479,7 +3525,7 @@ window.TA_PAGES = window.TA_PAGES || {};
       nextBtn.innerHTML = (qi === total - 1) ? 'See My Result &rarr;' : 'Next &rarr;';
     }
 
-    function renderChapterPicker(sectionEl, st) {
+    function renderChapterPicker(sectionEl, st, loading) {
       var t = getTest(st.testId);
       var progressEl = sectionEl.querySelector('[data-progress]');
       var qcard = sectionEl.querySelector('[data-qcard]');
@@ -3502,26 +3548,32 @@ window.TA_PAGES = window.TA_PAGES || {};
       var div = document.createElement('div');
       div.setAttribute('data-chpicker', '');
       var rows = (t ? t.chapters : []).map(function (c) {
-        var playable = (st.testId === 'fon-ii' && c.id === 'ch1');
-        return '<button class="row" type="button" data-chapter="' + esc(c.id) + '" data-playable="' + (playable ? '1' : '0') + '">' +
+        return '<button class="row" type="button" data-chapter="' + esc(c.id) + '">' +
           '<span class="row-num">' + String(c.num).padStart(2, '0') + '</span>' +
           '<span class="row-text"><h3>Ch ' + c.num + ' \u00b7 ' + esc(c.name) + '</h3>' +
-          '<p>' + c.count + ' questions' + (playable ? ' \u00b7 included in this file' : ' \u00b7 not included in this file yet') + '</p></span>' +
+          '<p>' + c.count + ' questions</p></span>' +
           '</button>';
       }).join('');
-      div.innerHTML = '<section><h2>Choose a chapter</h2>' +
-        '<p class="section-note">Pick one chapter and practise only its questions.</p>' +
-        '<div class="chpick">' + rows + '</div></section>' +
-        '<div class="note"><b>Only FON II, Ch 1 \u00b7 Nursing Process (65 questions) is included in this single file.</b> ' +
-        'The other chapters\u2019 questions are on the live site and are not copied into this file yet.</div>';
+      var modes = '<div class="chpick">' +
+        '<button class="row" type="button" data-mode="exam"><span class="row-num">70</span><span class="row-text"><h3>Real Paper \u2014 70 MCQs \u00b7 90 min</h3><p>Exam Mode, like the KMU paper</p></span></button>' +
+        '<button class="row" type="button" data-mode="quick"><span class="row-num">20</span><span class="row-text"><h3>Quick \u2014 20 MCQs</h3><p>Short practice round</p></span></button>' +
+        '<button class="row" type="button" data-mode="full"><span class="row-num">All</span><span class="row-text"><h3>Full Test \u2014 all ' + (t ? t.total : '') + ' questions</h3><p>Every question in the book</p></span></button></div>';
+      div.innerHTML = '<section><h2>Choose your test</h2>' +
+        '<p class="section-note">' + (loading ? 'Loading questions\u2026' : (st.loadError ? 'Questions could not load. Check your connection and tap again.' : 'Real Paper, Quick, Full, or practise one chapter.')) + '</p>' +
+        modes + '<h2 style="margin-top:20px">Practice by Chapter</h2>' +
+        '<div class="chpick">' + rows + '</div></section>';
       sectionEl.appendChild(div);
       div.addEventListener('click', function (e) {
+        var modeBtn = e.target.closest('[data-mode]');
+        if (modeBtn) {
+          startTest(state, st.testId, null, modeBtn.getAttribute('data-mode'));
+          render(sectionEl);
+          return;
+        }
         var row = e.target.closest('[data-chapter]');
         if (!row) return;
-        if (row.getAttribute('data-playable') === '1') {
-          startTest(state, 'fon-ii', 'ch1');
-          render(sectionEl);
-        }
+        startTest(state, st.testId, row.getAttribute('data-chapter'), 'chapter');
+        render(sectionEl);
       });
     }
   };
@@ -3535,7 +3587,7 @@ window.TA_PAGES = window.TA_PAGES || {};
       section.querySelector('[data-retry]').addEventListener('click', function () {
         var r = window.TA_STATE.lastResult;
         var testId = r ? r.testId : (window.TA_STATE.testId || 'fon-ii');
-        startTest(window.TA_STATE, testId, testId === 'fon-ii' ? 'ch1' : null);
+        startTest(window.TA_STATE, testId, window.TA_STATE.chapterId, window.TA_STATE.mode || 'chapter');
         location.hash = '#/test-interface';
       });
       section.querySelector('[data-back]').addEventListener('click', function () {
@@ -3567,6 +3619,7 @@ window.TA_PAGES = window.TA_PAGES || {};
     section.querySelector('[data-result-title]').textContent = result.testTitle;
     section.querySelector('[data-pct]').textContent = String(result.pct);
     section.querySelector('[data-score-line]').textContent = result.correct + ' of ' + result.total + ' correct';
+      var rc = section.querySelector('[data-result-crumb]'); if (rc) rc.innerHTML = '<a href="#/practice-tests">Practice Tests</a> &nbsp;/&nbsp; ' + esc(result.testShort || '') + ' &nbsp;/&nbsp; <b>Your Result</b>';
     section.querySelector('[data-bar]').style.width = result.pct + '%';
     section.querySelector('[data-msg]').textContent =
       result.pct >= 80 ? 'Excellent! You really know this. Keep it up.' :
