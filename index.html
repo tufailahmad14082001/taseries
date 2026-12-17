@@ -5102,5 +5102,17 @@ button:active,a:active{transform:none!important}
 .ta-file-row.ta-file-card>.ta-file-cover.ta-type-past-paper{background:linear-gradient(160deg,#33475E,#223140)!important}
 .ta-file-row.ta-file-card>.ta-file-cover.ta-type-document,.ta-file-row.ta-file-card>.ta-file-cover.ta-type-unknown{background:linear-gradient(160deg,#6B6F66,#4C5049)!important}
 </style>
+
+<style id="row-overlap-fix-2026-12-18">
+/* Phone text-boost made flex lines shrink and overlap on single-line titles.
+   Lines must never shrink below their own height; row grows instead. */
+.ta-file-row{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.ta-file-row .ta-file-main{display:flex!important;flex-direction:column!important;gap:4px!important;justify-content:center!important;min-width:0!important;height:auto!important;min-height:0!important}
+.ta-file-row .ta-file-main>*{flex:0 0 auto!important;min-height:0!important}
+.ta-file-row .ta-file-title{display:-webkit-box!important;line-height:1.375!important}
+.ta-file-row .ta-by{display:block!important;line-height:1.35!important}
+.ta-file-row .ta-file-platform{display:block!important;line-height:1.35!important}
+.ta-file-row .ta-file-meta,.ta-file-row .ta-file-size{display:block!important;line-height:1.35!important}
+</style>
 </body>
 </html>
