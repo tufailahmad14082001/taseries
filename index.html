@@ -1240,7 +1240,7 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
 </script>
     <form class="search-row" data-home-search>
       <label class="sr-only" for="home-search-input">Search subjects, notes, books and past papers</label>
-      <input id="home-search-input" class="search-field" type="search" placeholder="Search subjects, topics…" autocomplete="off">
+      <input id="home-search-input" class="search-field" type="search" placeholder="Search subjects…" autocomplete="off">
       <button class="btn-primary" type="submit">Search</button>
     </form>
   </div>
@@ -1342,7 +1342,7 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
   </div>
 
   <div class="search-row">
-    <div class="search-field"><input type="search" placeholder="Search subjects, topics…" aria-label="Search the Study Materials" data-search-input></div>
+    <div class="search-field"><input type="search" placeholder="Search subjects…" aria-label="Search the Study Materials" data-search-input></div>
     <button class="btn-primary" type="button" data-search-btn>Search</button>
   </div>
 
@@ -1986,8 +1986,8 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
       <span class="ta-live-badge">Live &rsaquo;</span>
     </a>
     <div class="ta-subject-card" aria-disabled="true">
-      <span><b>More subjects</b><span>Coming soon</span></span>
-      <span class="ta-live-badge">Coming Soon &rsaquo;</span>
+      <span><b>More subjects</b></span>
+      <span class="ta-live-badge">Coming Soon</span>
     </div>
   </div>
 </section>
@@ -4165,7 +4165,7 @@ var inp=document.getElementById('home-search-input');
 if(inp){
   var phrases=['Search notes, books, past papers...','Search Anatomy notes...','Search solved past papers...','Search Practice Tests...','Search Examination Results...'];
   var pi=0;
-  inp.placeholder='Search subjects, topics…';
+  inp.placeholder='Search subjects…';
   var targets=[].slice.call(document.querySelectorAll('[data-page="home"] .row h3,[data-page="home"] .row p'));
   targets.forEach(function(el){ el.dataset.taText=el.textContent; });
   inp.addEventListener('input',function(){
@@ -4552,7 +4552,7 @@ button[aria-label*="menu" i],.menu-btn,.hamburger{border:1px solid #e5e7e0!impor
 <script id="space-match-js">
 document.addEventListener('DOMContentLoaded',function(){
  // rotating short placeholder 3.20
- document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){el.placeholder='Search subjects, topics…';});
+ document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){el.placeholder='Search subjects…';});
  // hide ugly Options: lines in filters
  document.querySelectorAll('p,div,small').forEach(function(el){if(el.children.length===0&&/^Options:/.test(el.textContent.trim()))el.style.display='none';});
 });
@@ -4645,7 +4645,7 @@ var words=['Search notes...','Search books...','Search past papers...','Search s
 function searchInputs(){return document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input');}
 
 searchInputs().forEach(function(el){
- el.placeholder='Search subjects, topics…';
+ el.placeholder='Search subjects…';
  el.addEventListener('input',function(){
   var row=el.closest('.search-row'); if(!row)return;
   var old=row.querySelector('.ta-suggest'); if(old)old.remove();
@@ -4664,7 +4664,7 @@ searchInputs().forEach(function(el){
  });
  el.addEventListener('blur',function(){setTimeout(function(){var r=el.closest('.search-row');var b=r&&r.querySelector('.ta-suggest');if(b)b.remove();},180);});
 });
-var ri=document.querySelector('#results-search');if(ri){ri.placeholder='Search results, e.g. BSN 4th 22-26\u2026';}
+var ri=document.querySelector('#results-search');if(ri){ri.placeholder='Search results…';}
 /* study folders: semesters direct -> subject folders -> files */
 var sec=document.querySelector('[data-page="study-library"]');
 if(sec&&window.TA_RESOURCES){
@@ -4677,14 +4677,14 @@ if(sec&&window.TA_RESOURCES){
    list.style.display='none';
    var html='<h2>Semesters</h2><p class="section-note">Open a semester, then a subject folder.</p>';
    for(var n=1;n<=8;n++){var c=mats.filter(function(x){return x.d.e===n;}).length;
-     html+=folderBtn(n,'Semester '+n,c+' files','data-sem-folder="'+n+'"');}
+     html+=folderBtn(n,'Semester '+n,c+(c===1?' file':' files'),'data-sem-folder="'+n+'"');}
    host.innerHTML=html;
  }
  function showSubjects(n){
    list.style.display='none';
    var subs={}; mats.filter(function(x){return x.d.e===n;}).forEach(function(x){var j=x.d.j||'Other';subs[j]=(subs[j]||0)+1;});
    var html='<div class="ta-crumbline"><button type="button" data-back-sem>Semesters</button><span>Semester '+n+'</span></div><h2 style="margin-top:12px">Subject folders</h2>';
-   Object.keys(subs).sort().forEach(function(j){html+=folderBtn('▸',j,subs[j]+' files','data-sub-folder="'+esc(j)+'" data-sem-n="'+n+'"');});
+   Object.keys(subs).sort().forEach(function(j){html+=folderBtn('▸',j,subs[j]+(subs[j]===1?' file':' files'),'data-sub-folder="'+esc(j)+'" data-sem-n="'+n+'"');});
    host.innerHTML=html;
  }
  function showFiles(n,subj){
@@ -4692,7 +4692,7 @@ if(sec&&window.TA_RESOURCES){
    host.innerHTML='<div class="ta-crumbline"><button type="button" data-back-sem>Semesters</button><button type="button" data-back-sub="'+n+'">Semester '+n+'</button><span>'+esc(subj)+'</span></div>';
    list.style.display='';
    var h=list.querySelector('h2'); if(h)h.textContent=subj;
-   var note=list.querySelector('[data-list-note]'); if(note)note.textContent=items.length+' files · Semester '+n;
+   var note=list.querySelector('[data-list-note]'); if(note)note.textContent=items.length+(items.length===1?' file':' files')+' · Semester '+n;
    var el=list.querySelector('[data-resource-list]');
    if(el&&window.TA_CARD_HTML)el.innerHTML=items.slice(0,30).map(function(x){return window.TA_CARD_HTML(x.d,x.i);}).join('');
    var lm=list.querySelector('[data-loadmore-wrap]'); if(lm)lm.style.display='none';
@@ -4924,6 +4924,28 @@ button:active,a:active{transform:none!important}
 .opt.selected{border-color:#49651E!important;background:#EFF3E8!important;box-shadow:inset 3px 0 0 #C5E86C}
 @media(max-width:380px){[data-page="home"] .ta-stack-hero{padding:18px 14px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="audit6-fix-2026-12-18">
+/* 1 subject folders: long names wrap, never overlap count/chevron or leave screen */
+.ta-folder{box-sizing:border-box!important;max-width:100%}
+.ta-folder-title{flex:1 1 auto!important;min-width:0!important}
+.ta-folder-title b{white-space:normal!important;overflow-wrap:break-word;word-break:normal;line-height:1.25!important}
+.ta-folder-count,.ta-folder-chev{flex:none!important}
+/* 2 search: input can shrink, placeholder fits */
+.search-row{min-width:0;box-sizing:border-box}
+.search-row .search-field,.search-row input.search-field,.search-row .search-field input{min-width:0!important}
+.search-row button{flex:none}
+/* 3 Past/file meta: semester wraps fully, never ellipsis-hidden */
+.ta-file-row .ta-file-meta,.ta-file-row .ta-file-size{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word}
+.ta-file-row .ta-by,.ta-file-row .ta-file-platform{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word}
+/* 4 GPA summary: wrap with side padding, not edge-to-edge nowrap */
+[data-page="gpa-calculator"] .gpa-summary{white-space:normal!important;box-sizing:border-box;padding-inline:var(--gutter,16px);margin-inline:0!important;line-height:1.45}
+/* 5 Exam star: reserve space, chapter pill never under star */
+[data-page="test-interface"] .qcard{box-sizing:border-box}
+[data-page="test-interface"] .qtag{max-width:calc(100% - 48px);box-sizing:border-box;overflow-wrap:break-word;line-height:1.35}
+[data-page="test-interface"] .ta-star{top:8px!important;right:8px!important}
+/* 6 Flash coming-soon card is not clickable */
+.ta-subject-card[aria-disabled="true"]{cursor:default}
 </style>
 </body>
 </html>
