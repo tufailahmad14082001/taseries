@@ -1149,299 +1149,93 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
 <section class="page" data-page="home">
 
 
-  <div class="hero">
-<!-- TA SERIES Design 10 Premium Ring book hero. Paste this whole block where the old hero was. Keep the search form below it if you want search to stay. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<div id="ta-hero-design10"></div>
+  <div class="hero ta-stack-hero-wrap">
+<style>
+[data-page="home"] .hero.ta-stack-hero-wrap{padding:10px var(--gutter,16px) 8px}
+.ta-stack-hero{display:flex;align-items:center;gap:14px}
+.ta-stack-text{flex:1 1 auto;min-width:0}
+.ta-stack-text h1{font-family:Manrope,system-ui,sans-serif;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#171A17;margin:0}
+.ta-stack-text h1 span{color:#49651E}
+[data-page="home"] .hero .ta-stack-text p{font-size:12.5px!important;line-height:1.4!important;color:#62675F;margin:7px 0 0}
+.ta-stack-label{display:inline-block;margin-top:10px;background:#EFF3E8;color:#49651E;font-weight:700;font-size:11.5px;line-height:1;padding:6px 9px;border-radius:999px}
+.ta-stack-side{flex:0 0 138px;width:138px}
+.ta-stack{position:relative;height:140px}
+.ta-stack-card{position:absolute;left:14px;top:4px;width:100px;height:132px;border-radius:8px;color:#fff;padding:10px 9px;box-sizing:border-box;overflow:hidden;text-decoration:none;box-shadow:0 8px 20px rgba(23,26,23,.22);transition:transform .75s cubic-bezier(.22,.8,.3,1),opacity .75s ease;will-change:transform;display:flex;flex-direction:column}
+.ta-stack-card b{font-family:Manrope,system-ui,sans-serif;font-size:13px;line-height:1.25;font-weight:800;overflow-wrap:normal;word-break:normal;margin-top:17px}
+.ta-stack-card small{font-size:10px;line-height:1.35;opacity:.92}
+.ta-stack-card .ta-stack-type{margin-top:6px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ta-stack-card .ta-stack-rule{display:block;width:34px;height:3px;border-radius:3px;background:#C5E86C;margin-top:auto}
+.ta-stack-card .ta-stack-sem{margin-top:7px;font-weight:700}
+.ta-stack-new{position:absolute;top:8px;right:8px;background:#C5E86C;color:#26380f;font-size:9px;font-weight:800;letter-spacing:.05em;padding:3px 6px;border-radius:999px}
+.ta-stack-card.pos0{transform:translate(0,0) rotate(-2deg);z-index:5;opacity:1}
+.ta-stack-card.pos1{transform:translate(13px,3px) rotate(4deg) scale(.96);z-index:4;opacity:.96}
+.ta-stack-card.pos2{transform:translate(23px,7px) rotate(8deg) scale(.92);z-index:3;opacity:.9}
+.ta-stack-card.pos3{transform:translate(-9px,8px) rotate(-8deg) scale(.9);z-index:2;opacity:.85}
+.ta-stack-card.pos4{transform:translate(0,12px) rotate(0deg) scale(.86);z-index:1;opacity:.75}
+.ta-stack-card.leaving{transform:translate(-58px,-10px) rotate(-16deg) scale(.94);opacity:0;z-index:6}
+.ta-stack-caption{font-size:11.5px;line-height:1.35;color:#3F463D;font-weight:600;text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-stack-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
+.ta-stack-dots i{width:6px;height:6px;border-radius:50%;background:#49651E;opacity:.25}
+.ta-stack-dots i.on{opacity:1}
+[data-page="home"] .ta-stack-hero-wrap .search-row{margin-top:12px}
+@media(max-width:380px){.ta-stack-text h1{font-size:21px}.ta-stack-side{flex-basis:128px;width:128px}.ta-stack-card{left:10px;width:98px}}
+@media(prefers-reduced-motion:reduce){.ta-stack-card{transition:none}}
+</style>
+<div class="ta-stack-hero">
+  <div class="ta-stack-text">
+    <h1>BS Nursing <span>Study Resources</span></h1>
+    <p>Notes, solved past papers, practice tests and results for KMU students.</p>
+    <span class="ta-stack-label">Latest Resources</span>
+  </div>
+  <div class="ta-stack-side">
+    <div class="ta-stack" data-ta-stack aria-label="Latest resources"></div>
+    <div class="ta-stack-caption" data-ta-stack-caption></div>
+    <div class="ta-stack-dots" data-ta-stack-dots aria-hidden="true"></div>
+  </div>
+</div>
 <script>
 (function(){
-  var host=document.getElementById("ta-hero-design10");
-  var root=host.attachShadow({mode:"open"});
-  root.innerHTML='<style>'+"\n  :root{\n    --warm:#FAFAF6; --lime:#C5E86C; --deep:#49651E; --charcoal:#171A17;\n    --bg:var(--warm); --ink:var(--charcoal); --muted:#5c6656;\n    --card:#ffffff; --line:#e4e8da; --chip:#eef3df;\n    --shadow:0 10px 30px rgba(38,54,20,.10), 0 2px 8px rgba(38,54,20,.06);\n  }\n  @media (prefers-color-scheme: dark){\n    :root{ --bg:#11150f; --ink:#f2f4ea; --muted:#a9b39c; --card:#1a2016; --line:#2c3524; --chip:#232c1b;\n      --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3); }\n  }\n  *{box-sizing:border-box}\n  html{scroll-behavior:smooth}\n  body{\n    margin:0; background:var(--bg); color:var(--ink);\n    font-family:\"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", sans-serif;\n    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));\n    -webkit-font-smoothing:antialiased;\n  }\n  h1,h2,h3{font-family:Manrope, system-ui, sans-serif; margin:0}\n  .wrap{max-width:1120px; margin:0 auto; padding:20px 16px 56px}\n\n  /* ---------- header ---------- */\n  .brand{display:flex; align-items:center; gap:10px}\n  .brand .ta{\n    background:var(--deep); color:var(--lime); font-family:Manrope,sans-serif; font-weight:800;\n    font-size:20px; line-height:1; padding:9px 10px; border-radius:9px; letter-spacing:.5px;\n  }\n  .brand .series{font-family:Manrope,sans-serif; font-weight:800; font-size:19px; letter-spacing:3px}\n  .brand .sub{display:block; font-size:12.5px; color:var(--muted); letter-spacing:.4px; margin-top:2px}\n  .hero{padding:26px 2px 8px; text-align:left}\n  .hero h1{font-size:clamp(30px,7vw,46px); font-weight:800; line-height:1.08; letter-spacing:-.5px; max-width:16ch}\n  .hero h1 .hl{color:var(--deep); background:linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 94%, transparent 94%); padding:0 2px}\n  @media (prefers-color-scheme: dark){ .hero h1 .hl{color:var(--lime); background:linear-gradient(transparent 62%, rgba(197,232,108,.28) 62%, rgba(197,232,108,.28) 94%, transparent 94%)} }\n  .hero p{margin:12px 0 0; font-size:17px; color:var(--muted)}\n  .hero-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}\n  .pick-chip{\n    display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:8px 16px; border-radius:999px;\n    background:var(--deep); color:#fff; font-weight:700; font-size:15px;\n  }\n  .pick-chip b{color:var(--lime)}\n  .hero-note{font-size:14.5px; color:var(--muted)}\n\n  /* ---------- grid / cards ---------- */\n  .grid{display:grid; grid-template-columns:1fr; gap:22px; margin-top:26px}\n  @media (min-width:760px){ .grid{grid-template-columns:1fr 1fr} }\n  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow)}\n  .stage{\n    position:relative; overflow:hidden; min-height:392px;\n    display:flex; flex-direction:column; align-items:center; justify-content:center;\n    gap:20px; padding:34px 20px 30px; text-align:center; color:var(--charcoal);\n  }\n  .stage.above{flex-direction:column-reverse}\n  .stage-text{position:relative; z-index:3; max-width:34ch}\n  .stage-text h2{font-size:25px; font-weight:800; line-height:1.15; letter-spacing:-.3px}\n  .stage-text p{margin:7px 0 0; font-size:15.5px; opacity:.78}\n  .stage.big-text .stage-text h2{font-size:33px}\n  .stage.small-text .stage-text h2{font-size:21px}\n  .stage.serif .stage-text h2{font-family:Georgia,\"Times New Roman\",serif; font-weight:700; letter-spacing:0}\n  .mini-brand{display:inline-flex; align-items:center; gap:7px; margin-bottom:12px; font-family:Manrope,sans-serif; font-weight:800; letter-spacing:2.5px; font-size:12px}\n  .mini-brand .ta{background:var(--deep); color:var(--lime); padding:4px 6px; border-radius:5px; letter-spacing:.5px; font-size:12px}\n  .dots{display:inline-flex; gap:6px; margin-top:14px}\n  .dots i{width:8px; height:8px; border-radius:50%; background:var(--deep); opacity:.25; animation:dotPulse 1.6s ease-in-out infinite}\n  .dots i:nth-child(2){animation-delay:.22s}.dots i:nth-child(3){animation-delay:.44s}\n  @keyframes dotPulse{0%,100%{opacity:.22; transform:translateY(0)}50%{opacity:1; transform:translateY(-3px)}}\n\n  /* stage themes */\n  .v1{background:var(--warm)}\n  .v2{background:#eef6d8}\n  .v3{background:radial-gradient(120% 90% at 50% 30%, #24381a 0%, #141f10 62%, #0f180c 100%); color:#f4f7ea}\n  .v3 .stage-text p{opacity:.82}\n  .v4{background:#ffffff}\n  .v5{background:linear-gradient(150deg,#f3f8e2 0%, var(--warm) 48%, #e6f0c9 100%)}\n  .v6{background:var(--warm)}\n  .v7{background:linear-gradient(180deg,#f6fae9, var(--warm) 70%)}\n  .v8{background:linear-gradient(180deg, var(--lime) 0 46%, var(--warm) 46% 100%)}\n  .v9{background:#f7f1e3; color:#3a3524}\n  .v10{background:var(--warm)}\n  .v3 .dots i{background:var(--lime)}\n  .ring{\n    position:absolute; z-index:1; width:330px; height:330px; border-radius:50%;\n    border:2px dashed rgba(73,101,30,.45); top:44%; left:50%; margin:-165px 0 0 -165px;\n    animation:ringSpin 26s linear infinite; pointer-events:none;\n  }\n  .ring::after{content:\"\"; position:absolute; inset:16px; border-radius:50%; border:1.5px solid rgba(197,232,108,.8)}\n  @keyframes ringSpin{to{transform:rotate(360deg)}}\n  .halo{\n    position:absolute; z-index:1; width:300px; height:300px; border-radius:50%;\n    background:radial-gradient(circle, rgba(197,232,108,.34) 0%, rgba(197,232,108,0) 68%);\n    top:40%; left:50%; margin:-150px 0 0 -150px; pointer-events:none;\n  }\n  .float-dot{position:absolute; z-index:1; border-radius:50%; background:var(--lime); opacity:.75; pointer-events:none;\n    animation:floaty 4.4s ease-in-out infinite alternate}\n  @keyframes floaty{from{transform:translate3d(0,6px,0)}to{transform:translate3d(0,-10px,0)}}\n\n  /* ---------- the book ---------- */\n  .book-scene{position:relative; z-index:2; perspective:1150px; padding:6px 0 2px}\n  .book-float{will-change:transform}\n  .bobbing{animation:bob 3.8s ease-in-out infinite alternate}\n  @keyframes bob{from{transform:translate3d(0,5px,0)}to{transform:translate3d(0,-7px,0)}}\n  .book-shift{position:relative; will-change:transform}\n  .book{\n    position:relative; width:min(252px,70vw); aspect-ratio:252/178; container-type:inline-size;\n    transform-style:preserve-3d; transform:rotateX(7deg) rotateZ(var(--tilt,-2deg));\n  }\n  .book.size-s{width:min(208px,60vw)}\n  .book.size-l{width:min(288px,78vw)}\n  .book.size-wide{width:min(292px,80vw); aspect-ratio:292/168}\n  .book-shadow{\n    position:absolute; left:8%; right:2%; bottom:-16px; height:26px; border-radius:50%;\n    transform-origin:75% 50%; will-change:transform;\n    background:radial-gradient(50% 50% at 50% 50%, rgba(30,45,16,.34), rgba(30,45,16,0) 72%);\n    pointer-events:none;\n  }\n  .base{position:absolute; top:0; height:100%; border-radius:4px 12px 12px 4px}\n  .base.back-cover{left:50%; width:50%; background:var(--cover-base,#3c5518);\n    box-shadow:5px 7px 16px rgba(30,45,16,.28)}\n  .base.stack{top:2.6%; height:94.8%; width:47.4%; background:var(--page,#fffdf4);\n    box-shadow:inset 0 0 0 1px rgba(73,101,30,.10)}\n  .base.stack.right{left:50.6%; border-radius:2px 9px 9px 2px}\n  .base.stack.left{left:2%; border-radius:9px 2px 2px 9px}\n  .base .lines{position:absolute; inset:12% 12% 10% 14%}\n  .base.stack.left .lines{inset:12% 14% 10% 12%}\n  .spine{\n    position:absolute; top:1%; height:98%; left:calc(50% - 7px); width:14px; z-index:24; pointer-events:none;\n    background:linear-gradient(90deg, rgba(40,58,20,0), rgba(40,58,20,.20) 46%, rgba(40,58,20,.30) 50%, rgba(40,58,20,.20) 54%, rgba(40,58,20,0));\n  }\n  .sheet{\n    position:absolute; left:50%; top:0; width:50%; height:100%;\n    transform-origin:0% 50%; transform-style:preserve-3d; will-change:transform;\n  }\n  .sheet.page{top:2.6%; height:94.8%; width:47.4%; left:50.6%}\n  .face{\n    position:absolute; inset:0; overflow:hidden;\n    backface-visibility:hidden; -webkit-backface-visibility:hidden;\n    border-radius:3px 11px 11px 3px;\n  }\n  .face.back{transform:rotateY(180deg); border-radius:11px 3px 3px 11px}\n  .face.page-face{background:var(--page,#fffdf4); box-shadow:inset 0 0 0 1px rgba(73,101,30,.10)}\n  .face .shade{position:absolute; inset:0; opacity:0; pointer-events:none;\n    background:linear-gradient(90deg, rgba(35,50,18,.55), rgba(35,50,18,.06) 55%, rgba(255,255,255,.35));}\n  .face.back .shade{background:linear-gradient(270deg, rgba(35,50,18,.55), rgba(35,50,18,.06) 55%, rgba(255,255,255,.35))}\n  .lines{\n    background-image:repeating-linear-gradient(to bottom, rgba(90,105,80,.34) 0 3px, transparent 3px 13px);\n    border-radius:2px;\n  }\n  .page-inner{position:absolute; inset:11% 12% 9% 15%; display:flex; flex-direction:column; gap:9px}\n  .face.back .page-inner{inset:11% 15% 9% 12%}\n  .page-inner .bar{height:11px; width:56%; border-radius:4px; background:var(--accent,#49651E); flex:none}\n  .page-inner .bar.lime{background:var(--lime)}\n  .page-inner .block{height:34%; border-radius:7px; flex:none;\n    background:linear-gradient(140deg, var(--accent-soft,#dcebb8), var(--lime)); position:relative; overflow:hidden}\n  .page-inner .block::after{content:\"\"; position:absolute; width:46px; height:46px; border-radius:50%;\n    border:3px solid rgba(255,255,255,.75); right:8px; top:8px}\n  .page-inner .lines{flex:1}\n  .page-inner .pageno{align-self:flex-end; font-size:10px; font-weight:700; color:rgba(73,101,30,.65); flex:none}\n  .face.back .page-inner .pageno{align-self:flex-start}\n\n  /* cover face */\n  .cover-face{color:#fff; display:flex; flex-direction:column; padding:11% 12% 9% 15%}\n  .cover-face .c-ta{\n    align-self:flex-start; background:var(--lime); color:var(--deep);\n    font-family:Manrope,sans-serif; font-weight:800; font-size:17px; font-size:6.8cqw; line-height:1;\n    padding:7px 8px; padding:2.8cqw 3.2cqw; border-radius:7px; letter-spacing:.5px;\n  }\n  .cover-face .c-series{font-family:Manrope,sans-serif; font-weight:800; letter-spacing:4px; letter-spacing:1.6cqw; font-size:15px; font-size:6cqw; margin-top:12px; margin-top:4.5cqw}\n  .cover-face .c-sub{font-size:11.5px; font-size:4.6cqw; opacity:.85; margin-top:4px; letter-spacing:.4px; line-height:1.35}\n  .cover-face .c-rule{height:3px; width:44%; border-radius:3px; background:currentColor; opacity:.55; margin-top:auto}\n  .cover-face .c-foot{font-size:10px; font-size:4cqw; font-weight:700; letter-spacing:1px; letter-spacing:.5cqw; text-transform:uppercase; white-space:nowrap; opacity:.85; margin-top:9px; margin-top:3.5cqw}\n  .cover-face::before{content:\"\"; position:absolute; width:120px; height:120px; border-radius:50%;\n    border:2px solid currentColor; opacity:.22; right:-46px; top:-46px}\n  .cover-face::after{content:\"\"; position:absolute; width:74px; height:74px; border-radius:50%;\n    border:2px solid currentColor; opacity:.16; right:-20px; top:-20px}\n  .cover-face.foil .c-rule{background:var(--lime); opacity:1}\n  .cover-face.outline{box-shadow:inset 0 0 0 2.5px var(--deep)}\n  .inside-face{background:var(--inside,#e9f2d2)}\n  .inside-face .page-inner{inset:14% 16% 12% 13%}\n  .inside-face .big-ta{font-family:Manrope,sans-serif; font-weight:800; font-size:34px; color:rgba(73,101,30,.28); line-height:1}\n\n  /* ---------- card footer ---------- */\n  .card-foot{display:flex; align-items:flex-start; gap:12px; padding:14px 16px 16px}\n  .num{\n    flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;\n    background:var(--deep); color:var(--lime); font-family:Manrope,sans-serif; font-weight:800; font-size:19px;\n  }\n  .card-foot .meta{min-width:0; flex:1}\n  .card-foot h3{font-size:16.5px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap}\n  .rec{font-size:11px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;\n    background:var(--lime); color:var(--deep); padding:3px 8px; border-radius:999px}\n  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}\n  .tag{font-size:12.5px; font-weight:600; color:var(--muted); background:var(--chip); padding:3px 9px; border-radius:999px}\n  .pause-btn{\n    margin-top:1px; position:relative; overflow:hidden; flex:none; min-height:40px; min-width:76px;\n    border:1.5px solid var(--deep); background:transparent; color:var(--deep);\n    font-family:Manrope,sans-serif; font-weight:800; font-size:13.5px; border-radius:999px;\n    padding:9px 16px; cursor:pointer; -webkit-tap-highlight-color:transparent;\n  }\n  @media (prefers-color-scheme: dark){ .pause-btn{color:var(--lime); border-color:var(--lime)} }\n  .pause-btn span{position:relative; z-index:1; transition:color .25s ease}\n  .pause-btn::before{content:\"\"; position:absolute; inset:0; background:var(--deep);\n    transform:scaleX(0); transform-origin:left center; transition:transform .35s cubic-bezier(.22,.8,.3,1)}\n  .pause-btn:active::before, .pause-btn[aria-pressed=\"true\"]::before{transform:scaleX(1)}\n  .pause-btn:active span, .pause-btn[aria-pressed=\"true\"] span{color:var(--lime)}\n  .pause-btn:focus-visible{outline:3px solid var(--lime); outline-offset:2px}\n\n  .foot-note{margin-top:30px; text-align:center; color:var(--muted); font-size:15px}\n  .foot-note b{color:var(--ink)}\n\n  @media (prefers-reduced-motion: reduce){\n    .bobbing,.ring,.float-dot,.dots i{animation:none}\n  }\n\n:host{display:block;font-family:\"Source Sans 3\",system-ui,sans-serif}\n.grid{display:block}\n.card{border:0;box-shadow:none;border-radius:20px;overflow:hidden;background:transparent}\n.card-foot{display:none!important}.mini-brand{display:none!important}.stage-text h2{font-weight:700!important}.stage-text p{font-weight:400!important}\n.stage{padding:28px 16px 30px}\n@media(max-width:480px){.ring{width:290px;height:290px;margin:-145px 0 0 -145px}}\n"+'</style><main class="grid" id="grid" aria-label="TA Series book animation"></main>';
-
-(function(){
-  "use strict";
-
-  /* 10 designs — TA colours lead; speed, book look, stage and layout differ. */
-  var DESIGNS = [
-    { name:"Premium Ring", dur:7200, pages:7, size:"", tilt:0, layout:"below", ring:true, brand:true,
-      palette:["#33491a","#49651E","#33491a"], text:["#f4f9e2","#ffffff","#f4f9e2"],
-      coverBase:"#2a3d15", page:"#fffdf4", accent:"#49651E", inside:"#e9f2d2", coverClass:"foil",
-      tags:["Slow & premium","Turning ring","Lime foil line"] }
-  ];
-
-  function hexRgb(h){
-    return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
-  }
-  function lerpPalette(palette, t){
-    t = Math.max(0, Math.min(0.999999, t));
-    if(palette.length === 1) return palette[0];
-    var pos = t * (palette.length - 1);
-    var i = Math.min(Math.floor(pos), palette.length - 2);
-    var f = pos - i;
-    /* smootherstep on the blend so colour changes never feel stepped */
-    f = f*f*f*(f*(f*6 - 15) + 10);
-    var a = hexRgb(palette[i]), b = hexRgb(palette[i+1]);
-    return "rgb(" + Math.round(a[0]+(b[0]-a[0])*f) + "," +
-                    Math.round(a[1]+(b[1]-a[1])*f) + "," +
-                    Math.round(a[2]+(b[2]-a[2])*f) + ")";
-  }
-  /* buttery ease: soft start, soft landing, no snap at either end */
-  function ease(x){
-    x = Math.max(0, Math.min(1, x));
-    return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
-  }
-
-  function el(tag, cls, html){
-    var n = document.createElement(tag);
-    if(cls) n.className = cls;
-    if(html != null) n.innerHTML = html;
-    return n;
-  }
-
-  function pageFace(cfg, sheetIndex, isBack){
-    var face = el("div", "face page-face" + (isBack ? " back" : ""));
-    var inner = el("div", "page-inner");
-    var kind = (sheetIndex + (isBack ? 1 : 0)) % 3;
-    if(kind === 0){
-      inner.appendChild(el("div", "bar"));
-      inner.appendChild(el("div", "block"));
-      inner.appendChild(el("div", "lines"));
-    } else if(kind === 1){
-      inner.appendChild(el("div", "bar lime"));
-      inner.appendChild(el("div", "lines"));
-      inner.appendChild(el("div", "bar"));
-      inner.appendChild(el("div", "lines"));
-    } else {
-      inner.appendChild(el("div", "lines"));
-      inner.appendChild(el("div", "block"));
-      inner.appendChild(el("div", "lines"));
+  var colors={MCQs:'#49651E',Slides:'#1F5C5C',Notes:'#7A5A2E',Books:'#3E4A3A','Solved Past Papers':'#33475E'};
+  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function clean(t){return String(t||'').replace(/\s*\(?\s*provided\s+by\s+.+$/i,'').replace(/\s+by\s+TA SERIES.*$/i,'').trim();}
+  function init(){
+    var host=document.querySelector('[data-ta-stack]'); if(!host||host.dataset.done)return;
+    var data=(window.TA_RESOURCES||[]).slice(0,5); if(!data.length){setTimeout(init,300);return;}
+    host.dataset.done='1';
+    var sem=['','First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth'];
+    host.innerHTML=data.map(function(r,i){
+      var type=r.y==='Solved Past Papers'?'Past Paper':(r.y==='Books'?'Book':r.y);
+      var e=Array.isArray(r.e)?r.e[0]:r.e;
+      var subj=r.j||clean(r.t), longest=Math.max.apply(null,subj.split(/\s+/).map(function(w){return w.length;})), bfs=longest>11?10:longest>9?11:13;
+      return '<a href="#/resource-detail" class="ta-stack-card pos'+i+'" data-stack-idx="'+i+'" style="background:linear-gradient(160deg,'+(colors[r.y]||'#6B6F66')+',#22301a)" aria-label="'+esc(clean(r.t))+'">'
+        +(i===0?'<span class="ta-stack-new">NEW</span>':'')
+        +'<b>'+esc(r.j||clean(r.t))+'</b><small class="ta-stack-type">'+esc(type)+'</small>'
+        +'<span class="ta-stack-rule"></span><small class="ta-stack-sem">'+esc(sem[e]?sem[e]+' Semester':'')+'</small></a>';
+    }).join('');
+    var cards=[].slice.call(host.children), order=cards.map(function(_,i){return i;}), timer=null, pauseUntil=0;
+    var cap=document.querySelector('[data-ta-stack-caption]'), dots=document.querySelector('[data-ta-stack-dots]');
+    dots.innerHTML=data.map(function(){return '<i></i>';}).join('');
+    function paint(){
+      order.forEach(function(cardIdx,pos){cards[cardIdx].className='ta-stack-card pos'+pos;});
+      cap.textContent=clean(data[order[0]].t);
+      [].slice.call(dots.children).forEach(function(d,i){d.className=(i===order[0]?'on':'');});
     }
-    inner.appendChild(el("div", "pageno", String(sheetIndex * 2 + (isBack ? 1 : 0) + 1)));
-    face.appendChild(inner);
-    face.appendChild(el("div", "shade"));
-    return face;
-  }
-
-  function buildBook(cfg){
-    var scene = el("div", "book-scene");
-    var floatWrap = el("div", "book-float" + (cfg.bob ? " bobbing" : ""));
-    var book = el("div", "book " + (cfg.size || ""));
-    book.style.setProperty("--tilt", (cfg.tilt || 0) + "deg");
-    book.style.setProperty("--cover-base", cfg.coverBase);
-    book.style.setProperty("--page", cfg.page);
-    book.style.setProperty("--accent", cfg.accent);
-    book.style.setProperty("--inside", cfg.inside);
-
-    book.appendChild(el("div", "base back-cover"));
-    var stackR = el("div", "base stack right"); stackR.appendChild(el("div", "lines"));
-    book.appendChild(stackR);
-
-    var sheets = [];
-
-    /* cover sheet */
-    var cover = el("div", "sheet cover");
-    var coverFront = el("div", "face cover-face " + (cfg.coverClass || ""));
-    coverFront.innerHTML =
-      '<span class="c-ta">TA</span>' +
-      '<div class="c-series">SERIES</div>' +
-      '<div class="c-sub">BS Nursing Resources</div>' +
-      '<div class="c-rule"></div>' +
-      '<div class="c-foot">Study &middot; Learn</div>';
-    coverFront.appendChild(el("div", "shade"));
-    var coverBack = el("div", "face back inside-face");
-    var insideInner = el("div", "page-inner");
-    insideInner.appendChild(el("div", "big-ta", "TA"));
-    insideInner.appendChild(el("div", "lines"));
-    coverBack.appendChild(insideInner);
-    coverBack.appendChild(el("div", "shade"));
-    cover.appendChild(coverFront); cover.appendChild(coverBack);
-    book.appendChild(cover);
-    sheets.push({ node:cover, front:coverFront, back:coverBack,
-                  frontShade:coverFront.querySelector(".shade"),
-                  backShade:coverBack.querySelector(".shade"), zState:-1 });
-
-    /* page sheets */
-    for(var i = 1; i <= cfg.pages; i++){
-      var sheet = el("div", "sheet page");
-      var front = pageFace(cfg, i, false);
-      var back  = pageFace(cfg, i, true);
-      sheet.appendChild(front); sheet.appendChild(back);
-      book.appendChild(sheet);
-      sheets.push({ node:sheet, front:front, back:back,
-                    frontShade:front.querySelector(".shade"),
-                    backShade:back.querySelector(".shade"), zState:-1 });
+    function next(){
+      if(Date.now()<pauseUntil)return;
+      var front=cards[order[0]]; front.classList.add('leaving');
+      setTimeout(function(){order.push(order.shift());paint();},380);
     }
-
-    book.appendChild(el("div", "spine"));
-    var shift = el("div", "book-shift");
-    var shadow = el("div", "book-shadow");
-    shift.appendChild(book);
-    shift.appendChild(shadow);
-    floatWrap.appendChild(shift);
-    scene.appendChild(floatWrap);
-    return { scene:scene, sheets:sheets, coverFront:coverFront, shift:shift, shadow:shadow };
-  }
-
-  /* One seamless cycle:
-     closed hold -> cover opens -> pages flip over one by one ->
-     open hold -> pages flip back -> cover closes -> closed hold.
-     Start state == end state, so the loop never jumps. */
-  function sheetProgress(t, i, n){
-    var fStart = 0.06 + i * (0.30 / (n - 1));
-    var fDur   = i === 0 ? 0.15 : 0.13;
-    var bStart = 0.60 + (n - 1 - i) * (0.20 / (n - 1));
-    var bDur   = fDur;
-    if(t < fStart)            return { p:0, x:0 };
-    if(t < fStart + fDur){ var x1 = (t - fStart) / fDur; return { p:ease(x1), x:x1 }; }
-    if(t < bStart)            return { p:1, x:1 };
-    if(t < bStart + bDur){ var x2 = (t - bStart) / bDur; return { p:1 - ease(x2), x:1 - x2 }; }
-    return { p:0, x:0 };
-  }
-
-  function renderBook(state, t){
-    var cfg = state.cfg, sheets = state.sheets, n = sheets.length;
-    for(var i = 0; i < n; i++){
-      var s = sheets[i];
-      var r = sheetProgress(t, i, n);
-      var angle = -180 * r.p;
-      s.node.style.transform = "rotateY(" + angle.toFixed(3) + "deg)";
-      var z = r.p < 0.5 ? 30 - i : 30 + i;
-      if(z !== s.zState){ s.node.style.zIndex = z; s.zState = z; }
-      /* soft shading that peaks mid-flip, like light rolling over the page */
-      var shade = Math.sin(r.x * Math.PI) * 0.5;
-      s.frontShade.style.opacity = shade.toFixed(3);
-      s.backShade.style.opacity = shade.toFixed(3);
-    }
-    var open = sheetProgress(t, 0, n).p;
-    state.shift.style.transform = "translate3d(" + (-25 * (1 - open)).toFixed(3) + "%,0,0)";
-    state.shadow.style.transform = "scaleX(" + (0.55 + 0.45 * open).toFixed(3) + ")";
-    state.coverFront.style.backgroundColor = lerpPalette(cfg.palette, t);
-    state.coverFront.style.color = lerpPalette(cfg.text, t);
-  }
-
-  var grid = root.getElementById("grid");
-  var states = [];
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var now0 = performance.now();
-
-  DESIGNS.forEach(function(cfg, idx){
-    var card = el("article", "card");
-
-    var stageCls = "stage v10" +
-      (cfg.layout === "above" ? " above" : "") +
-      (cfg.bigText ? " big-text" : "") +
-      (cfg.smallText ? " small-text" : "") +
-      (cfg.serif ? " serif" : "");
-    var stage = el("div", stageCls);
-    stage.setAttribute("role", "img");
-    stage.setAttribute("aria-label",
-      "Design 10" + ", " + cfg.name + ": an animated TA Series book opening and flipping its pages. " +
-      "BS Nursing study resources for KMU students.");
-
-    if(cfg.ring) stage.appendChild(el("div", "ring"));
-    if(cfg.halo) stage.appendChild(el("div", "halo"));
-    if(cfg.floatDots){
-      var spots = [[12,18,10],[84,14,8],[18,72,7],[88,66,11],[70,84,6],[8,44,6]];
-      spots.forEach(function(s, k){
-        var d = el("span", "float-dot");
-        d.style.left = s[0] + "%"; d.style.top = s[1] + "%";
-        d.style.width = d.style.height = s[2] + "px";
-        d.style.animationDelay = (k * 0.55) + "s";
-        stage.appendChild(d);
-      });
-    }
-
-    var built = buildBook(cfg);
-    stage.appendChild(built.scene);
-
-    var text = el("div", "stage-text");
-    text.innerHTML =
-      (cfg.brand ? '<span class="mini-brand"><span class="ta">TA</span> SERIES</span>' : "") +
-      "<h2>BS Nursing Study Resources</h2>" +
-      "<p>Notes, solved past papers, practice tests and results for KMU students.</p>" +
-      (cfg.dots ? '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' : "");
-    stage.appendChild(text);
-    card.appendChild(stage);
-
-    var foot = el("div", "card-foot");
-    foot.appendChild(el("span", "num", String(idx + 1)));
-    var meta = el("div", "meta");
-    meta.innerHTML = "<h3>" + cfg.name + (cfg.rec ? ' <span class="rec">Recommended</span>' : "") + "</h3>" +
-      '<div class="tags">' + cfg.tags.map(function(t){ return '<span class="tag">' + t + "</span>"; }).join("") + "</div>";
-    foot.appendChild(meta);
-    var btn = el("button", "pause-btn", "<span>Pause</span>");
-    btn.type = "button";
-    btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "Pause design " + (idx + 1) + " animation");
-    foot.appendChild(btn);
-    card.appendChild(foot);
-    grid.appendChild(card);
-
-    var state = {
-      cfg: cfg, sheets: built.sheets, coverFront: built.coverFront, shift: built.shift, shadow: built.shadow,
-      visible: true, paused: false, pausedElapsed: 0,
-      /* stagger phases so the 10 books are never in lockstep */
-      start: now0 - (idx * 0.137 % 1) * cfg.dur
-    };
-    states.push(state);
-
-    btn.addEventListener("click", function(){
-      var now = performance.now();
-      if(state.paused){
-        state.start = now - state.pausedElapsed;
-        state.paused = false;
-        btn.querySelector("span").textContent = "Pause";
-        btn.setAttribute("aria-pressed", "false");
-        btn.setAttribute("aria-label", "Pause design " + (idx + 1) + " animation");
-      } else {
-        state.pausedElapsed = (now - state.start) % cfg.dur;
-        state.paused = true;
-        btn.querySelector("span").textContent = "Play";
-        btn.setAttribute("aria-pressed", "true");
-        btn.setAttribute("aria-label", "Play design " + (idx + 1) + " animation");
-      }
-    });
-
-    /* first paint in correct phase, before the first frame */
-    renderBook(state, ((now0 - state.start) % cfg.dur) / cfg.dur);
-  });
-
-  if(reduced){
-    /* still, open book — no motion */
-    states.forEach(function(s){ renderBook(s, 0.55); });
-    return;
-  }
-
-  /* only animate books on screen — keeps scrolling buttery on phones */
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var s = states[Number(e.target.getAttribute("data-idx"))];
-        if(s) s.visible = e.isIntersecting;
-      });
-    }, { rootMargin: "120px 0px", threshold: 0.02 });
-    Array.prototype.forEach.call(grid.children, function(card, i){
-      card.setAttribute("data-idx", String(i));
-      io.observe(card);
+    paint();
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(next,3000);
+    host.addEventListener('pointerdown',function(){pauseUntil=Date.now()+7000;});
+    host.addEventListener('click',function(ev){
+      var a=ev.target.closest('[data-stack-idx]'); if(!a)return;
+      var idx=+a.getAttribute('data-stack-idx');
+      if(idx!==order[0]){ev.preventDefault();pauseUntil=Date.now()+7000;while(order[0]!==idx)order.push(order.shift());paint();return;}
+      ev.preventDefault();window.TA_STATE=window.TA_STATE||{};window.TA_STATE.resourceIndex=idx;location.hash='#/resource-detail';
     });
   }
-
-  function frame(now){
-    requestAnimationFrame(frame);
-    for(var i = 0; i < states.length; i++){
-      var s = states[i];
-      if(!s.visible || s.paused) continue;
-      var elapsed = (now - s.start) % s.cfg.dur;
-      if(elapsed < 0) elapsed += s.cfg.dur;
-      renderBook(s, elapsed / s.cfg.dur);
-    }
-  }
-  requestAnimationFrame(frame);
-})();
-
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
     <form class="search-row" data-home-search>
@@ -1522,12 +1316,6 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
     </div>
   </div>
 
-  <section class="ta-latest" data-latest-resources>
-    <h2>Latest Resources</h2>
-    <div class="ta-skel" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div data-latest-list hidden></div>
-    <p style="margin-top:12px"><a href="#/study-library">Open Study Materials &rarr;</a></p>
-  </section>
 
   <section class="about">
     <h2>About TA SERIES</h2>
@@ -2870,13 +2658,13 @@ function cardHTML(r, idx) {
     var title,coverTitle,author,platform,category,typeName,semText;
     if(ren){
       title=ren[0]||r.j||'Study file'; coverTitle=ren[1]||title; author=ren[2]||'';
-      platform=(author==='Tufail Ahmad')?'TA SERIES':'Provided by TA SERIES';
-      if(ren[3]&&ren[3]!=='TA SERIES'&&ren[3]!==author) platform=ren[3]+' \u00b7 Provided by TA SERIES';
+      platform='TA SERIES';
+      if(ren[3]&&ren[3]!=='TA SERIES'&&ren[3]!==author) platform=ren[3]+' \u00b7 TA SERIES';
       category=ren[4]||''; typeName=ren[5]==='Past-Paper'?'Past Paper':ren[5];
       semText=semNames[+ren[6]]?semNames[+ren[6]]+' Semester':'';
     }else{
       author=authorOf(r); title=String(r.t||'').replace(/\s+(?:provided\s+)?by\s+.+$/i,'').trim()||r.j||'Study file';
-      coverTitle=r.j||title; platform='Provided by TA SERIES'; category=r.y||'';
+      coverTitle=r.j||title; platform='TA SERIES'; category=r.y||'';
       typeName=r.y==='Books'||r.y==='Solved Past Papers'?'Book':r.y==='Syllabus'?'Document':(r.y||'File');
       var sems=semList(r); semText=sems.length===1&&semNames[sems[0]]?semNames[sems[0]]+' Semester':semLabel(r);
     }
