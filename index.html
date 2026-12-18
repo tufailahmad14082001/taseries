@@ -1240,14 +1240,14 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
 </script>
     <form class="search-row" data-home-search>
       <label class="sr-only" for="home-search-input">Search subjects, notes, books and past papers</label>
-      <input id="home-search-input" class="search-field" type="search" placeholder="Search notes, books, past papers..." autocomplete="off">
+      <input id="home-search-input" class="search-field" type="search" placeholder="Search subjects, topics…" autocomplete="off">
       <button class="btn-primary" type="submit">Search</button>
     </form>
   </div>
 
-  <section>
+  <section class="ta-group">
     <h2>Library</h2>
-    <div class="rows">
+    <div class="rows ta-panel">
       <a class="row" href="#/study-library">
         <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
         <span class="row-text">
@@ -1256,19 +1256,17 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
         </span>
         <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></span>
       </a>
+      <a class="row" href="#/past-papers">
+        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M8 13h8M8 17h5"/></svg></span>
+        <span class="row-text"><h3>Past Papers</h3>
+        <p>Solved past papers and chapterwise MCQ books.</p></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
       <a class="row" href="#/practice-tests">
         <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
         <span class="row-text">
           <h3>Practice Tests</h3>
           <p>Exam mode &amp; past papers. Chapter-wise MCQs.</p>
-        </span>
-        <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></span>
-      </a>
-      <a class="row" href="#/examination">
-        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span>
-        <span class="row-text">
-          <h3>Examination</h3>
-          <p>Results, GPA &amp; CGPA and Transcript.</p>
         </span>
         <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></span>
       </a>
@@ -1280,12 +1278,33 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
         </span>
         <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></span>
       </a>
-      <a class="row" href="#/past-papers">
-        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M8 13h8M8 17h5"/></svg></span>
-        <span class="row-text"><h3>Solved Past Paper Books</h3>
-        <p>Solved past papers and chapterwise MCQ books.</p></span>
+    </div>
+  </section>
+
+  <section class="ta-group">
+    <h2>Examination</h2>
+    <div class="rows ta-panel">
+      <a class="row" href="#/examination-results">
+        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <span class="row-text"><h3>Examination Results</h3><p>Regular and Special Exam results.</p></span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
+      <a class="row" href="#/gpa-calculator">
+        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span>
+        <span class="row-text"><h3>GPA &amp; CGPA Calculator</h3><p>Calculate semester GPA and CGPA.</p></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="row" href="#/transcript">
+        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8M8 17h5"/></svg></span>
+        <span class="row-text"><h3>Transcript</h3><p>Apply for a KMU Transcript (Semester System).</p></span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="ta-group">
+    <h2>Entrance Exam Preparation</h2>
+    <div class="rows ta-panel">
       <a class="row" href="#/mdcat">
         <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span>
         <span class="row-text"><h3>Medical &amp; Dental Entry Tests</h3>
@@ -1298,33 +1317,12 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
         <p>KMU-CAT &middot; UHS &middot; DUHS &middot; LUMHS &middot; BUMHS.</p></span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
-      <div class="row" aria-disabled="true">
+      <div class="row ta-coming" aria-disabled="true">
         <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg></span>
-        <span class="row-text"><h3>NCLEX Preparation</h3>
-        <p>Coming Soon</p></span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <span class="row-text"><h3>NCLEX Preparation</h3><p>Coming Soon</p></span>
       </div>
     </div>
   </section>
-
-  <section>
-    <h2>Entrance Exam Preparation</h2>
-    <div class="rows">
-      <a class="row" href="#/mdcat">
-        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span>
-        <span class="row-text"><h3>Medical &amp; Dental Entry Tests</h3>
-        <p>MDCAT &middot; MBBS &amp; BDS entry tests.</p></span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
-      </a>
-      <a class="row" href="#/nursing-entrance">
-        <span class="row-num ta-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.2 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.3"/></svg></span>
-        <span class="row-text"><h3>Nursing Entrance Tests</h3>
-        <p>KMU-CAT &middot; UHS &middot; DUHS &middot; LUMHS &middot; BUMHS.</p></span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-  </section>
-
 
   <section class="about">
     <h2>About TA SERIES</h2>
@@ -1344,34 +1342,8 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
   </div>
 
   <div class="search-row">
-    <div class="search-field"><input type="search" placeholder="Search notes, books, past papers..." aria-label="Search the Study Materials" data-search-input></div>
+    <div class="search-field"><input type="search" placeholder="Search subjects, topics…" aria-label="Search the Study Materials" data-search-input></div>
     <button class="btn-primary" type="button" data-search-btn>Search</button>
-  </div>
-
-  <div class="filters">
-    <h2>Filters</h2>
-    <div class="filter-label">SEMESTER</div>
-    <div class="chips" data-sem-chips>
-      <button class="chip on" type="button" data-sem="0">All</button>
-      <button class="chip" type="button" data-sem="1">Sem 1</button>
-      <button class="chip" type="button" data-sem="2">Sem 2</button>
-      <button class="chip" type="button" data-sem="3">Sem 3</button>
-      <button class="chip" type="button" data-sem="4">Sem 4</button>
-      <button class="chip" type="button" data-sem="5">Sem 5</button>
-      <button class="chip" type="button" data-sem="6">Sem 6</button>
-      <button class="chip" type="button" data-sem="7">Sem 7</button>
-      <button class="chip" type="button" data-sem="8">Sem 8</button>
-    </div>
-    <div class="filter-label">SUBJECT</div>
-    <div class="select-box"><span>Subject</span><select data-subject-select aria-label="Subject"><option>All subjects</option></select></div>
-    <div class="options-line"><b>Options:</b> Anatomy and Physiology &middot; Fundamental of Nursing &middot; CHN I &middot; AHN-I &middot; Nursing Ethics &middot; Biostatistics</div>
-    <div class="filter-label">RESOURCE TYPE</div>
-    <div class="select-box"><span>Resource type</span><select data-type-select aria-label="Resource type"><option>All types</option></select></div>
-    <div class="options-line"><b>Options:</b> Slides &middot; MCQs &middot; Books &middot; Notes &middot; Solved Past Papers &middot; Syllabus</div>
-    <div class="filter-actions">
-      <div class="showing" data-showing>All semesters &middot; All subjects &middot; All types</div>
-      <button class="clear-link" type="button" data-clear>Clear filters</button>
-    </div>
   </div>
 
   <div class="list">
@@ -3291,22 +3263,24 @@ function cardHTML(r, idx) {
         ' \u00b7 Semester ' + state.semester + ' \u00b7 ' + total + ' questions' +
         (state.mode === 'exam' && state.deadline ? ' \u00b7 ' + Math.max(0, Math.ceil((state.deadline - Date.now()) / 60000)) + ' min left' : '');
       sectionEl.querySelector('[data-qof]').textContent = 'Question ' + (qi + 1) + ' of ' + total;
-      sectionEl.querySelector('[data-score]').textContent = String(scoreSoFar(state));
+      sectionEl.querySelector('[data-score]').textContent = state.mode==='exam' ? '—' : String(scoreSoFar(state));
       sectionEl.querySelector('[data-bar]').style.width = Math.round((qi + 1) / total * 100) + '%';
       var tag = 'CH ' + (q._chNum || set.chapterNum || '') + ' \u00b7 ' + esc(String(q._chName || ch).toUpperCase()) + ' \u00b7 Q ' + (qi + 1) + ' OF ' + total;
       var opts = '';
       q.o.forEach(function (text, i) {
         var cls = 'opt', mark = '';
-        if (answered) {
+        if (answered && state.mode === 'exam') {
+          if (i === picked) { cls += ' selected'; mark = 'Selected'; }
+        } else if (answered) {
           if (i === q.ans) { cls += ' correct'; mark = 'Correct'; }
           else if (i === picked) { cls += ' wrong'; mark = 'Incorrect'; }
         }
-        opts += '<button class="' + cls + '" type="button" data-opt="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+        opts += '<button class="' + cls + '" type="button" data-opt="' + i + '"' + (answered && state.mode !== 'exam' ? ' disabled' : '') + '>' +
           '<span class="letter">' + LETTERS[i] + '</span><span>' + esc(text) + '</span>' +
           '<span class="mark">' + mark + '</span></button>';
       });
       qcard.innerHTML = '<div class="qtag">' + tag + '</div><div class="qtext">' + esc(q.q) + '</div>' + opts;
-      if (answered) {
+      if (answered && state.mode !== 'exam') {
         whyEl.style.display = '';
         whyEl.innerHTML = '<b>Why?</b><p>' + esc(q.why) + '</p>';
       } else {
@@ -3349,9 +3323,9 @@ function cardHTML(r, idx) {
           '</button>';
       }).join('');
       var modes = '<div class="chpick">' +
-        '<button class="row" type="button" data-mode="exam"><span class="row-num">70</span><span class="row-text"><h3>Real Paper \u2014 70 MCQs \u00b7 90 min</h3><p>Exam Mode, like the KMU paper</p></span></button>' +
-        '<button class="row" type="button" data-mode="quick"><span class="row-num">20</span><span class="row-text"><h3>Quick \u2014 20 MCQs</h3><p>Short practice round</p></span></button>' +
-        '<button class="row" type="button" data-mode="full"><span class="row-num">All</span><span class="row-text"><h3>Full Test \u2014 all ' + (t ? t.total : '') + ' questions</h3><p>Every question in the book</p></span></button></div>';
+        '<button class="row" type="button" data-mode="exam"><span class="row-num">70</span><span class="row-text"><h3>Real Paper \u2014 70 MCQs \u00b7 90 min</h3><p>Exam Mode — answers shown after submit</p></span></button>' +
+        '<button class="row" type="button" data-mode="quick"><span class="row-num">20</span><span class="row-text"><h3>Quick \u2014 20 MCQs</h3><p>Learning mode — answer and rationale at once</p></span></button>' +
+        '<button class="row" type="button" data-mode="full"><span class="row-num">All</span><span class="row-text"><h3>Full Test \u2014 all ' + (t ? t.total : '') + ' questions</h3><p>Learning mode — every question in the book</p></span></button></div>';
       div.innerHTML = '<section><h2>Choose your test</h2>' +
         '<p class="section-note">' + (loading ? 'Loading questions\u2026' : (st.loadError ? 'Questions could not load. Check your connection and tap again.' : 'Real Paper, Quick, Full, or practise one chapter.')) + '</p>' +
         modes + '<h2 style="margin-top:20px">Practice by Chapter</h2>' +
@@ -4191,7 +4165,7 @@ var inp=document.getElementById('home-search-input');
 if(inp){
   var phrases=['Search notes, books, past papers...','Search Anatomy notes...','Search solved past papers...','Search Practice Tests...','Search Examination Results...'];
   var pi=0;
-  setInterval(function(){ if(document.activeElement!==inp && !inp.value){ pi=(pi+1)%phrases.length; inp.placeholder=phrases[pi]; } },2600);
+  inp.placeholder='Search subjects, topics…';
   var targets=[].slice.call(document.querySelectorAll('[data-page="home"] .row h3,[data-page="home"] .row p'));
   targets.forEach(function(el){ el.dataset.taText=el.textContent; });
   inp.addEventListener('input',function(){
@@ -4578,9 +4552,7 @@ button[aria-label*="menu" i],.menu-btn,.hamburger{border:1px solid #e5e7e0!impor
 <script id="space-match-js">
 document.addEventListener('DOMContentLoaded',function(){
  // rotating short placeholder 3.20
- var words=['Search notes...','Search books...','Search past papers...','Search subjects...'],i=0;
- setInterval(function(){i=(i+1)%words.length;document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){if(!el.value)el.placeholder=words[i];});},2200);
- document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){el.placeholder=words[0];});
+ document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input').forEach(function(el){el.placeholder='Search subjects, topics…';});
  // hide ugly Options: lines in filters
  document.querySelectorAll('p,div,small').forEach(function(el){if(el.children.length===0&&/^Options:/.test(el.textContent.trim()))el.style.display='none';});
 });
@@ -4671,9 +4643,9 @@ function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'
 /* search: rotating placeholder (home+study only) + live highlight suggestions */
 var words=['Search notes...','Search books...','Search past papers...','Search subjects...'],wi=0;
 function searchInputs(){return document.querySelectorAll('[data-page="home"] .search-row input,[data-page="study-library"] .search-row input');}
-setInterval(function(){wi=(wi+1)%words.length;searchInputs().forEach(function(el){if(!el.value)el.placeholder=words[wi];});},2300);
+
 searchInputs().forEach(function(el){
- el.placeholder=words[0];
+ el.placeholder='Search subjects, topics…';
  el.addEventListener('input',function(){
   var row=el.closest('.search-row'); if(!row)return;
   var old=row.querySelector('.ta-suggest'); if(old)old.remove();
@@ -4927,6 +4899,31 @@ button:active,a:active{transform:none!important}
 [data-page="mdcat"] .tile.ta-logo,[data-page="nursing-entrance"] .tile.ta-logo{width:40px!important;height:40px!important;background:#fff!important;border:1px solid #E5E7E0!important;border-radius:8px!important;padding:4px!important}
 .tile.ta-logo img{max-width:30px;max-height:30px;width:auto;height:auto;object-fit:contain;display:block}
 .ta-uni-disc{font-size:11.5px;line-height:1.5;color:#62675F;margin:14px var(--gutter) 0}
+</style>
+<style id="audit-demo-2026-12-18">
+[data-page="home"] .ta-stack-hero{background:#2F4A12!important;color:#fff;border-radius:18px;padding:20px 18px!important;margin:14px var(--gutter,16px) 0;box-shadow:none}
+[data-page="home"] .ta-stack-text h1{color:#fff!important;font-family:Manrope,system-ui,sans-serif!important}
+[data-page="home"] .ta-stack-text h1 span{color:#C5E86C!important}
+[data-page="home"] .ta-stack-text p{color:#EDF3E2!important}
+[data-page="home"] .ta-stack-label{background:rgba(255,255,255,.14)!important;color:#fff!important}
+[data-page="home"] .ta-stack-caption{color:#EDF3E2!important}
+[data-page="home"] .ta-stack-dots i{background:#fff!important}
+[data-page="home"] .ta-stack-hero-wrap .search-row{margin:12px var(--gutter,16px) 0!important}
+[data-page="home"] section.ta-group{padding:24px var(--gutter,16px) 0!important}
+[data-page="home"] section.ta-group h2{font-family:Manrope,system-ui,sans-serif;font-size:19px;border-left:3px solid #49651E;padding-left:9px;margin:0 0 10px!important}
+[data-page="home"] .ta-panel{background:#fff;border:1px solid #E5E7E0;border-radius:16px;overflow:hidden;margin:0!important}
+[data-page="home"] .ta-panel .row{display:flex;align-items:center;gap:12px;padding:13px 14px!important;margin:0!important;border-bottom:1px solid #E5E7E0!important;min-height:64px;box-sizing:border-box;animation:none!important}
+[data-page="home"] .ta-panel .row:last-child{border-bottom:0!important}
+[data-page="home"] .ta-panel .row-text{flex:1;min-width:0}
+[data-page="home"] .ta-panel .row-text h3{font-size:15.5px!important;line-height:1.3;margin:0 0 2px!important}
+[data-page="home"] .ta-panel .row-text p{font-size:13px!important;line-height:1.4;color:#62675F;margin:0!important}
+[data-page="home"] .ta-panel .arrow{flex:none;width:auto!important;height:auto!important;border:0!important;background:none!important;margin:0!important;color:#62675F;font-size:18px;animation:none!important}
+[data-page="home"] .ta-coming{opacity:.72}
+[data-page="home"] .row-num{animation:none!important}
+[data-page="study-library"] .filters{display:none!important}
+.opt.selected{border-color:#49651E!important;background:#EFF3E8!important;box-shadow:inset 3px 0 0 #C5E86C}
+@media(max-width:380px){[data-page="home"] .ta-stack-hero{padding:18px 14px!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </body>
 </html>
