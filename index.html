@@ -5063,5 +5063,44 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();set
  animation:taHeroShineSoft 5.5s linear infinite!important}
 @media(prefers-reduced-motion:reduce){[data-page="home"] .ta-stack-text h1 .ta-grad,[data-page="home"] .ta-stack-text h1 .ta-green,[data-page="home"] .hero .ta-stack-text p.ta-hero-sub{animation:none!important}}
 </style>
+
+<style id="search-picks-restore-2026-12-19">
+/* 3.22 live match highlight: suggestions under the search box */
+[data-page="home"] .search-row,[data-page="study-library"] .search-row{position:relative!important;overflow:visible!important}
+.search-row .ta-suggest{position:absolute!important;left:0!important;right:0!important;top:calc(100% + 6px)!important;background:#fff;border:1px solid #E5E7E0;border-radius:14px;box-shadow:0 14px 34px rgba(23,26,23,.16);z-index:60;overflow:hidden}
+.search-row .ta-suggest button{display:block;width:100%;text-align:left;background:#fff!important;color:#171A17!important;border:0;border-bottom:1px solid #EEF1E4;border-radius:0!important;height:auto;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.search-row .ta-suggest button:last-child{border-bottom:0}
+.search-row .ta-suggest mark,mark.ta-hit{background:#C5E86C!important;color:#171A17!important;padding:0 1px;border-radius:2px}
+/* selected search button animation: animated lime fill sweep */
+[data-page="home"] .search-row .btn-primary,[data-page="study-library"] .search-row .btn-primary,[data-page="practice-tests"] .search-row .btn-primary{
+ background-color:#171A17!important;
+ background-image:linear-gradient(to right,#C5E86C 50%,transparent 50%)!important;
+ background-size:220% 100%!important;background-position:100% 0!important;
+ transition:background-position .45s ease,color .25s ease!important}
+[data-page="home"] .search-row .btn-primary:active,[data-page="study-library"] .search-row .btn-primary:active,[data-page="practice-tests"] .search-row .btn-primary:active{
+ background-position:0 0!important;color:#171A17!important}
+@media(hover:hover){
+ [data-page="home"] .search-row .btn-primary:hover,[data-page="study-library"] .search-row .btn-primary:hover,[data-page="practice-tests"] .search-row .btn-primary:hover{
+  background-position:0 0!important;color:#171A17!important}}
+@media(prefers-reduced-motion:reduce){.search-row .btn-primary{transition:none!important}}
+</style>
+<script id="search-picks-restore-js-2026-12-19">
+(function(){
+ /* 3.20 rotating placeholder words (short, fit phone, pause on typing) */
+ var words=['Search notes...','Search books...','Search past papers...','Search subjects...'];
+ var inputs=[].slice.call(document.querySelectorAll(
+  '[data-page="home"] .search-row input,[data-page="study-library"] .search-row input'));
+ if(!inputs.length)return;
+ var wi=0;
+ function setAll(){inputs.forEach(function(el){
+   if(!el.value && document.activeElement!==el) el.placeholder=words[wi];});}
+ setAll(); setTimeout(setAll,400);
+ setInterval(function(){wi=(wi+1)%words.length;setAll();},2600);
+ inputs.forEach(function(el){
+  el.addEventListener('focus',function(){el.placeholder=words[wi];});
+  el.addEventListener('blur',function(){if(!el.value)el.placeholder=words[wi];});
+ });
+})();
+</script>
 </body>
 </html>
