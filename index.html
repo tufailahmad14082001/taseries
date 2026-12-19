@@ -5041,5 +5041,27 @@ while(e.scrollWidth>e.clientWidth&&size>18){size-=0.5;e.style.setProperty('font-
 window.addEventListener('resize',fit);window.addEventListener('load',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,300);setTimeout(fit,1200);})();
 </script>
+
+<style id="hero-shine-soft-2026-12-19">
+/* Soft shine like original picture: no white, no lime flash.
+   Gentle deep-green -> mid-green band travels and loops, slower. */
+@keyframes taHeroShineSoft{0%{background-position:105% 50%}100%{background-position:-5% 50%}}
+[data-page="home"] .ta-stack-text h1 .ta-grad{
+ background-image:linear-gradient(100deg,#171A17 0%,#171A17 34%,#2F4A12 44%,#49651E 50%,#5C7F2A 54%,#49651E 58%,#2F4A12 66%,#171A17 76%,#171A17 100%)!important;
+ background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:taHeroShineSoft 4.5s linear infinite!important}
+[data-page="home"] .ta-stack-text h1 .ta-green{
+ background-image:linear-gradient(100deg,#3E5A19 0%,#3E5A19 34%,#49651E 44%,#5C7F2A 50%,#6F9A35 54%,#5C7F2A 58%,#49651E 66%,#3E5A19 76%,#3E5A19 100%)!important;
+ background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:taHeroShineSoft 4.5s linear infinite!important}
+[data-page="home"] .hero .ta-stack-text p.ta-hero-sub{
+ background-image:linear-gradient(100deg,#3c423c 0%,#3c423c 40%,#44543A 48%,#49651E 52%,#44543A 57%,#3c423c 66%,#3c423c 100%)!important;
+ background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:taHeroShineSoft 5.5s linear infinite!important}
+@media(prefers-reduced-motion:reduce){[data-page="home"] .ta-stack-text h1 .ta-grad,[data-page="home"] .ta-stack-text h1 .ta-green,[data-page="home"] .hero .ta-stack-text p.ta-hero-sub{animation:none!important}}
+</style>
 </body>
 </html>
