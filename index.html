@@ -1196,60 +1196,7 @@ footer .tagline{font-weight:400!important;color:#62675F!important}
     <h1 class="ta-hero-h1"><span class="ta-grad">Making Nursing</span> <span class="ta-green">Simple.</span><br><span class="ta-green">Empowering</span> <span class="ta-grad">Future Nurses.</span></h1>
     <p class="ta-hero-sub">Study materials, solved past papers, practice tests and examination for BS Nursing students — all organised in one place.</p>
   </div>
-  <div class="ta-latest-row">
-    <span class="ta-stack-label">Latest Resources</span>
-  <div class="ta-stack-side">
-    <div class="ta-stack" data-ta-stack aria-label="Latest resources"></div>
-    <div class="ta-stack-caption" data-ta-stack-caption></div>
-    <div class="ta-stack-dots" data-ta-stack-dots aria-hidden="true"></div>
-  </div>
-  </div>
 </div>
-<script>
-(function(){
-  var colors={MCQs:'#49651E',Slides:'#1F5C5C',Notes:'#7A5A2E',Books:'#3E4A3A','Solved Past Papers':'#33475E'};
-  function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function clean(t){return String(t||'').replace(/\s*\(?\s*provided\s+by\s+.+$/i,'').replace(/\s+by\s+TA SERIES.*$/i,'').trim();}
-  function init(){
-    var host=document.querySelector('[data-ta-stack]'); if(!host||host.dataset.done)return;
-    var data=(window.TA_RESOURCES||[]).slice(0,5); if(!data.length){setTimeout(init,300);return;}
-    host.dataset.done='1';
-    var sem=['','First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth'];
-    host.innerHTML=data.map(function(r,i){
-      var type=r.y==='Solved Past Papers'?'Past Paper':(r.y==='Books'?'Book':r.y);
-      var e=Array.isArray(r.e)?r.e[0]:r.e;
-      var subj=r.j||clean(r.t), longest=Math.max.apply(null,subj.split(/\s+/).map(function(w){return w.length;})), bfs=longest>11?10:longest>9?11:13;
-      return '<a href="#/resource-detail" class="ta-stack-card pos'+i+'" data-stack-idx="'+i+'" style="background:linear-gradient(160deg,'+(colors[r.y]||'#6B6F66')+',#22301a)" aria-label="'+esc(clean(r.t))+'">'
-        +(i===0?'<span class="ta-stack-new">NEW</span>':'')
-        +'<b>'+esc(r.j||clean(r.t))+'</b><small class="ta-stack-type">'+esc(type)+'</small>'
-        +'<span class="ta-stack-rule"></span><small class="ta-stack-sem">'+esc(sem[e]?sem[e]+' Semester':'')+'</small></a>';
-    }).join('');
-    var cards=[].slice.call(host.children), order=cards.map(function(_,i){return i;}), timer=null, pauseUntil=0;
-    var cap=document.querySelector('[data-ta-stack-caption]'), dots=document.querySelector('[data-ta-stack-dots]');
-    dots.innerHTML=data.map(function(){return '<i></i>';}).join('');
-    function paint(){
-      order.forEach(function(cardIdx,pos){cards[cardIdx].className='ta-stack-card pos'+pos;});
-      cap.textContent=clean(data[order[0]].t);
-      [].slice.call(dots.children).forEach(function(d,i){d.className=(i===order[0]?'on':'');});
-    }
-    function next(){
-      if(Date.now()<pauseUntil)return;
-      var front=cards[order[0]]; front.classList.add('leaving');
-      setTimeout(function(){order.push(order.shift());paint();},380);
-    }
-    paint();
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(next,3000);
-    host.addEventListener('pointerdown',function(){pauseUntil=Date.now()+7000;});
-    host.addEventListener('click',function(ev){
-      var a=ev.target.closest('[data-stack-idx]'); if(!a)return;
-      var idx=+a.getAttribute('data-stack-idx');
-      if(idx!==order[0]){ev.preventDefault();pauseUntil=Date.now()+7000;while(order[0]!==idx)order.push(order.shift());paint();return;}
-      ev.preventDefault();window.TA_STATE=window.TA_STATE||{};window.TA_STATE.resourceIndex=idx;location.hash='#/resource-detail';
-    });
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
     <form class="search-row" data-home-search>
       <label class="sr-only" for="home-search-input">Search subjects, notes, books and past papers</label>
       <input id="home-search-input" class="search-field" type="search" placeholder="Search subjects…" autocomplete="off">
@@ -4976,6 +4923,32 @@ button:active,a:active{transform:none!important}
 [data-page="home"] .ta-stack-dots i{background:#49651E!important}
 [data-page="home"] .ta-stack-hero-wrap .search-row{margin:14px var(--gutter,16px) 0!important}
 @media(prefers-reduced-motion:reduce){[data-page="home"] .ta-stack-text h1 .ta-grad,[data-page="home"] .hero .ta-stack-text p.ta-hero-sub{animation:none!important}}
+</style>
+
+<style id="hero-no-book-shine-2026-12-19">
+/* No book/stack. Exact writing. Strong gradient shine sweeping letters. */
+@keyframes taHeroShine{0%{background-position:200% 50%}100%{background-position:-100% 50%}}
+[data-page="home"] .ta-stack-hero{padding:22px var(--gutter,16px) 4px!important}
+[data-page="home"] .ta-stack-text h1.ta-hero-h1{font-size:min(5.9vw,26px)!important;line-height:1.22!important}
+[data-page="home"] .ta-stack-text h1 .ta-grad,
+[data-page="home"] .ta-stack-text h1 .ta-green{
+ background:linear-gradient(100deg,#171A17 0%,#2F4A12 22%,#49651E 38%,#8FBF3F 48%,#C5E86C 54%,#f4ffd6 58%,#8FBF3F 64%,#49651E 78%,#171A17 100%)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:taHeroShine 2.2s linear infinite!important}
+[data-page="home"] .ta-stack-text h1 .ta-green{
+ background:linear-gradient(100deg,#2F4A12 0%,#49651E 25%,#7aa832 42%,#C5E86C 52%,#ffffff 57%,#C5E86C 63%,#49651E 82%,#2F4A12 100%)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:taHeroShine 2.2s linear infinite!important}
+[data-page="home"] .hero .ta-stack-text p.ta-hero-sub{
+ background:linear-gradient(100deg,#3c423c 0%,#3c423c 35%,#49651E 47%,#a8d94e 52%,#49651E 60%,#3c423c 75%,#3c423c 100%)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent!important;
+ animation:taHeroShine 2.8s linear infinite!important}
+[data-page="home"] .ta-stack-text .eyebrow{color:#49651E!important}
+[data-page="home"] .ta-stack-hero-wrap .search-row{margin:16px var(--gutter,16px) 0!important}
+@media(prefers-reduced-motion:reduce){[data-page="home"] .ta-stack-text h1 .ta-grad,[data-page="home"] .ta-stack-text h1 .ta-green,[data-page="home"] .hero .ta-stack-text p.ta-hero-sub{animation:none!important}}
 </style>
 </body>
 </html>
