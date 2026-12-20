@@ -5244,5 +5244,123 @@ header .menu-btn svg{width:18px!important;height:18px!important}
 @media(max-width:375px){header{min-height:58px!important;height:58px!important}header .ta-tile{width:36px!important;height:36px!important;font-size:14px!important}header .ta-series{font-size:15.5px!important;letter-spacing:1.6px!important}header .menu-btn{height:38px!important;padding:0 11px!important;font-size:14px!important}}
 @media(max-width:340px){header .ta-brand{gap:8px!important}header .ta-series{font-size:15px!important;letter-spacing:1.4px!important}header .menu-btn{padding:0 10px!important;gap:6px!important}}
 </style>
+
+<style id="mistake-fixes-2026-12-20">
+/* Esum 2026-12-20: top space/breadcrumb/big search removed everywhere except home + Results special search */
+.page:not([data-page="home"]) .crumb,.page:not([data-page="home"]) .crumbs{display:none!important}
+.page:not([data-page="home"]) .search-row{display:none!important}
+.page:not([data-page="home"]) .pagehead,.page:not([data-page="home"]) .page-head{padding:14px var(--gutter,16px) 4px!important;margin:0!important}
+.page:not([data-page="home"]) .pagehead h1,.page:not([data-page="home"]) .page-head h1{font-size:22px!important;line-height:1.2!important;margin:0!important}
+.page:not([data-page="home"]) .eyebrow{display:none!important}
+[data-page="study-library"] .pagehead{display:none!important}
+[data-page="past-papers"] .page-head p,[data-page="practice-tests"] .page-head p{display:none!important}
+[data-page="resource-detail"] .detail{padding-top:14px!important}
+[data-page="resource-detail"] .back{display:inline-block;margin:0 0 10px!important;padding:0!important}
+[data-page="examination-results"] .pagehead p{font-size:14.5px!important;line-height:1.45!important;margin:6px 0 0!important;color:#3F463D!important}
+[data-page="examination-results"] .res-thanks{display:none!important}
+[data-page="examination-results"] .res-search-pill{margin:12px var(--gutter,16px) 0!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;height:50px!important}
+.ta-fix-head{display:flex;align-items:center;gap:8px;margin:14px var(--gutter,16px) 10px}
+.ta-fix-head h2{font-size:22px!important;line-height:1.2!important;margin:0!important}
+.ta-fix-back{flex:none;width:36px;height:36px;border:1px solid #E5E7E0;border-radius:11px;background:#fff;color:#49651E;font-size:19px;line-height:1;cursor:pointer}
+.ta-folders{padding:0 var(--gutter,16px)}
+[data-page="study-library"] .ta-folders{padding-top:2px}
+[data-page="study-library"] .list{padding-top:0!important}
+[data-page="study-library"] .list>h2{margin-top:14px!important}
+.ta-fix-folders{padding:4px var(--gutter,16px) 0}
+header .ta-head-search{flex:none;width:40px;height:40px;margin-left:auto;margin-right:8px;border:1px solid #E5E7E0;border-radius:11px;background:#fff;color:#49651E;display:grid;place-items:center;cursor:pointer;padding:0}
+header .ta-head-search svg{width:19px;height:19px}
+.ta-head-search-panel{display:none;padding:10px var(--gutter,16px);background:#FAFAF6;border-bottom:1px solid #E5E7E0}
+.ta-head-search-panel.open{display:flex;gap:8px}
+.ta-head-search-panel input{flex:1;min-width:0;height:44px;border:1px solid #E5E7E0;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;background:#fff}
+.ta-head-search-panel button{height:44px;padding:0 16px;border:0;border-radius:12px;background:#49651E;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+footer{padding:18px var(--gutter,16px) 22px!important;margin-top:28px!important}
+footer .brand{font-size:16px!important;letter-spacing:1.6px!important;display:flex;align-items:center;gap:8px}
+footer .ta-tile,footer .ta-tile-sm{width:32px!important;height:32px!important;border-radius:9px!important;font-size:12.5px!important}
+footer .tagline{font-size:13px!important;margin:8px 0 12px!important}
+footer nav a{font-size:13.5px!important;padding:7px 0!important;line-height:1.35!important}
+</style>
+<script id="mistake-fixes-js-2026-12-20">
+(function(){"use strict";
+var ORD={1:'1st',2:'2nd',3:'3rd',4:'4th',5:'5th',6:'6th',7:'7th',8:'8th'};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function folderBtn(title,count,attrs){return '<button type="button" class="ta-folder" '+attrs+'><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#49651E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="ta-folder-title"><b>'+esc(title)+'</b></span><span class="ta-folder-count">'+esc(count)+'</span><span class="ta-folder-chev" aria-hidden="true">&rsaquo;</span></button>';}
+/* header search icon + panel */
+var header=document.querySelector('header'),menu=document.getElementById('ta-menu-btn');
+if(header&&menu&&!header.querySelector('.ta-head-search')){
+ var btn=document.createElement('button');btn.type='button';btn.className='ta-head-search';btn.setAttribute('aria-label','Search');
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+ header.insertBefore(btn,menu);
+ var panel=document.createElement('form');panel.className='ta-head-search-panel';
+ panel.innerHTML='<input type="search" placeholder="Search subjects…" aria-label="Search"><button type="submit">Search</button>';
+ header.parentNode.insertBefore(panel,header.nextSibling);
+ btn.addEventListener('click',function(){panel.classList.toggle('open');if(panel.classList.contains('open'))panel.querySelector('input').focus();});
+ panel.addEventListener('submit',function(e){e.preventDefault();var q=panel.querySelector('input').value.trim();
+   var si=document.querySelector('[data-page="study-library"] [data-search-input]');
+   location.hash='#/study-library';
+   setTimeout(function(){if(si){si.value=q;si.dispatchEvent(new Event('input',{bubbles:true}));}},80);
+   panel.classList.remove('open');});
+}
+/* Results final line, thanks removed */
+var res=document.querySelector('[data-page="examination-results"]');
+if(res){var rp=res.querySelector('.pagehead p');if(rp)rp.textContent='Examination results for BS Nursing students across KMU campuses and affiliated colleges.';
+ var th=res.querySelector('.res-thanks');if(th)th.remove();}
+/* Study folders headings */
+var sec=document.querySelector('[data-page="study-library"]');
+if(sec){var host=sec.querySelector('[data-ta-folders]'),list=sec.querySelector('.list');
+ function fixStudy(){if(!host)return;
+  if(host.querySelector('[data-sem-folder]')&&!host.querySelector('.ta-fix-head')){
+    var h=host.querySelector('h2'),n=host.querySelector('.section-note');if(h)h.remove();if(n)n.remove();
+    host.insertAdjacentHTML('afterbegin','<div class="ta-fix-head" style="margin-left:0;margin-right:0"><h2>Study Materials</h2></div>');}
+  var sub=host.querySelector('[data-sub-folder]');
+  if(sub&&!host.querySelector('.ta-fix-head')){
+    var sem=sub.getAttribute('data-sem-n'),cr=host.querySelector('.ta-crumbline'),h2=host.querySelector('h2');
+    if(cr)cr.remove();if(h2)h2.remove();
+    host.insertAdjacentHTML('afterbegin','<div class="ta-fix-head" style="margin-left:0;margin-right:0"><button type="button" class="ta-fix-back" data-back-sem aria-label="Back">&larr;</button><h2>BSN '+ORD[sem]+' Semester</h2></div>');}
+  var backSub=host.querySelector('[data-back-sub]');
+  if(backSub&&list&&list.style.display!=='none'){
+    var cr2=host.querySelector('.ta-crumbline');var sem2=backSub.getAttribute('data-back-sub');
+    if(cr2)cr2.innerHTML='<button type="button" class="ta-fix-back" data-back-sub="'+sem2+'" aria-label="Back">&larr;</button>';
+    cr2&&cr2.setAttribute('style','margin:14px 0 0');}
+ }
+ if(host&&window.MutationObserver){var busy=false;new MutationObserver(function(){if(busy)return;busy=true;fixStudy();setTimeout(function(){busy=false;},0);}).observe(host,{childList:true});}
+ fixStudy();}
+/* Past Papers semester folders (only semesters with books) */
+var past=document.querySelector('[data-page="past-papers"]');
+if(past&&window.TA_RESOURCES&&window.TA_CARD_HTML){
+ var books=window.TA_RESOURCES.map(function(d,i){return{d:d,i:i};}).filter(function(x){return x.d.k==='g'&&!/Book \d+ by/i.test(x.d.t);});
+ var phost=past.querySelector('[data-past-list]');
+ function pastFolders(){var html='<div class="ta-fix-folders" style="padding-left:0;padding-right:0">';
+   [1,2,3,4,5,6,7,8].forEach(function(n){var c=books.filter(function(x){return x.d.e===n;}).length;
+     if(c)html+=folderBtn('BSN '+ORD[n]+' Semester',c+(c===1?' book':' books'),'data-past-sem="'+n+'"');});
+   phost.innerHTML=html+'</div>';}
+ function pastBooks(n){var items=books.filter(function(x){return x.d.e===n;});
+   phost.innerHTML='<div class="ta-fix-head" style="margin-left:0;margin-right:0"><button type="button" class="ta-fix-back" data-past-back aria-label="Back">&larr;</button><h2>BSN '+ORD[n]+' Semester</h2></div>'+items.map(function(x){return window.TA_CARD_HTML(x.d,x.i);}).join('');}
+ phost.addEventListener('click',function(e){var a=e.target.closest('[data-past-sem]');if(a){pastBooks(+a.getAttribute('data-past-sem'));return;}
+   if(e.target.closest('[data-past-back]'))pastFolders();});
+ pastFolders();
+ window.addEventListener('hashchange',function(){if(location.hash.indexOf('past-papers')>=0)setTimeout(pastFolders,60);});
+}
+/* Practice Tests semester folders instead of filter */
+var prac=document.querySelector('[data-page="practice-tests"]');
+if(prac){
+ var chipsSec=prac.querySelector('.chips')?prac.querySelector('.chips').closest('section'):null;
+ if(chipsSec)chipsSec.style.display='none';
+ var titleEl=prac.querySelector('[data-list-title]'),countEl=prac.querySelector('[data-list-count]'),testList=prac.querySelector('[data-test-list]');
+ var listSec=testList?testList.closest('section'):null;
+ var counts={2:9,4:6,6:6,8:1};
+ var wrap=document.createElement('div');wrap.className='ta-fix-folders';wrap.setAttribute('data-prac-folders','');
+ function pracFolders(){wrap.innerHTML=[2,4,6,8].map(function(n){return folderBtn('BSN '+ORD[n]+' Semester',counts[n]+(counts[n]===1?' subject':' subjects'),'data-prac-sem="'+n+'"');}).join('');
+   wrap.style.display='';if(listSec)listSec.style.display='none';}
+ if(listSec)listSec.parentNode.insertBefore(wrap,listSec);
+ wrap.addEventListener('click',function(e){var a=e.target.closest('[data-prac-sem]');if(!a)return;var n=a.getAttribute('data-prac-sem');
+   var chip=prac.querySelector('[data-sem="'+n+'"]');if(chip)chip.click();
+   wrap.style.display='none';if(listSec)listSec.style.display='';
+   if(titleEl)titleEl.innerHTML='<button type="button" class="ta-fix-back" data-prac-back aria-label="Back">&larr;</button> BSN '+ORD[n]+' Semester';});
+ prac.addEventListener('click',function(e){if(e.target.closest('[data-prac-back]'))pracFolders();});
+ pracFolders();
+ window.addEventListener('hashchange',function(){if(location.hash.indexOf('practice-tests')>=0)setTimeout(pracFolders,60);});
+}
+})();
+</script>
 </body>
 </html>
