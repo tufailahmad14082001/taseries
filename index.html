@@ -4029,14 +4029,14 @@ function cardHTML(r, idx) {
 (function () {
   "use strict";
   var TITLES = {"home": "TA SERIES — Nursing Knowledge & Resources", "study-library": "Study Materials — TA SERIES", "resource-detail": "Resource — TA SERIES", "practice-tests": "Practice Tests — TA SERIES", "test-interface": "Practice Test — TA SERIES", "test-results": "Test Results — TA SERIES", "examination": "Examination — TA SERIES", "examination-results": "Examination Results — TA SERIES", "gpa-calculator": "GPA & CGPA Calculator — TA SERIES", "transcript": "Transcript — TA SERIES", "flash-cards": "Flash Cards — TA SERIES", "past-papers": "Past Papers — TA SERIES", "entrance-exam": "Entrance Exam Preparation — TA SERIES", "mdcat": "Medical & Dental Entry Tests — TA SERIES", "nursing-entrance": "Nursing Entrance Tests — TA SERIES", "about": "About TA SERIES", "contact": "Contact — TA SERIES", "feedback": "Feedback — TA SERIES", "privacy-policy": "Privacy Policy — TA SERIES", "terms-of-use": "Terms of Use — TA SERIES", "file-viewer": "File Viewer — TA SERIES"};
-  var PAGES = ["home", "study-library", "resource-detail", "practice-tests", "test-interface", "test-results", "examination", "examination-results", "gpa-calculator", "transcript", "flash-cards", "past-papers", "entrance-exam", "mdcat", "nursing-entrance", "about", "contact", "feedback", "privacy-policy", "terms-of-use", "file-viewer"];
+  var PAGES = ["home", "study-library", "resource-detail", "practice-tests", "test-interface", "test-results", "examination", "examination-results", "gpa-calculator", "transcript", "flash-cards", "past-papers", "entrance-exam", "nursing-entrance", "about", "contact", "feedback", "privacy-policy", "terms-of-use", "file-viewer"];
   var current = null;
   var menu = document.getElementById("ta-menu");
   var menuBtn = document.getElementById("ta-menu-btn");
   var backBtn = document.getElementById("ta-back-btn");
 
   function pageIdFromHash() {
-    var h = (location.hash || "").replace(/^#\/?/, "");
+    var h = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
     if (h === "academic-tools") h = "examination";
     if (h === "transcript-tools") h = "transcript";
     if (h === "study-materials" || h === "material") h = "study-library";
@@ -5469,6 +5469,296 @@ if(sec){var host=sec.querySelector('[data-ta-folders]');
 var rc=document.querySelector('[data-res-crumbs]');
 if(rc){function fixRc(){rc.style.display=rc.textContent.trim()==='Results'?'none':'';}
  new MutationObserver(fixRc).observe(rc,{childList:true,characterData:true,subtree:true});fixRc();}
+})();
+</script>
+<style id="apply-2026-12-21">
+/* Esum 2026-12-21 apply (demo only): floating Extra back, Results single search,
+   GPA own view, PDF empty-box block, university rows resize, MDCAT removed,
+   left/right space reduced. */
+:root{--gutter:10px!important}
+@media(max-width:359px){:root{--gutter:9px!important}}
+.shell{max-width:640px!important;width:100%!important}
+[data-page="home"] .ta-list{max-width:none!important}
+footer{padding-bottom:118px!important}
+/* single 10px side margin: page padding already provides it, remove doubles */
+.page .pagehead,.page .page-head{padding-left:0!important;padding-right:0!important}
+[data-page="study-library"] .ta-folders{padding-left:0!important;padding-right:0!important}
+[data-page="nursing-entrance"]>section{padding-left:0!important;padding-right:0!important}
+[data-page="past-papers"] [data-past-list]{padding-left:0!important;padding-right:0!important}
+.ta-fix-folders{padding-left:0!important;padding-right:0!important}
+[data-page="examination-results"] .res-steps{padding-left:0!important;padding-right:0!important}
+[data-page="examination-results"] .res-search-pill{margin-left:0!important;margin-right:0!important}
+[data-page="gpa-calculator"] .panel,[data-page="gpa-calculator"] .result,
+[data-page="gpa-calculator"] .btn-row,[data-page="gpa-calculator"] .sem-folders,
+[data-page="gpa-calculator"] .gpa-summary,[data-page="gpa-calculator"] .crumbs,
+.ta-pdf-msg{margin-left:0!important;margin-right:0!important}
+[data-page="gpa-calculator"] .crumbs{padding-left:0!important;padding-right:0!important}
+.ta-fix-head{margin-left:0!important;margin-right:0!important}
+/* in-page back controls replaced by floating button */
+.res-up,[data-page="examination-results"] .res-up{display:none!important}
+.ta-fix-back{display:none!important}
+#ta-back-btn{display:none!important}
+[data-page="resource-detail"] .back{display:none!important}
+/* Results: only its special search bar */
+body.ta-on-results header .ta-head-search{display:none!important}
+/* Floating Extra back: fixed overlay, no page space, smaller size */
+#ta-float-back{position:fixed;z-index:80;left:10px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+ display:none;align-items:center;gap:6px;min-height:44px;padding:7px 13px 7px 10px;
+ background:#49651E;color:#fff;border:0;border-radius:12px;cursor:pointer;overflow:hidden;isolation:isolate;
+ font-family:Manrope,"Source Sans 3",system-ui,sans-serif;font-weight:800;
+ box-shadow:0 7px 18px rgba(56,80,15,.38),inset 0 -2px 0 #C5E86C;-webkit-tap-highlight-color:transparent}
+#ta-float-back.show{display:flex}
+#ta-float-back::before{content:"";position:absolute;inset:0;background:#C5E86C;z-index:0;
+ transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+#ta-float-back:active::before{transform:scaleX(1)}
+#ta-float-back>*{position:relative;z-index:1}
+#ta-float-back svg{width:16px;height:16px;flex:none}
+#ta-float-back .fb-words{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}
+#ta-float-back .fb-lbl{font-size:14px;line-height:1}
+#ta-float-back .fb-sub{font-size:10.5px;line-height:1.15;font-weight:600;color:#C5E86C}
+#ta-float-back:active .fb-sub{color:#49651E}
+@media(prefers-reduced-motion:reduce){#ta-float-back::before{transition:none}}
+/* University buttons (Nursing Entrance): compact */
+[data-page="nursing-entrance"] section{padding:14px 0 0!important}
+[data-page="nursing-entrance"] .prov{margin:16px 0 6px!important;font-size:12.5px!important;letter-spacing:1.6px!important}
+[data-page="nursing-entrance"] .urow{min-height:64px!important;padding:9px 11px!important;gap:10px!important;
+ margin:0 0 8px!important;align-items:center!important;border-radius:12px!important}
+[data-page="nursing-entrance"] .tile.ta-logo{width:40px!important;height:40px!important;flex:none!important}
+[data-page="nursing-entrance"] .urow-text h3{font-size:15.5px!important;line-height:1.25!important;margin:0 0 2px!important}
+[data-page="nursing-entrance"] .urow-text p{font-size:12.5px!important;line-height:1.35!important;margin:0!important}
+[data-page="nursing-entrance"] .not-open{flex:none!important;font-size:12px!important;max-width:64px!important;text-align:right!important;line-height:1.3!important}
+/* GPA own view: list view hides forms; inside view hides folder list */
+body.ta-gpa-list [data-page="gpa-calculator"] [data-role="semester-panel"],
+body.ta-gpa-list [data-page="gpa-calculator"] [data-role="semester-result"],
+body.ta-gpa-list [data-page="gpa-calculator"] [data-role="cgpa-panel"],
+body.ta-gpa-list [data-page="gpa-calculator"] [data-role="cgpa-result"],
+body.ta-gpa-list [data-page="gpa-calculator"] .btn-row,
+body.ta-gpa-list [data-page="gpa-calculator"] [data-role="semester-error"]{display:none!important}
+body.ta-gpa-inside [data-page="gpa-calculator"] .crumbs,
+body.ta-gpa-inside [data-page="gpa-calculator"] .pagehead,
+body.ta-gpa-inside [data-page="gpa-calculator"] .gpa-summary,
+body.ta-gpa-inside [data-page="gpa-calculator"] .sem-folders{display:none!important}
+body.ta-gpa-sem [data-page="gpa-calculator"] [data-role="cgpa-panel"],
+body.ta-gpa-sem [data-page="gpa-calculator"] [data-role="cgpa-result"],
+body.ta-gpa-cgpa [data-page="gpa-calculator"] [data-role="semester-panel"],
+body.ta-gpa-cgpa [data-page="gpa-calculator"] [data-role="semester-result"],
+body.ta-gpa-cgpa [data-page="gpa-calculator"] [data-role="semester-error"]{display:none!important}
+body.ta-gpa-sem [data-page="gpa-calculator"] .btn-row[data-ta-gpa-row="cgpa"],
+body.ta-gpa-cgpa [data-page="gpa-calculator"] .btn-row[data-ta-gpa-row="sem"]{display:none!important}
+body.ta-gpa-inside [data-page="gpa-calculator"] .panel{margin-top:14px!important}
+/* PDF empty-box marking + message */
+[data-page="gpa-calculator"] input.ta-pdf-missing{border-color:#B3261E!important;outline:2px solid rgba(179,38,30,.35)!important}
+.ta-pdf-msg{display:none;margin:12px var(--gutter) 0;padding:11px 13px;background:#FDECEA;border:1px solid #F2B8B2;
+ border-radius:12px;color:#7A1F1A;font-size:14px;line-height:1.5;font-weight:600}
+.ta-pdf-msg.show{display:block}
+</style>
+<script id="apply-js-2026-12-21">
+(function(){"use strict";
+function page(){var h=(location.hash||'').replace(/^#\/?/,'');return h.split(/[/?]/)[0]||'home';}
+function sub(){var h=(location.hash||'').replace(/^#\/?/,'');var p=h.split('/');return p.length>1?p[1].split(/[?]/)[0]:'';}
+
+/* ---- MDCAT removed completely (nursing only) ---- */
+document.querySelectorAll('[data-page="mdcat"]').forEach(function(el){el.remove();});
+document.querySelectorAll('a[href="#/mdcat"]').forEach(function(el){el.remove();});
+document.querySelectorAll('[data-page="practice-tests"] .mdcat').forEach(function(el){el.remove();});
+var ent=document.querySelector('[data-page="entrance-exam"]');
+if(ent){
+ var ep=ent.querySelector('.page-head p');
+ if(ep)ep.textContent='Entry test preparation for BS Nursing admissions across Pakistan.';
+ var note=ent.querySelector('.status-note');
+ if(note)note.textContent='Nursing Entrance tests are coming soon, like the live site.';
+}
+document.querySelectorAll('#ta-menu .m-num').forEach(function(el,i){
+ el.textContent=String(i+1).padStart(2,'0');});
+if(page()==='mdcat'){location.hash='#/nursing-entrance';}
+
+/* ---- GPA own view + Results body class ---- */
+var gpa=document.querySelector('[data-page="gpa-calculator"]');
+if(gpa){
+ var rows=gpa.querySelectorAll('.btn-row');
+ if(rows[0])rows[0].setAttribute('data-ta-gpa-row','sem');
+ if(rows[1])rows[1].setAttribute('data-ta-gpa-row','cgpa');
+ var sp=gpa.querySelector('[data-role="semester-panel"] p');
+ if(sp)sp.textContent='Enter your marks (%) for each subject. Fill every box — the result PDF is given only when all boxes are filled. Subjects with Theory and OSPE are graded separately — enter both marks.';
+ var cp=gpa.querySelector('[data-role="cgpa-panel"] p');
+ if(cp)cp.textContent='A separate calculator, on its own. Enter the GPA for the semesters you have finished — not necessarily all 8. The result PDF is given only when at least one semester is fully filled and every started semester is finished. Credit hours are filled in from the KMU BSN old syllabus. You can change them if needed.';
+}
+var gpaMode='list',gpaSyncing=false;
+function syncGpa(){
+ var pg=page(),s=sub();
+ document.body.classList.toggle('ta-on-results',pg==='examination-results');
+ if(pg==='examination-results'){
+   var panel=document.querySelector('.ta-head-search-panel');
+   if(panel)panel.classList.remove('open');
+ }
+ if(pg!=='gpa-calculator'){
+   document.body.classList.remove('ta-gpa-list','ta-gpa-inside','ta-gpa-sem','ta-gpa-cgpa');
+   return;
+ }
+ var mode='list';
+ if(/^semester-[1-8]$/.test(s))mode=s;
+ else if(s==='cgpa')mode='cgpa';
+ gpaMode=mode;
+ document.body.classList.toggle('ta-gpa-list',mode==='list');
+ document.body.classList.toggle('ta-gpa-inside',mode!=='list');
+ document.body.classList.toggle('ta-gpa-sem',/^semester-/.test(mode));
+ document.body.classList.toggle('ta-gpa-cgpa',mode==='cgpa');
+ if(mode!=='list'&&gpa&&!gpaSyncing){
+   var want=mode==='cgpa'?'cgpa':mode.replace('semester-','');
+   var chip=gpa.querySelector('.sem-folders .sem-folder[data-sem="'+want+'"]');
+   if(chip&&!chip.classList.contains('on')){
+     gpaSyncing=true;chip.click();gpaSyncing=false;
+   }
+   setTimeout(function(){window.scrollTo(0,0);},60);
+ }
+}
+document.addEventListener('click',function(e){
+ var chip=e.target.closest?e.target.closest('[data-page="gpa-calculator"] .sem-folders .sem-folder'):null;
+ if(!chip||gpaSyncing)return;
+ var sem=chip.getAttribute('data-sem');
+ var target=sem==='cgpa'?'#/gpa-calculator/cgpa':'#/gpa-calculator/semester-'+sem;
+ if(location.hash!==target){
+   /* let the existing handler render, then move to the own-view hash */
+   setTimeout(function(){location.hash=target;},0);
+ }else{
+   setTimeout(syncGpa,0);
+ }
+},true);
+
+/* ---- PDF blocked until required boxes filled ---- */
+function pdfMsg(sec,text){
+ var msg=sec.querySelector('.ta-pdf-msg');
+ if(!msg){msg=document.createElement('p');msg.className='ta-pdf-msg';msg.setAttribute('aria-live','polite');
+   var anchor=sec.querySelector('[data-role="semester-error"]')||sec.querySelector('.btn-row');
+   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(msg,anchor.nextSibling);
+   else sec.appendChild(msg);}
+ msg.textContent=text;msg.classList.add('show');
+ return msg;
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-pdf-result]'):null;
+ if(!b)return;
+ var kind=b.getAttribute('data-pdf-result');
+ var sec=document.querySelector('[data-page="gpa-calculator"]');
+ if(!sec)return;
+ sec.querySelectorAll('input.ta-pdf-missing').forEach(function(i){i.classList.remove('ta-pdf-missing');});
+ var missing=[],first=null;
+ if(kind!=='cgpa'){
+   sec.querySelectorAll('[data-role="semester-form"] .subj').forEach(function(subj){
+     var nm=subj.querySelector('.top b');
+     subj.querySelectorAll('input').forEach(function(inp){
+       var v=inp.value.trim(),num=Number(v);
+       if(v===''||isNaN(num)||num<0||num>100){
+         inp.classList.add('ta-pdf-missing');if(!first)first=inp;
+         var lab=inp.getAttribute('aria-label')||'marks';
+         missing.push(lab.replace(/, Semester \d+$/,''));
+       }
+     });
+   });
+   if(missing.length){
+     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+     pdfMsg(sec,'Fill all boxes first — PDF is not given with empty boxes. Empty: '+missing.join(', ')+'.');
+     if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});}
+     return;
+   }
+ }else{
+   var filled=0;
+   for(var n=1;n<=8;n++){
+     var g=sec.querySelector('#cgpa-gpa-'+n),c=sec.querySelector('#cgpa-ch-'+n);
+     if(!g||!c)continue;
+     var gv=g.value.trim(),cv=c.value.trim();
+     if(gv==='')continue;
+     var gn=Number(gv),cn=Number(cv);
+     if(isNaN(gn)||gn<0||gn>4){g.classList.add('ta-pdf-missing');if(!first)first=g;missing.push('Semester '+n+' GPA (0 to 4)');}
+     else if(cv===''||isNaN(cn)||cn<=0){c.classList.add('ta-pdf-missing');if(!first)first=c;missing.push('Semester '+n+' credit hours');}
+     else filled++;
+   }
+   if(!filled&&!missing.length)missing.push('at least one semester GPA');
+   if(missing.length){
+     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+     pdfMsg(sec,'Fill the required boxes first — PDF is not given with empty boxes. Empty: '+missing.join(', ')+'.');
+     if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});}
+     return;
+   }
+ }
+ var msg=sec.querySelector('.ta-pdf-msg');
+ if(msg)msg.classList.remove('show');
+},true);
+document.addEventListener('input',function(e){
+ if(e.target&&e.target.classList)e.target.classList.remove('ta-pdf-missing');
+},true);
+
+/* ---- Floating Extra back button (no page space) ---- */
+var fab=document.createElement('button');
+fab.type='button';fab.id='ta-float-back';
+fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></svg><span class="fb-words"><span class="fb-lbl">Back</span><span class="fb-sub"></span></span>';
+document.body.appendChild(fab);
+var fabAction=null;
+function setFab(dest,action){
+ fabAction=action||null;
+ if(!dest){fab.classList.remove('show');return;}
+ fab.querySelector('.fb-sub').textContent=dest;
+ fab.setAttribute('aria-label','Back '+dest);
+ fab.classList.add('show');
+}
+function updateFab(){
+ var pg=page();
+ if(pg==='examination-results'){
+   var up=document.querySelector('[data-page="examination-results"] [data-res-up]');
+   var step=document.querySelector('[data-page="examination-results"] [data-res-step]');
+   if(up&&!up.hidden){
+     var t=step?step.textContent:'';
+     var dest=t.indexOf('Step 2')===0?'to Exam Types':
+              t.indexOf('Step 3')===0?'to Regions':
+              t.indexOf('Step 4')===0?'to Batches':'to Semesters';
+     setFab(dest,function(){up.click();});return;
+   }
+   setFab(null);return;
+ }
+ if(pg==='gpa-calculator'&&gpaMode!=='list'){
+   setFab('to Semesters',function(){location.hash='#/gpa-calculator';});return;
+ }
+ if(pg==='study-library'){
+   var bs=document.querySelector('[data-page="study-library"] [data-back-sem]');
+   if(bs){setFab('to Semesters',function(){bs.click();});return;}
+   var bu=document.querySelector('[data-page="study-library"] [data-back-sub]');
+   if(bu){setFab('to Subjects',function(){bu.click();});return;}
+   setFab(null);return;
+ }
+ if(pg==='past-papers'){
+   var pb=document.querySelector('[data-page="past-papers"] [data-past-back]');
+   if(pb){setFab('to Semesters',function(){pb.click();});return;}
+   setFab(null);return;
+ }
+ if(pg==='practice-tests'){
+   var tb=document.querySelector('[data-page="practice-tests"] [data-prac-back]');
+   if(tb){setFab('to Semesters',function(){tb.click();});return;}
+   setFab(null);return;
+ }
+ if(pg==='resource-detail'){
+   var back=document.querySelector('[data-page="resource-detail"] .back');
+   if(back){
+     var label=(back.textContent||'').replace(/^[←\s]+/,'').trim();
+     setFab(label?('to '+label):'to Previous',function(){back.click();});return;
+   }
+   setFab(null);return;
+ }
+ setFab(null);
+}
+fab.addEventListener('click',function(){
+ if(fabAction)fabAction();
+ setTimeout(updateFab,80);setTimeout(updateFab,250);
+});
+function syncAll(){if(page()==='mdcat'){location.hash='#/nursing-entrance';return;}syncGpa();updateFab();}
+window.addEventListener('hashchange',function(){syncAll();setTimeout(syncAll,120);});
+document.addEventListener('click',function(){setTimeout(updateFab,60);setTimeout(updateFab,220);},true);
+document.addEventListener('input',function(){setTimeout(updateFab,60);},true);
+if(window.MutationObserver){
+ var resHost=document.querySelector('[data-page="examination-results"]');
+ if(resHost)new MutationObserver(function(){updateFab();})
+   .observe(resHost,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+}
+syncAll();setTimeout(syncAll,200);
 })();
 </script>
 </body>
