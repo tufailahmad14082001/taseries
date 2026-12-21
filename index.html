@@ -5502,22 +5502,28 @@ footer{padding-bottom:118px!important}
 /* Results: only its special search bar */
 body.ta-on-results header .ta-head-search{display:none!important}
 /* Floating Extra back: fixed overlay, no page space, smaller size */
-#ta-float-back{position:fixed;z-index:80;left:10px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
- display:none;align-items:center;gap:6px;min-height:44px;padding:7px 13px 7px 10px;
- background:#49651E;color:#fff;border:0;border-radius:12px;cursor:pointer;overflow:hidden;isolation:isolate;
- font-family:Manrope,"Source Sans 3",system-ui,sans-serif;font-weight:800;
- box-shadow:0 7px 18px rgba(56,80,15,.38),inset 0 -2px 0 #C5E86C;-webkit-tap-highlight-color:transparent}
-#ta-float-back.show{display:flex}
-#ta-float-back::before{content:"";position:absolute;inset:0;background:#C5E86C;z-index:0;
+#ta-float-back{position:fixed!important;z-index:75;left:10px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+ display:none;align-items:center;gap:7px;min-height:48px;padding:8px 15px 8px 11px;
+ background:#B8F135;background-image:none!important;color:#12241A;border:2px solid #12241A;border-radius:12px;cursor:pointer;overflow:hidden;isolation:isolate;
+ font-family:Manrope,"Source Sans 3",system-ui,sans-serif;font-weight:900;
+ box-shadow:0 10px 24px rgba(18,36,26,.45),0 3px 0 #12241A;-webkit-tap-highlight-color:transparent;
+ transition:color .2s ease}
+#ta-float-back.show{display:flex!important;visibility:visible!important;opacity:1!important}
+#ta-float-back::before{content:"";position:absolute;inset:0;background:#49651E;z-index:0;
  transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+#ta-float-back:active{color:#fff}
 #ta-float-back:active::before{transform:scaleX(1)}
 #ta-float-back>*{position:relative;z-index:1}
-#ta-float-back svg{width:16px;height:16px;flex:none}
-#ta-float-back .fb-words{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}
-#ta-float-back .fb-lbl{font-size:14px;line-height:1}
-#ta-float-back .fb-sub{font-size:10.5px;line-height:1.15;font-weight:600;color:#C5E86C}
-#ta-float-back:active .fb-sub{color:#49651E}
-@media(prefers-reduced-motion:reduce){#ta-float-back::before{transition:none}}
+#ta-float-back svg{width:18px;height:18px;flex:none}
+#ta-float-back .fb-words{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+#ta-float-back .fb-lbl{font-size:15px;line-height:1;font-weight:900;letter-spacing:.2px}
+#ta-float-back .fb-sub{font-size:11px;line-height:1.15;font-weight:800;color:#2F5C04}
+#ta-float-back:active .fb-sub{color:#C5E86C}
+@keyframes taFabPulse{0%{transform:scale(1);box-shadow:0 10px 24px rgba(18,36,26,.45),0 3px 0 #12241A,0 0 0 0 rgba(184,241,53,.75)}
+ 45%{transform:scale(1.07);box-shadow:0 12px 28px rgba(18,36,26,.5),0 3px 0 #12241A,0 0 0 12px rgba(184,241,53,0)}
+ 100%{transform:scale(1);box-shadow:0 10px 24px rgba(18,36,26,.45),0 3px 0 #12241A,0 0 0 0 rgba(184,241,53,0)}}
+#ta-float-back.ta-pulse{animation:taFabPulse .9s ease 1}
+@media(prefers-reduced-motion:reduce){#ta-float-back::before{transition:none}#ta-float-back.ta-pulse{animation:none}}
 /* University buttons (Nursing Entrance): compact */
 [data-page="nursing-entrance"] section{padding:14px 0 0!important}
 [data-page="nursing-entrance"] .prov{margin:16px 0 6px!important;font-size:12.5px!important;letter-spacing:1.6px!important}
@@ -5693,13 +5699,17 @@ var fab=document.createElement('button');
 fab.type='button';fab.id='ta-float-back';
 fab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="m11 6-6 6 6 6"/></svg><span class="fb-words"><span class="fb-lbl">Back</span><span class="fb-sub"></span></span>';
 document.body.appendChild(fab);
-var fabAction=null;
+var fabAction=null,fabKey='';
 function setFab(dest,action){
  fabAction=action||null;
- if(!dest){fab.classList.remove('show');return;}
+ if(!dest){fab.classList.remove('show');fabKey='';return;}
  fab.querySelector('.fb-sub').textContent=dest;
  fab.setAttribute('aria-label','Back '+dest);
  fab.classList.add('show');
+ var key=page()+'|'+dest;
+ if(key!==fabKey){fabKey=key;fab.classList.remove('ta-pulse');
+   void fab.offsetWidth;fab.classList.add('ta-pulse');
+   setTimeout(function(){fab.classList.remove('ta-pulse');},950);}
 }
 function updateFab(){
  var pg=page();
@@ -5713,27 +5723,29 @@ function updateFab(){
               t.indexOf('Step 4')===0?'to Batches':'to Semesters';
      setFab(dest,function(){up.click();});return;
    }
-   setFab(null);return;
+   setFab('to Examination',function(){location.hash='#/examination';});return;
  }
- if(pg==='gpa-calculator'&&gpaMode!=='list'){
-   setFab('to Semesters',function(){location.hash='#/gpa-calculator';});return;
+ if(pg==='gpa-calculator'){
+   if(gpaMode!=='list'){setFab('to Semesters',function(){location.hash='#/gpa-calculator';});}
+   else{setFab('to Examination',function(){location.hash='#/examination';});}
+   return;
  }
  if(pg==='study-library'){
    var bs=document.querySelector('[data-page="study-library"] [data-back-sem]');
    if(bs){setFab('to Semesters',function(){bs.click();});return;}
    var bu=document.querySelector('[data-page="study-library"] [data-back-sub]');
    if(bu){setFab('to Subjects',function(){bu.click();});return;}
-   setFab(null);return;
+   setFab('to Home',function(){location.hash='#/home';});return;
  }
  if(pg==='past-papers'){
    var pb=document.querySelector('[data-page="past-papers"] [data-past-back]');
    if(pb){setFab('to Semesters',function(){pb.click();});return;}
-   setFab(null);return;
+   setFab('to Home',function(){location.hash='#/home';});return;
  }
  if(pg==='practice-tests'){
    var tb=document.querySelector('[data-page="practice-tests"] [data-prac-back]');
    if(tb){setFab('to Semesters',function(){tb.click();});return;}
-   setFab(null);return;
+   setFab('to Home',function(){location.hash='#/home';});return;
  }
  if(pg==='resource-detail'){
    var back=document.querySelector('[data-page="resource-detail"] .back');
@@ -5741,9 +5753,17 @@ function updateFab(){
      var label=(back.textContent||'').replace(/^[←\s]+/,'').trim();
      setFab(label?('to '+label):'to Previous',function(){back.click();});return;
    }
-   setFab(null);return;
+   setFab('to Home',function(){location.hash='#/home';});return;
  }
- setFab(null);
+ if(pg==='home'||pg===''){setFab(null);return;}
+ if(pg==='examination'||pg==='transcript'){
+   setFab(pg==='transcript'?'to Examination':'to Home',
+     function(){location.hash=pg==='transcript'?'#/examination':'#/home';});return;
+ }
+ if(pg==='test-interface'||pg==='test-results'){
+   setFab('to Practice Tests',function(){location.hash='#/practice-tests';});return;
+ }
+ setFab('to Home',function(){location.hash='#/home';});
 }
 fab.addEventListener('click',function(){
  if(fabAction)fabAction();
@@ -5751,6 +5771,9 @@ fab.addEventListener('click',function(){
 });
 function syncAll(){if(page()==='mdcat'){location.hash='#/nursing-entrance';return;}syncGpa();updateFab();}
 window.addEventListener('hashchange',function(){syncAll();setTimeout(syncAll,120);});
+window.addEventListener('scroll',function(){
+ if(page()!=='home'&&!fab.classList.contains('show'))updateFab();
+},{passive:true});
 document.addEventListener('click',function(){setTimeout(updateFab,60);setTimeout(updateFab,220);},true);
 document.addEventListener('input',function(){setTimeout(updateFab,60);},true);
 if(window.MutationObserver){
