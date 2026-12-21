@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Pharmacology-II · Flash Cards — All 21 Chapters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sage:#E8EBDC;
+    --sage-soft:#EFF1E6;
+    --card:#FFFFFF;
+    --ink:#171A17;
+    --ink-soft:#3E423C;
+    --grey:#7C8178;
+    --green:#49651E;
+    --green-bright:#5C7A26;
+    --lime:#C5E86C;
+    --line:#D8DCCB;
+    --cue-bg:#F1F5E4;
+    --shadow:0 18px 44px rgba(46,58,28,.18), 0 3px 10px rgba(46,58,28,.10);
+    --radius:26px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sage:#1D211B;
+      --sage-soft:#242924;
+      --card:#2A2F28;
+      --ink:#F1F3EA;
+      --ink-soft:#C9CDC0;
+      --grey:#9AA091;
+      --green:#B9D97E;
+      --green-bright:#C5E86C;
+      --line:#3A4036;
+      --cue-bg:#333B2A;
+      --shadow:0 18px 44px rgba(0,0,0,.5), 0 3px 10px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--sage);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;min-height:44px}
+
+  /* Visible keyboard focus on every interactive element */
+  button:focus-visible,.card:focus-visible{
+    outline:3px solid var(--green);
+    outline-offset:2px;
+  }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  /* ---------- START ---------- */
+  .home{max-width:640px;margin:0 auto;padding:16px 18px 32px;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-start}
+  .home .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:0 0 8px}
+  .home h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+  .home .sub{font-size:16px;line-height:1.55;color:var(--ink-soft);margin:0 0 6px}
+  .home .foot{margin-top:16px;font-size:13px;color:var(--grey);line-height:1.5;text-align:center}
+
+  /* ---------- CHAPTER LIST ---------- */
+  .ch-list{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .ch-row{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 16px;box-shadow:0 2px 8px rgba(46,58,28,.05);
+  }
+  .ch-row .num{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green);min-width:80px}
+  .ch-row .ttl{flex:1;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+  .ch-row .cnt{flex:none;font-size:13px;font-weight:600;color:var(--grey);white-space:nowrap}
+
+  /* ---------- PLAYER ---------- */
+  .player{
+    position:fixed;inset:0;z-index:50;background:var(--sage);
+    display:flex;flex-direction:column;
+    padding:6px 16px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .player[hidden]{display:none}
+  .p-top{display:flex;align-items:center;gap:10px;min-height:44px}
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;
+    padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+    font-size:14px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(46,58,28,.07);
+    justify-content:center;margin-left:auto;
+  }
+  .icon-btn .arr{font-size:19px;line-height:1}
+  .p-title{min-width:0}
+  .p-title .sysname{font-size:14.5px;font-weight:800;line-height:1.3}
+  .p-title .progress{font-size:13px;color:var(--grey);font-weight:600;margin-top:2px;white-space:nowrap}
+  .bar{height:6px;border-radius:999px;background:var(--line);margin:8px 2px 0;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green-bright);border-radius:999px;transition:width .3s ease;width:5%}
+
+  .stage{
+    flex:1;display:flex;align-items:flex-start;justify-content:center;position:relative;margin-top:10px;
+    width:100%;max-width:640px;margin:0 auto;min-height:0;
+  }
+  /* Card height follows the space actually left in the viewport (capped at
+     560px on tall screens) instead of a fixed 430px minimum, so short and
+     landscape screens keep the whole card on screen; long faces scroll. */
+  .card-wrap{width:100%;max-width:560px;height:100%;max-height:560px;will-change:transform}
+  .card-wrap.from-right{animation:fromRight .38s cubic-bezier(.22,.8,.3,1)}
+  .card-wrap.from-left{animation:fromLeft .38s cubic-bezier(.22,.8,.3,1)}
+  @keyframes fromRight{from{transform:translateX(72px);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes fromLeft{from{transform:translateX(-72px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+  .card{
+    position:relative;width:100%;height:100%;min-height:180px;
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;
+  }
+  .face{
+    position:absolute;inset:0;padding:30px 28px;display:flex;flex-direction:column;
+    overflow-y:auto;touch-action:pan-y;
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .face.front{justify-content:center;z-index:2;opacity:1;transform:scale(1)}
+  /* Answer face sits a little above centre: when the back content is
+     short it is lifted higher than the middle, so the empty space is
+     split with more below than above — not fully centred, and not as
+     much empty space as plain top alignment. The extra bottom padding
+     shifts the safe-centred block up. When content is tall, "safe"
+     still falls back to top alignment, so the correct answer is always
+     fully visible first and the rest scrolls below it. */
+  .face.back{justify-content:flex-start;justify-content:safe center;padding-bottom:110px;z-index:1;opacity:0;transform:scale(1.08);pointer-events:none}
+  /* Scale + fade reveal — final states live in these classes, the transition
+     only animates between them, so the answer can never be stranded invisible */
+  .card.revealed .face.front{opacity:0;transform:scale(.9);pointer-events:none}
+  .card.revealed .face.back{opacity:1;transform:scale(1);pointer-events:auto}
+
+  .q-label{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--green);margin:0 0 14px;text-transform:uppercase}
+  .q-text{font-size:clamp(21px,5.6vw,26px);line-height:1.38;font-weight:600;margin:0;color:var(--ink)}
+  .tap-hint{font-size:15px;color:var(--grey);margin:16px 0 0;font-weight:500}
+
+  .ans-text{font-size:clamp(20px,5.2vw,24px);line-height:1.4;font-weight:700;margin:0;color:var(--ink)}
+  .cue{
+    margin-top:22px;background:var(--cue-bg);border-radius:16px;padding:14px 16px;
+  }
+  .cue .t-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;display:block;margin-bottom:5px}
+  .cue p{margin:0;font-size:16.5px;line-height:1.5;font-weight:600;color:var(--ink)}
+  /* Automatic easy meanings of the card's difficult words, on the answer face */
+  .words{
+    margin-top:16px;background:transparent;border-radius:0;padding:2px 0 0;
+  }
+  .words .t-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;display:block;margin-bottom:6px}
+  .words ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .words li{font-size:13.5px;line-height:1.4;color:var(--ink-soft)}
+  .words li b{color:var(--ink);font-weight:700}
+  /* ---------- ONE-TIME TUTORIAL POPUP ----------
+     Shown only on Card 1, the first time the deck is opened in a
+     session. A short looping animation demonstrates the three tap
+     zones; the Got it button dismisses it for the rest of the session. */
+  .tut-overlay{
+    position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:rgba(23,26,23,.45);padding:20px;
+  }
+  .tut-overlay[hidden]{display:none}
+  .tut-box{
+    background:var(--card);border-radius:22px;box-shadow:var(--shadow);
+    width:100%;max-width:330px;padding:20px 20px 18px;text-align:center;
+  }
+  .tut-title{font-size:17px;font-weight:800;margin:0 0 4px}
+  .tut-stage{position:relative;height:182px;margin-top:6px}
+  .tut-card{
+    position:absolute;left:50%;top:4px;width:210px;height:106px;margin-left:-105px;
+    background:var(--sage-soft);border:1.5px solid var(--line);border-radius:14px;
+    animation:tutMove 6s ease-in-out infinite;
+  }
+  .tut-face{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:17px;font-weight:700;color:var(--ink);
+  }
+  .tut-face.q{opacity:1;animation:tutQ 6s ease-in-out infinite}
+  .tut-face.a{opacity:0;animation:tutA 6s ease-in-out infinite;color:var(--green)}
+  .tut-zones{
+    position:absolute;left:50%;top:4px;width:210px;height:106px;margin-left:-105px;
+    display:flex;
+  }
+  .tut-zone{
+    flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;
+    font-size:17px;font-weight:800;color:var(--green);border-radius:14px;
+  }
+  .tut-zone.z-mid{animation:tutZoneMid 6s ease-in-out infinite}
+  .tut-zone.z-right{animation:tutZoneRight 6s ease-in-out infinite}
+  .tut-zone.z-left{animation:tutZoneLeft 6s ease-in-out infinite}
+  .tut-dot{
+    width:15px;height:15px;border-radius:50%;border:3px solid var(--green);
+    background:var(--lime);align-self:center;margin-bottom:26px;
+    animation:tutDot 6s ease-in-out infinite;
+  }
+  .tut-caps{position:absolute;left:0;right:0;bottom:0;height:46px}
+  .tut-cap{
+    position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;
+    font-size:15px;line-height:1.4;font-weight:600;color:var(--ink-soft);opacity:0;
+  }
+  .tut-cap.cap1{animation:tutCap1 6s ease-in-out infinite}
+  .tut-cap.cap2{animation:tutCap2 6s ease-in-out infinite}
+  .tut-cap.cap3{animation:tutCap3 6s ease-in-out infinite}
+  .tut-note{font-size:13.5px;line-height:1.45;color:var(--grey);margin:2px 0 14px}
+  .tut-btn{
+    width:100%;background:var(--green);color:#fff;font-size:16px;font-weight:800;
+    padding:13px 20px;border-radius:999px;min-height:50px;
+  }
+  @media (prefers-color-scheme: dark){.tut-btn{background:var(--lime);color:#26320C}}
+  @keyframes tutMove{
+    0%,40%{transform:translateX(0)}
+    47%{transform:translateX(-36px)}
+    53%{transform:translateX(36px)}
+    60%,73%{transform:translateX(0)}
+    80%{transform:translateX(36px)}
+    86%{transform:translateX(-36px)}
+    93%,100%{transform:translateX(0)}
+  }
+  @keyframes tutQ{0%,8%{opacity:1}14%,40%{opacity:0}46%,100%{opacity:1}}
+  @keyframes tutA{0%,8%{opacity:0}14%,40%{opacity:1}46%,100%{opacity:0}}
+  @keyframes tutZoneMid{0%,28%{background:rgba(197,232,108,.5)}33%,100%{background:transparent}}
+  @keyframes tutZoneRight{0%,33%{background:transparent}38%,61%{background:rgba(197,232,108,.5)}66%,100%{background:transparent}}
+  @keyframes tutZoneLeft{0%,66%{background:transparent}71%,94%{background:rgba(197,232,108,.5)}100%{background:transparent}}
+  @keyframes tutDot{0%,4%{opacity:0;transform:scale(.6)}8%,14%{opacity:1;transform:scale(1.15)}20%,26%{opacity:1;transform:scale(.85)}30%,100%{opacity:0}}
+  @keyframes tutCap1{0%,28%{opacity:1}33%,100%{opacity:0}}
+  @keyframes tutCap2{0%,33%{opacity:0}38%,61%{opacity:1}66%,100%{opacity:0}}
+  @keyframes tutCap3{0%,66%{opacity:0}71%,94%{opacity:1}100%{opacity:0}}
+
+  /* ---------- END / REVIEW SUMMARY ---------- */
+  .done-wrap{text-align:center;padding:10px;width:100%}
+  .done-wrap .big{font-size:24px;font-weight:800;margin:0 0 14px}
+  .done-wrap .small{font-size:15px;color:var(--grey);margin:0 0 18px;line-height:1.5}
+  .done-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .restart-btn{
+    background:var(--card);color:var(--ink);font-size:15px;font-weight:700;
+    padding:12px 26px;border-radius:999px;min-height:48px;min-width:240px;
+    border:1.5px solid var(--line);
+  }
+  /* Short and landscape screens: give the card the room back */
+  @media (max-height:600px){
+    .face{padding:20px 22px}
+    .face.back{padding-bottom:72px}
+    .q-text{font-size:20px}
+    .ans-text{font-size:19px}
+    .cue{margin-top:16px}
+    .words{margin-top:14px}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    .player{padding-top:8px}
+    .bar{margin-top:8px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card-wrap.from-right,.card-wrap.from-left{animation:none}
+    .face{transition:none}
+    .bar i{transition:none}
+    .tut-card,.tut-face,.tut-zone,.tut-cap,.tut-dot{animation:none}
+    .tut-cap{opacity:0}
+    .tut-cap.cap1{opacity:1}
+  }
+</style>
+</head>
+<body>
+<a href="index.html#/flash-cards" aria-label="Back to Flash Cards" style="position:fixed;left:10px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#49651E;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(23,26,23,.25)">&#8592; Back<span style="font-weight:500;opacity:.85">to Flash Cards</span></a>
+
+<!-- ============ START ============ -->
+<main class="home" id="homeView">
+  <p class="kicker">Pharmacology-II · Flash Cards</p>
+  <h1>All 21 chapters — 485 cards</h1>
+  <p class="sub">TA Series Pharmacology-II Chapterwise, in book order. Pick a chapter to start. Front shows the question only — think of the answer, then tap the middle of the screen to reveal it. The answer side also explains the difficult words of the card in easy words, automatically.</p>
+
+  <div class="ch-list" id="chList"></div>
+
+  <p class="foot">In the player: left side = Previous · middle = reveal · right side = Next. Keyboard: arrow keys move between cards, Space reveals the answer.</p>
+</main>
+
+<!-- ============ PLAYER ============ -->
+<section class="player" id="player" hidden aria-label="Flash card player">
+  <div class="p-top">
+    <div class="p-title">
+      <div class="sysname" id="pChapter">Chapter 1</div>
+      <div class="progress" id="pProgress">Card 1 of 25</div>
+    </div>
+    <button class="icon-btn" id="btnExit" aria-label="Exit flash card player"><span class="arr" aria-hidden="true">✕</span> Exit</button>
+  </div>
+
+  <div class="bar" id="barWrap" role="progressbar" aria-label="Progress through the deck" aria-valuemin="0" aria-valuemax="25" aria-valuenow="1"><i id="barFill"></i></div>
+
+  <div class="stage" id="stage">
+    <div class="card-wrap" id="cardWrap">
+      <div class="card" id="card" role="button" tabindex="0" aria-expanded="false" aria-label="Flash card. Tap the middle to reveal the answer or see the question again, tap right for Next, tap left for Previous.">
+        <div class="face front" id="faceFront"></div>
+        <div class="face back" id="faceBack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-time animated tutorial: Card 1, first open only -->
+  <div class="tut-overlay" id="tutOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+    <div class="tut-box">
+      <h2 class="tut-title" id="tutTitle">How these cards work</h2>
+      <div class="tut-stage" aria-hidden="true">
+        <div class="tut-card">
+          <span class="tut-face q">Question</span>
+          <span class="tut-face a">Answer</span>
+        </div>
+        <div class="tut-zones">
+          <span class="tut-zone z-left">&#8592;</span>
+          <span class="tut-zone z-mid"><span class="tut-dot"></span></span>
+          <span class="tut-zone z-right">&#8594;</span>
+        </div>
+        <div class="tut-caps">
+          <span class="tut-cap cap1">Tap the middle &mdash; the answer comes</span>
+          <span class="tut-cap cap2">Tap the right side &mdash; next card comes</span>
+          <span class="tut-cap cap3">Tap the left side &mdash; previous card comes</span>
+        </div>
+      </div>
+      <p class="tut-note">Tap the middle again to go back to the question.</p>
+      <button class="tut-btn" id="btnGotIt">Got it</button>
+    </div>
+  </div>
+
+  <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  /* All 21 chapters, 485 cards in book order (TA Series Pharmacology-II
+     Chapterwise, NU255). Front = question only. Back = correct answer
+     text + Memory Cue. No options, no paper label, no letter chip.
+     Chapter 1 cards 1-20 keep their approved wording. */
+  var CHAPTERS = [{"n":1,"title":"General Principles of Pharmacology","cards":[{"q":"Which route of drug administration is most likely to lead to the first pass effect?","answer":"Oral","cue":"Oral = Liver Toll Plaza first. IV = direct flight, no stop."},{"q":"The main mechanism of most drug absorption in the GI tract is:","answer":"Passive diffusion","cue":"Water flowing downhill \u2014 no pump, no help needed."},{"q":"All of the following are characteristics of biotransformation except:","answer":"Binding of drug with plasma proteins","cue":"Odd one out: Binding of drug with plasma proteins is the one that does NOT belong."},{"q":"Usually biotransformation leads to ... drugs:","answer":"Less lipid soluble","cue":"Less lipid = more water-loving = out in urine. Metabolism makes drugs washable."},{"q":"All of the following processes proceed in the 1st phase of biotransformation except:","answer":"Methylation","cue":"M = Methylation = Phase 2. Two Ms, second phase."},{"q":"If an agonist can produce maximal effects and has high efficacy, it's called:","answer":"Full agonist","cue":"Full = full glass of water. Partial = half glass, never full."},{"q":"Enzyme induction means:","answer":"Increase in the activity of enzyme","cue":"Induction pushes enzymes up. Inhibition calms them down."},{"q":"If a drug induces enzymes that are responsible for its own metabolism, it is known as:","answer":"Auto-induction","cue":"Auto = self. The drug teaches the liver to destroy itself faster.","words":["Auto-induction"]},{"q":"Which one of the following drugs acts as an enzyme inhibitor?","answer":"Cimetidine","cue":"Cimetidine calms enzymes down. PRP pushes them up."},{"q":"Bisphosphonates used to treat osteoporosis must be taken:","answer":"On an empty stomach","cue":"Food blocks them: bisphosphonates bind to food and calcium in the stomach, so almost none of the drug is absorbed. Taken fasting with plain water, the drug actually reaches the bone."},{"q":"Which one of the following dosage forms has rapid absorption?","answer":"Solution","cue":"Already dissolved, nothing to break down \u2014 a solution skips the disintegration and dissolving steps a tablet needs first, so it is absorbed fastest."},{"q":"The transfer of a drug from its site of administration to the blood stream is:","answer":"Absorption","cue":"Absorption = entering the blood."},{"q":"All of the following factors affect the 'first pass metabolism' except:","answer":"Dosage form","cue":"Oral = Liver Toll Plaza first. IV = direct flight, no stop."},{"q":"All of the following factors do not affect the distribution of a drug in the body except:","answer":"Binding to plasma proteins","cue":"Binding to plasma proteins holds the drug in the blood, so it DOES affect distribution."},{"q":"In which one of the following routes is there no first-pass metabolism?","answer":"Intravenous","cue":"Oral = Liver Toll Plaza first. IV = direct flight, no stop."},{"q":"Which one is correct regarding the process of passive diffusion?","answer":"It occurs when a concentration gradient exists","cue":"Water flowing downhill \u2014 no pump, no help needed."},{"q":"Half-life is defined as the time it takes for the plasma concentration of a drug to drop ... from its initial amount.","answer":"50%","cue":"Half-life, half gone \u2014 50% is the rule.","words":["Half-life"]},{"q":"Teratogenic means harmful effects of drugs on the:","answer":"Fetus","cue":"Tera = harm to the fetus. Never forget the baby."},{"q":"Over the counter (OTC) medicine means:","answer":"Medicines for which a physician's prescription is not required","cue":"Over The Counter = buy without a prescription."},{"q":"Which one of the following statements is not correct?","answer":"Potency of the drug can be altered by changing the dosage form","cue":"Potency belongs to the drug itself \u2014 it is about how much drug is needed to produce an effect. Changing the dosage form changes how fast and how completely the drug is absorbed, not its potency."},{"q":"Enteral administration means:","answer":"Administering a drug by mouth","cue":"Enteral = enter by mouth."},{"q":"All of the following statements are correct except:","answer":"Antiseptic procedure is needed in enteral route","cue":"Enteral = enter by mouth."},{"q":"Sublingual route means:","answer":"To keep the drug under the tongue","cue":"Sub = under, lingual = tongue. Under the tongue."},{"q":"All of the following are the parameters of pharmacokinetics except:","answer":"Mechanisms of drug action","cue":"PK = what the body does to the drug. PD = what the drug does to the body."},{"q":"Absorption of a drug from the intestine is most predominantly affected by:","answer":"Lipid solubility of the drug","cue":"Absorption = entering the blood."}]},{"n":2,"title":"Antidiabetic Drugs & Insulin","cards":[{"q":"Insulin dose adjustment depends on:","answer":"All of the above","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Insulin secreting organ is/are:","answer":"Pancreas","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Insulin therapy is commonly associated with:","answer":"Hypoglycemia","cue":"Low sugar: shaky, sweaty, fast heart. Sugar saves, fast."},{"q":"Genetic predisposition of type 2 diabetes is:","answer":"Strong","cue":"Type 2 diabetes runs strongly in families \u2014 strong genes, strong risk."},{"q":"Type 1 diabetics don't:","answer":"Maintain basal level of insulin","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"The signs and symptoms of diabetes mellitus (hypoglycemia) can be masked by which of the following drugs?","answer":"Both A & B","cue":"Low sugar: shaky, sweaty, fast heart. Sugar saves, fast."},{"q":"Sulfonylureas are:","answer":"Insulin secretagogues","cue":"Sulfonylureas push insulin out \u2014 so low sugar if a meal is missed. 'SU' = Sugar drops, Unexpectedly."},{"q":"Acarbose belongs to which class of anti-diabetic drug?","answer":"Glucosidase inhibitor","cue":"Acarbose blocks sugar absorption in the gut \u2014 'carb' blocked at the door."},{"q":"A 50-year-old woman has just been diagnosed as a Type 2 diabetic and given a prescription for metformin. Which of the following statements is characteristic of this medication?","answer":"It decreases hepatic glucose production.","cue":"Metformin cuts liver glucose. Watch lactic acidosis and low B12 over time."},{"q":"The ability to reduce insulin resistance is associated with which one of the following classes of hypoglycemic agents?","answer":"Thiazolidinediones","cue":"TZDs make the body listen to insulin again \u2014 sensitivity, not more insulin."},{"q":"The ability to reduce insulin resistance is associated with which one of the following classes of hypoglycemic agents?","answer":"Thiazolidinediones","cue":"TZDs make the body listen to insulin again \u2014 sensitivity, not more insulin."},{"q":"The total daily output of endogenous insulin from pancreatic islet cells is:","answer":"40-50 units","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Which of the following drugs is particularly useful for the treatment of acute hypoglycemic reactions when oral or IV administration of glucose is not possible?","answer":"Glucagon","cue":"Glucagon raises sugar fast when glucose cannot be given \u2014 the rescue hormone."},{"q":"Human insulin is produced by recombinant DNA technology using special strains of:","answer":"A and C","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"The suitable route(s) of administration of insulin is/are:","answer":"Subcutaneous","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Insulin is inactivated by insulin-degrading enzyme, also called:","answer":"Proteinase","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Which of the following hormones regulates the homeostasis of insulin in the body?","answer":"Glucagon","cue":"Glucagon raises sugar fast when glucose cannot be given \u2014 the rescue hormone."},{"q":"Regular insulin is a:","answer":"Short acting","cue":"Regular insulin is short-acting \u2014 it works fastest when sugar is high right now."},{"q":"Insulin glargine is a:","answer":"Long acting","cue":"Glargine is long-acting basal insulin \u2014 one shot covers the whole day."},{"q":"Pramlintide is a synthetic analog of:","answer":"Insulin","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Insulin cannot be administered by:","answer":"Oral route","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Insulin is:","answer":"Destroyed by gastric juice","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Sulfonylureas act by:","answer":"Stimulating the beta cells of the pancreas to release insulin","cue":"Sulfonylureas push insulin out \u2014 so low sugar if a meal is missed. 'SU' = Sugar drops, Unexpectedly."},{"q":"Sulfonylureas include the following except:","answer":"Exenatide","cue":"Sulfonylureas push insulin out \u2014 so low sugar if a meal is missed. 'SU' = Sugar drops, Unexpectedly."},{"q":"All of the following statements are not correct for glucagon except:","answer":"Increases blood glucose level","cue":"Glucagon raises sugar fast when glucose cannot be given \u2014 the rescue hormone."},{"q":"Which one of the following is a parenteral anti-diabetic drug?","answer":"Insulin","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Which one of the following is not true for insulin?","answer":"Insulin is administered orally","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Normal fasting blood glucose range for a non-diabetic person is:","answer":"80-100 mg/dl","cue":"Normal fasting sugar is 80-100. Picture a meter reading 90 in the middle."},{"q":"Which one of the following is a drug of type 1 diabetes mellitus?","answer":"Insulin","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Which one of the following belongs to DPP-4 inhibitors?","answer":"Sitagliptin","cue":"Sitagliptin is a DPP-4 inhibitor \u2014 'gliptin' ends the DPP-4 family."},{"q":"In type 2 Diabetes mellitus, more emphasis should be given to regulate the patient's blood glucose level to:","answer":"All the above","cue":"All the above \u2014 Type 2 diabetes management combines lifestyle, drug therapy and stress management together."},{"q":"Alpha glucosidase inhibitors decrease:","answer":"The absorption of glucose from the gut","cue":"Absorption = entering the blood."},{"q":"The kidneys' threshold level for glucose to appear in urine is:","answer":"180 mg/dl","cue":"180 is the renal threshold \u2014 above it, sugar spills into urine."},{"q":"Which of the following is a sulfonylurea?","answer":"Glibenclamide","cue":"Glibenclamide is a sulfonylurea: it pushes insulin, so watch for low sugar."},{"q":"The most frequent adverse effect of sulfonylureas is/are when the patient misses a meal:","answer":"Hypoglycemia","cue":"Low sugar: shaky, sweaty, fast heart. Sugar saves, fast."},{"q":"Which vitamin therapy should be advised to diabetic patients?","answer":"Vitamin B12","cue":"Vitamin B12 supplementation is often advised, especially given long-term metformin use can deplete B12."},{"q":"___ is because of vitamin B2 deficiency in diabetic patients.","answer":"Both a & b","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"Insulin secretion is facilitated by:","answer":"Incretin","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Exenatide is administered via:","answer":"Parenteral route","cue":"Exenatide is a GLP-1 agonist given by injection \u2014 it slows the gut and cuts appetite."},{"q":"Currently used alpha-glucosidase inhibitors include the following, EXCEPT:","answer":"Pioglitazone","cue":"Pioglitazone makes the body listen to insulin \u2014 watch fluid retention and weight."},{"q":"Which of the following oral hypoglycemic drugs stimulates both synthesis and release of insulin from beta islet cells?","answer":"Glibenclamide","cue":"Glibenclamide is a sulfonylurea: it pushes insulin, so watch for low sugar."},{"q":"Which of the following agents is/are important hormonal antagonists of insulin in the body?","answer":"All the above","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Following are the indications of insulin:","answer":"Diabetes mellitus","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"Insulin dose adjustment depends on:","answer":"All of the above","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"A person is on regular insulin therapy; which one is the most common adverse reaction of insulin therapy?","answer":"Hypoglycemia","cue":"Regular insulin is short-acting \u2014 it works fastest when sugar is high right now."},{"q":"Which of the following drugs for diabetes would be most likely to cause weight gain?","answer":"Glimepiride","cue":"Glimepiride pushes insulin out and adds weight \u2014 sulfonylurea, watch low sugar."},{"q":"Zahid is a patient of diabetes who has a blood glucose of 400 mg/dL today. The nurse would like to give some insulin to bring the glucose down before he leaves the office. Which of the following would lower the glucose in the quickest manner?","answer":"Regular insulin","cue":"Regular insulin is short-acting \u2014 it works fastest when sugar is high right now."},{"q":"Which of the following classes of oral diabetes drugs is paired most appropriately with its primary mechanism of action?","answer":"Sitagliptin\u2014inhibits breakdown of incretin hormones","cue":"Sitagliptin is a DPP-4 inhibitor \u2014 'gliptin' ends the DPP-4 family."},{"q":"Which of the following diabetes drug acts by decreasing the amount of glucose produced by the liver?","answer":"Biguanides","cue":"Biguanides (metformin) work primarily by decreasing hepatic glucose production."},{"q":"Which of the following anti-diabetic drugs exert their action by inhibiting the K+ channel and therefore enhancing insulin secretion from the beta cells of the pancreas?","answer":"Tolazamide","cue":"Insulin = low sugar is the danger. Always think hypoglycemia first."},{"q":"A diabetic patient is suffering from recurrent urinary tract infections. He came to your clinic for recurrent UTIs. Which of the following anti-diabetic drugs do you suspect to be related to this?","answer":"Canagliflozin","cue":"Canagliflozin makes sugar spill into urine \u2014 so urinary infections follow. 'Flozin' = flow of sugar out."},{"q":"A nurse is giving an oral hypoglycemic drug, i.e. an alpha-glucosidase inhibitor (miglitol), to a patient suffering from type-II diabetes. He/she must know that acarbose:","answer":"Inhibits absorption of glucose in the intestines","cue":"Absorption = entering the blood."},{"q":"A patient who has diabetes is nothing by mouth as prep for surgery. The patient states he feels like his blood sugar is low. You check the glucose level and find it to be low. What should the next nursing intervention be?","answer":"Administer dextrose 25% IV per protocol","cue":"Number to lock in: Administer dextrose 25% IV per protocol. Picture it written big on a meter or a clock."},{"q":"Which of the following is NOT a sulfonylurea?","answer":"Repaglinide","cue":"Sulfonylureas push insulin out \u2014 so low sugar if a meal is missed. 'SU' = Sugar drops, Unexpectedly."}]},{"n":3,"title":"Corticosteroids, Androgens & Anabolic Steroids","cards":[{"q":"Which of the following is most likely to be found in a male who lacks functional 5-alpha reductase?","answer":"Elevated serum levels of testosterone with subnormal prostatic function","cue":"Testosterone builds muscle and male traits \u2014 too little, replace it; too much, watch the prostate."},{"q":"Cortisol is the principal human:","answer":"A and C","cue":"Cortisol is the stress hormone \u2014 it rises when the body is stressed, peaks in the morning."},{"q":"Glucocorticoids:","answer":"Increase resistance to stress","cue":"Increase resistance to stress \u2014 Cortisol is classically described as the body's main stress-response hormone, helping maintain homeostasis under stress."},{"q":"Measurements of cortisol precursors and plasma dehydroepiandrosterone sulfate confirm the diagnosis of congenital adrenal hyperplasia (CAH) in a child. This condition can be effectively treated by:","answer":"Suppressing the release of ACTH.","cue":"Cortisol is the stress hormone \u2014 it rises when the body is stressed, peaks in the morning."},{"q":"Osteoporosis is a major adverse effect caused by glucocorticoids. It is due to their ability to:","answer":"Inhibit absorption of calcium","cue":"Absorption = entering the blood."},{"q":"The normal circadian rhythm of cortisol will demonstrate a 60% to 80% decline between:","answer":"8:00 A.M. and 11:00 P.M.","cue":"Cortisol is the stress hormone \u2014 it rises when the body is stressed, peaks in the morning."},{"q":"Glucocorticoids favor:","answer":"Gluconeogenesis","cue":"Glucocorticoids favour gluconeogenesis \u2014 they make new sugar from protein."},{"q":"Mineralocorticoids help control the body's:","answer":"A and B","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"Glucocorticoids work through:","answer":"Nuclear receptors","cue":"Steroid hormones work through nuclear receptors \u2014 they enter the cell and switch genes on."},{"q":"Which one is not the correct statement?","answer":"Methylprednisolone is a well known NSAID","cue":"Prednisolone is the steroid workhorse \u2014 remember sugar up, bone down."},{"q":"In stress, which hormone's level rises:","answer":"Cortisol","cue":"Cortisol is the stress hormone \u2014 it rises when the body is stressed, peaks in the morning."},{"q":"Persistent secretion of cortisol and corticosteroids is due to:","answer":"Failure of negative feedback in ACTH release","cue":"Steroids raise sugar, thin bone, and puff the face. Long use = many side effects."},{"q":"Corticosteroids:","answer":"Shorten the QT interval","cue":"Steroids raise sugar, thin bone, and puff the face. Long use = many side effects."},{"q":"Corticosteroids are:","answer":"Diabetogenic","cue":"Steroids raise sugar, thin bone, and puff the face. Long use = many side effects."},{"q":"Dexamethasone is:","answer":"Long acting","cue":"Dexamethasone is a long-acting steroid \u2014 it stays in the body the longest."},{"q":"The most frequent adverse effect of oral steroid therapy is:","answer":"Gastric irritation","cue":"Side effect sticks: Gastric irritation \u2014 picture the effect happening."},{"q":"A patient suffering from an autoimmune disorder is on methyl-prednisolone therapy for the last 5 years. The patient has the risk to develop:","answer":"Diabetes","cue":"Prednisolone is the steroid workhorse \u2014 remember sugar up, bone down."},{"q":"A pregnant woman having high risk of preterm labor \u2014 which of the following drugs is most important to administer to make the neonate able for spontaneous breathing?","answer":"Betamethasone","cue":"Betamethasone matures a baby's lungs before birth \u2014 two shots, lungs ready."},{"q":"Which of the following is the drug of choice for an acute allergic reaction?","answer":"Hydrocortisone","cue":"Hydrocortisone is the short-acting steroid \u2014 the body's own cortisol, given back."},{"q":"A patient is using Tablet Prednisolone on alternate days. In your opinion, the patient might be suffering from:","answer":"Rheumatoid Arthritis","cue":"Prednisolone is the steroid workhorse \u2014 remember sugar up, bone down."}]},{"n":4,"title":"Thyroid, Antithyroid, Hypothalamic & Pituitary Drugs","cards":[{"q":"Somatotropin is released by:","answer":"Anterior pituitary","cue":"Anterior pituitary releases growth hormone and TSH \u2014 the front of the pituitary is the factory."},{"q":"Triiodothyronine (T3) is:","answer":"Active form of hormone","cue":"T3 is the active thyroid hormone \u2014 T4 is the store, T3 does the work."},{"q":"Thyroid-stimulating hormone is synthesized in:","answer":"Anterior pituitary","cue":"Anterior pituitary releases growth hormone and TSH \u2014 the front of the pituitary is the factory."},{"q":"Which of the following is the drug of choice for inducing labor?","answer":"Oxytocin","cue":"Oxytocin starts labour. 'Oxy' = open the womb for birth."},{"q":"Which of the following increases the metabolism of thyroid hormone?","answer":"All of the Above","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"Which of the following decreases the absorption of T4 but not of T3?","answer":"All of the above","cue":"Absorption = entering the blood."},{"q":"Thyrotoxicosis is associated with:","answer":"Graves' disease","cue":"Graves' disease = overactive thyroid. Picture bulging eyes and a racing heart."},{"q":"Thioamides are:","answer":"A and B","cue":"Thioamides can wipe out white cells \u2014 agranulocytosis is the danger to watch."},{"q":"All of the following are common adverse effects associated with drug overdose of thyroid hormone replacement therapy EXCEPT:","answer":"Weight gain","cue":"Odd one out: Weight gain is the one that does NOT belong."},{"q":"Which of the following drugs can cause hypothyroidism?","answer":"All of the above","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"Which of the following best describes the effect of propylthiouracil on thyroid hormone production?","answer":"It blocks iodination and coupling of tyrosine in thyroglobulin to form thyroid hormones.","cue":"PTU blocks thyroid hormone making. Picture a factory with the door locked."},{"q":"Symptoms of hyperthyroidism include all of the following EXCEPT:","answer":"Poor resistance to cold","cue":"Odd one out: Poor resistance to cold is the one that does NOT belong."},{"q":"Hyperthyroidism can be treated by all EXCEPT one of the following:","answer":"Triiodothyronine (T3)","cue":"Odd one out: Triiodothyronine (T3) is the one that does NOT belong."},{"q":"Which of the following beta blockers is effective in thyroid storm?","answer":"Propranolol","cue":"Thyroid storm: racing heart, fever, confusion \u2014 propranolol calms the storm."},{"q":"If a heart failure patient is experiencing thyroid storm, the drug of choice is/are:","answer":"Diltiazem","cue":"Thyroid storm: racing heart, fever, confusion \u2014 propranolol calms the storm."},{"q":"Hypothyroidism is a:","answer":"Autoimmune destruction of the gland","cue":"Hashimoto's is the immune system attacking its own thyroid \u2014 self-destruction."},{"q":"Hormones are metabolized through the:","answer":"Microsomal P450 system","cue":"Microsomal P450 system \u2014 Many hormones, especially steroid and thyroid hormones, are cleared mainly by hepatic microsomal cytochrome P450 oxidation followed by conjugation."},{"q":"Desmopressin has:","answer":"Minimal activity on V1 receptor than vasopressin","cue":"Desmopressin is for diabetes insipidus \u2014 it holds water in, urine out less."},{"q":"Which one of the following is true for diabetes insipidus?","answer":"Large volume of urine","cue":"Diabetes insipidus = litres of dilute urine, not sugar. Desmopressin fixes it."},{"q":"Radioactive iodine penetrates the neoplastic cells of the thyroid through:","answer":"Iodide pump","cue":"Radioactive iodine: 76% remission in one dose, given once, by mouth."},{"q":"Which of the following drugs has/have metallic taste as an adverse effect?","answer":"Metronidazole","cue":"Metronidazole tastes metallic and hates alcohol \u2014 never mix the two."},{"q":"Iodide uptake inhibitors are:","answer":"All above","cue":"Iodide blocks thyroid hormone release for a few days \u2014 fast but temporary."},{"q":"The index of free thyroid hormones is determined by:","answer":"Ratio of T4 to TBG","cue":"Ratio of T4 to TBG \u2014 The free thyroxine index is calculated from the ratio of total T4 to TBG."},{"q":"Indications for thyroid hormone preparations are:","answer":"All above","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"The ADRs of thio-amides are:","answer":"All above","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"Advantages of Radioactive Iodine therapy is/are:","answer":"All above","cue":"Radioactive iodine: 76% remission in one dose, given once, by mouth."},{"q":"Abdullh Shah (AS) is a patient reported with thyrotoxicosis (not metastasized), and the oncologist decides to give radioactive iodine therapy. Following a thyroid scan for an adult, what could be the possible dose of radioactive iodine for this patient?","answer":"80 microcurie for first 50g & 40 microcurie per gram of thyroid tissues","cue":"Radioactive iodine: 76% remission in one dose, given once, by mouth."},{"q":"If the above patient (AS) has a thyroid mass of 55g on thyroid scan and refuses surgery, calculate the oral dose for the radioactive iodine I-131.","answer":"280 microcurie","cue":"Radioactive iodine: 76% remission in one dose, given once, by mouth."},{"q":"What could be the dosage schedule for total estimated dose X, for AS?","answer":"Estimated dose X to be given in a cycle at once","cue":"Radioactive iodine is given orally as a single dose, with a repeat dose considered only if remission is not achieved after several months, rather than being split routinely into two cycles."},{"q":"What percent remission would you expect in the first cycle of radioactive iodine therapy?","answer":"76%","cue":"Radioactive iodine: 76% remission in one dose, given once, by mouth."},{"q":"What supportive therapy is advised with radioactive iodine therapy in thyrotoxicosis?","answer":"Propranolol","cue":"Radioactive iodine: 76% remission in one dose, given once, by mouth."},{"q":"Which one of the following hormones is used for labor induction?","answer":"Oxytocin","cue":"Oxytocin starts labour. 'Oxy' = open the womb for birth."},{"q":"All of the following agents are correctly paired with an appropriate clinical use of the drug except:","answer":"Goserelin\u2014growth hormone deficiency","cue":"Growth hormone comes from the anterior pituitary \u2014 it makes children grow tall."},{"q":"A 42-year-old man was undergoing surgery to remove a very large nontoxic goiter. A short course of potassium iodide was administered before surgery. Which of the following statements best explains why this drug was given to the patient?","answer":"To reduce the size and vascularity of the thyroid gland","cue":"Iodide blocks thyroid hormone release for a few days \u2014 fast but temporary."},{"q":"Which drug has a rapid onset of action (2-7 days), although this effect is transient, and is used to control the symptoms of the patient waiting for surgery?","answer":"Iodide salts","cue":"Iodide blocks thyroid hormone release for a few days \u2014 fast but temporary."},{"q":"Which of the following is the treatment of choice for hyperthyroidism? Iodate salts...","answer":"Propylthiouracil","cue":"PTU blocks thyroid hormone making. Picture a factory with the door locked."},{"q":"A nurse is instructing a client regarding intranasal vasopressin (Pitressin). The nurse tells the client which of the following is a side effect specific to the medication?","answer":"Rhinitis","cue":"Vasopressin holds water in \u2014 too little means litres of dilute urine."}]},{"n":5,"title":"Anesthetic & Anticonvulsant Drugs","cards":[{"q":"The drug of choice in elderly patients suffering from partial epilepsy is/are:","answer":"Levetiracetam","cue":"First choice = Levetiracetam \u2014 picture it at the front of the queue."},{"q":"Absence seizure(s) is/are commonly treated with:","answer":"A and B","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"A serious adverse effect of phenytoin during epilepsy treatment specifically noted in female patients is/are:","answer":"Hirsutism","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"Fosphenytoin is:","answer":"Pro-drug","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"Myoclonic seizures are treated with:","answer":"Valproic acid","cue":"Valproic acid in pregnancy = neural tube defects. Never forget the baby warning."},{"q":"Carbamazepine is notorious for which of the following adverse effects?","answer":"Steven's Johnson syndrome","cue":"Carbamazepine: watch low sodium and blood counts. Classic for partial seizures."},{"q":"Phenytoin is contraindicated in the following co-morbidities:","answer":"All of the Above","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"T-type calcium channel acting drug in thalamic neurons is:","answer":"Ethosuximide","cue":"Ethosuximide = absence seizures. 'Etho' for the blank stare that is absence."},{"q":"Benzodiazepines bind to the:","answer":"GABA Receptor","cue":"Benzodiazepines calm and sedate \u2014 antidote is flumazenil."},{"q":"Diazepam is the drug of choice for:","answer":"Status epilepticus","cue":"First choice = Status epilepticus \u2014 picture it at the front of the queue."},{"q":"Which of the following drugs carries a risk of enzyme induction?","answer":"Barbiturates","cue":"Induction pushes enzymes up. Inhibition calms them down."},{"q":"The most serious adverse effect of benzodiazepines is:","answer":"Respiratory depression","cue":"Benzodiazepines calm and sedate \u2014 antidote is flumazenil."},{"q":"Carbamazepine produces:","answer":"All of the above","cue":"Carbamazepine: watch low sodium and blood counts. Classic for partial seizures."},{"q":"The most serious adverse effect of valproic acid is:","answer":"Hepatitis","cue":"Valproic acid in pregnancy = neural tube defects. Never forget the baby warning."},{"q":"Valproic acid is effective in:","answer":"All of the above","cue":"Valproic acid in pregnancy = neural tube defects. Never forget the baby warning."},{"q":"Phenobarbital has the following ADRs:","answer":"Gastric irritation","cue":"Gastric irritation \u2014 Phenobarbital can cause gastrointestinal upset with nausea and epigastric pain, whereas hirsutism and gum hyperplasia are adverse effects of phenytoin, not phenobarbital."},{"q":"Hydantoins increase the level of:","answer":"Threshold of nerves","cue":"Threshold of nerves \u2014 Phenytoin blocks voltage-gated sodium channels and so raises the seizure threshold; it does not increase GABA levels."},{"q":"Which one of the following is a potent anesthetic for induction of anesthesia?","answer":"Propofol","cue":"Propofol is the standard rapid-onset induction agent for general anesthesia."},{"q":"The primary mechanism of action of local anesthetics involves the blockade of which of the following ion channels?","answer":"Inactivated, voltage-gated, Na+ channels","cue":"Mechanism in one word: Inactivated, voltage-gated, Na+ channels."},{"q":"A 30-year-old man had attacks of partial seizures for the first time. Which of the following is a first-line medication for this patient?","answer":"Phenytoin","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"A child is experiencing absence seizures that interrupt his ability to pay attention during school and activities. Which of the following therapies would be most appropriate for this patient?","answer":"Levetiracetam.","cue":"First choice = Levetiracetam. \u2014 picture it at the front of the queue."},{"q":"Which one is suitable for inhalation induction in a pediatric patient?","answer":"Sevoflurane","cue":"Sevoflurane's non-pungent smell and smooth onset make it the standard choice for pediatric inhalation induction."},{"q":"An 80-year-old patient with asthma and low blood pressure requires anesthesia for an emergency surgical procedure. Which of the following agents would be most appropriate for inducing anesthesia in this patient?","answer":"Ketamine.","cue":"Ketamine: awake but disconnected, with wild dreams after \u2014 dissociation is the clue."},{"q":"A 52-year-old man has had several focal complex partial seizures over the last year. Which one of the following therapies would be the most appropriate initial therapy for this patient?","answer":"Carbamazepine","cue":"Carbamazepine: watch low sodium and blood counts. Classic for partial seizures."},{"q":"Malignant hyperthermia, a rare genetically determined reaction in susceptible persons having an abnormal RyR receptor at the Ca2+ channel, is treated with:","answer":"Dantrolene","cue":"Dantrolene treats malignant hyperthermia \u2014 it cools the crisis down."},{"q":"Potent general anesthetics are delivered via inhalation or IV injection. Which of the following is NOT an inhaled anesthetic?","answer":"Pentothal (thiopental)","cue":"Thiopental (Pentothal) is an IV induction agent, not an inhaled anesthetic."},{"q":"Which of the following is NOT a disadvantage/side effect of local anesthetics?","answer":"Associated with malignant hyperthermia","cue":"Side effect sticks: Associated with malignant hyperthermia \u2014 picture the effect happening."},{"q":"Which one is NOT a mechanism of anti-convulsant drugs?","answer":"Inhibition of chloride channel function","cue":"Mechanism in one word: Inhibition of chloride channel function."},{"q":"Phenytoin, which is a first-line drug for partial seizures, exerts its action by:","answer":"Block sodium channel function","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"Which of the following inhaled anesthetics has cardiac adverse effects?","answer":"Halothane","cue":"Halothane can trigger malignant hyperthermia \u2014 hot body, stiff muscles, give dantrolene."},{"q":"Malignant hyperthermia manifests as high temperature due to persistent muscle contraction as a result of increased intracellular Ca2+. Which of the following drugs can cause malignant hyperthermia?","answer":"Halothane","cue":"Halothane can trigger malignant hyperthermia \u2014 hot body, stiff muscles, give dantrolene."},{"q":"Clonazepam is used for seizures. It exerts its effect primarily on which neurotransmitter?","answer":"GABA","cue":"Clonazepam, a benzodiazepine, works by enhancing GABA-mediated inhibition."},{"q":"A child with generalized tonic-clonic seizures develops gingival hyperplasia. Which drug is responsible?","answer":"Phenytoin","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"A young female with bipolar disorder and epilepsy becomes pregnant unexpectedly while taking valproate. The fetus is at highest risk for:","answer":"Neural tube defects","cue":"Valproate in pregnancy = neural tube defects. Never forget the baby warning."},{"q":"Ethosuximide is the drug of choice for:","answer":"Absence seizures","cue":"Ethosuximide = absence seizures. 'Etho' for the blank stare that is absence."},{"q":"Thiopental sodium acts by enhancing:","answer":"GABA-mediated inhibition","cue":"Barbiturates such as thiopental prolong GABA-A chloride channel opening, increasing inhibition."},{"q":"Abrupt withdrawal of anti-epileptic drugs may precipitate:","answer":"Status epilepticus","cue":"Sudden withdrawal lowers the seizure threshold and can cause rebound seizures or status epilepticus; doses must be tapered."},{"q":"Ethosuximide is the drug of choice for:","answer":"Absence seizures","cue":"Ethosuximide = absence seizures. 'Etho' for the blank stare that is absence."},{"q":"In patients with asthma, the best inhalational anesthetic is:","answer":"Sevoflurane","cue":"Sevoflurane is non-irritant and bronchodilating, so it is the preferred volatile agent in asthma."},{"q":"A young female with bipolar disorder and epilepsy becomes pregnant unexpectedly while taking valproate. The fetus is at highest risk for:","answer":"Neural tube defects","cue":"Valproate in pregnancy = neural tube defects. Never forget the baby warning."},{"q":"Abrupt withdrawal of anti-epileptic drugs may precipitate:","answer":"Status epilepticus","cue":"Abrupt withdrawal can cause rebound seizures and status epilepticus."},{"q":"A child with generalized tonic-clonic seizures develops gingival hyperplasia. Which drug is responsible?","answer":"Phenytoin","cue":"Phenytoin = swollen gums. Picture gums growing over the teeth."},{"q":"The stage of anesthesia characterized by irregular respiration and excitement is:","answer":"Stage II","cue":"Stage II (excitement/delirium) shows irregular breathing, struggling and loss of consciousness; Stage I is analgesia, Stage III surgical anesthesia, Stage IV medullary depression."},{"q":"In hypovolemic shock, the best IV anesthetic is:","answer":"Ketamine","cue":"Ketamine: awake but disconnected, with wild dreams after \u2014 dissociation is the clue."}]},{"n":6,"title":"Anti-Parkinson, Anti-Migraine & Trigeminal Neuralgia Drugs","cards":[{"q":"Selegiline should not be taken with food containing tyramine, as it may develop:","answer":"Hypertensive crisis","cue":"Tyramine foods + MAO inhibitor = hypertensive crisis. Remember cheese = crisis."},{"q":"In parkinsonism, there is deficiency of:","answer":"Dopamine","cue":"Dopamine dose decides the effect \u2014 low dose kidney, higher dose heart."},{"q":"L-dopa is prone to ___ in the GIT.","answer":"Oxidation","cue":"Levodopa undergoes oxidation among its peripheral metabolic pathways, along with decarboxylation and O-methylation, and it is rapidly broken down in the gut before reaching the brain."},{"q":"Carbidopa is combined with dopa to:","answer":"Increase the brain level of dopa","cue":"Carbidopa stops levodopa being wasted outside the brain \u2014 the guard at the gate."},{"q":"Following is a tertiary amine anti-muscarinic drug used for Parkinson's disease:","answer":"Benztropine","cue":"Benztropine calms Parkinson tremor \u2014 it blocks acetylcholine to balance dopamine."},{"q":"A 78-year-old male with Parkinson's disease experiences worsening of his symptoms. He is already taking levodopa. Since the disease is characterized by degeneration of dopaminergic neurons, leading to a lack of inhibition of cholinergic neurons, the addition of which medication is likely to help alleviate the patient's symptoms?","answer":"Benztropine","cue":"Benztropine calms Parkinson tremor \u2014 it blocks acetylcholine to balance dopamine."},{"q":"Which one of the following combinations of antiparkinsonian drugs is an appropriate treatment plan?","answer":"Levodopa and carbidopa.","cue":"Carbidopa stops levodopa being wasted outside the brain \u2014 the guard at the gate."},{"q":"Which of the following drugs is not used for prophylaxis of migraine headache?","answer":"NSAIDs","cue":"NSAIDs are used for acute migraine treatment, not standard prophylaxis, unlike antiepileptics, propranolol and verapamil."},{"q":"A patient had been given an antiviral drug for treating Parkinson disease. Which of the following drugs has both an antiviral and antiparkinsonian effect?","answer":"Amantadine.","cue":"Amantadine can cause livedo reticularis \u2014 lacy purple skin is the clue."},{"q":"A patient is suffering from a severe acute attack of migraine headache. Which one is the best therapy for acute severe migraine attacks?","answer":"Sumatriptan","cue":"Sumatriptan stops a migraine fast, but never in heart disease \u2014 vessels tighten."},{"q":"Bromocriptine, a dopamine agonist, is used for:","answer":"Both A & C","cue":"Dopamine dose decides the effect \u2014 low dose kidney, higher dose heart."},{"q":"Levodopa, a metabolic precursor of dopamine, is always used in combination with carbidopa because:","answer":"In combination with carbidopa, more levodopa reaches the brain","cue":"Carbidopa stops levodopa being wasted outside the brain \u2014 the guard at the gate."},{"q":"Levodopa is always given with carbidopa because carbidopa:","answer":"Prevents peripheral metabolism","cue":"Carbidopa stops levodopa being wasted outside the brain \u2014 the guard at the gate."},{"q":"A patient with Parkinson disease has severe tremor but mild bradykinesia. Which drug may provide symptomatic benefit?","answer":"Benztropine","cue":"Benztropine calms Parkinson tremor \u2014 it blocks acetylcholine to balance dopamine."},{"q":"Which anti-Parkinson drug may cause livedo reticularis?","answer":"Amantadine","cue":"Amantadine can cause livedo reticularis \u2014 lacy purple skin is the clue."},{"q":"Which anti-Parkinson drug may cause livedo reticularis?","answer":"Amantadine","cue":"Amantadine can cause livedo reticularis \u2014 lacy purple skin is the clue."},{"q":"A patient on levodopa develops 'on-off' phenomenon. Which drug helps?","answer":"Entacapone","cue":"Levodopa + carbidopa: carbidopa guards the door outside the brain, so more levodopa gets in."},{"q":"Levodopa is always given with carbidopa because carbidopa:","answer":"Prevents peripheral metabolism","cue":"Carbidopa stops levodopa being wasted outside the brain \u2014 the guard at the gate."},{"q":"A patient with Parkinson disease has severe tremor but mild bradykinesia. Which drug may provide symptomatic benefit?","answer":"Benztropine","cue":"Benztropine calms Parkinson tremor \u2014 it blocks acetylcholine to balance dopamine."},{"q":"Ergotamine relieves migraine mainly by:","answer":"Activating 5-HT1 receptors","cue":"Activating 5-HT1 receptors \u2014 Ergotamine is a 5-HT1B/1D agonist that constricts dilated cranial vessels."}]},{"n":7,"title":"Skeletal Muscle Relaxants","cards":[{"q":"Which of the following has a long duration of action?","answer":"Tubocurarine","cue":"Tubocurarine relaxes muscles and drops blood pressure by histamine \u2014 the classic relaxant."},{"q":"Which of the following acts on the CNS?","answer":"Orphenadrine","cue":"Orphenadrine acts on the brain \u2014 the centrally-acting relaxant."},{"q":"Encircle the neuromuscular blocking agent:","answer":"Tubocurarine","cue":"Tubocurarine relaxes muscles and drops blood pressure by histamine \u2014 the classic relaxant."},{"q":"Botulinum toxin blocks the release of acetylcholine from the cholinergic nerve terminal. What is the possible effect of botulinum toxin?","answer":"Skeletal muscle paralysis","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."}]},{"n":8,"title":"Adrenergic (Sympathomimetic) Drugs","cards":[{"q":"The immediate metabolic precursor of norepinephrine and epinephrine is:","answer":"Dopamine","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Adrenalin swab can be helpful in epistaxis because of:","answer":"Vasopressor phenomenon","cue":"Vasopressor phenomenon \u2014 Adrenaline's local vasoconstrictor (vasopressor) effect reduces bleeding in epistaxis."},{"q":"Norepinephrine?","answer":"Shortens PR interval","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Alpha one receptor when stimulated in the peripheral nervous system will produce:","answer":"Sphincter constriction in all bladders","cue":"Alpha-1 receptor activation causes smooth muscle contraction broadly, including constriction of the bladder's internal sphincter/trigone \u2014 a well-known clinical fact underlying why alpha-blockers are used for urinary retention in BPH."},{"q":"Upon stimulation, the adrenergic nerve ending secretes?","answer":"Noradrenaline","cue":"Adrenaline = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"The synthetic vasoconstrictor having an adrenomimetic effect:","answer":"Phenylephrine","cue":"Phenylephrine squeezes vessels tight \u2014 pure alpha-1, nose and eyes open."},{"q":"Epinephrine decreases intracellular cAMP levels by acting on:","answer":"\u03b12 receptor","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Full activation of the sympathetic nervous system, as in maximal exercise, can produce all of the following responses except:","answer":"Increased renal blood flow","cue":"Odd one out: Increased renal blood flow is the one that does NOT belong."},{"q":"A 7-year-old boy has a significant bedwetting problem. A long-acting indirect sympathomimetic agent sometimes used by the oral route for this and other indications is:","answer":"Ephedrine","cue":"Ephedrine is an oral, long-acting indirect sympathomimetic historically used for enuresis."},{"q":"Which of the following drugs is the drug of choice in anaphylaxis associated with bronchospasm and hypotension?","answer":"Epinephrine","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Which of the following effects of epinephrine would be blocked by phentolamine but not by metoprolol?","answer":"Contraction of radial smooth muscle in the iris","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Following events occur in the cytoplasm and not inside storage vesicles, except:","answer":"Conversion of dopamine to norepinephrine","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"\u03b11 receptors are coupled with ___ G protein.","answer":"Gq","cue":"Alpha-1 adrenergic receptors are classically Gq-coupled, activating phospholipase C and the IP3/calcium pathway."},{"q":"Select the correct statement from the following about \u03b11-adrenergic receptor agonists:","answer":"Epinephrine \u2265 norepinephrine > isoproterenol","cue":"Isoproterenol is a pure beta agonist \u2014 heart fast, airways open, no alpha squeeze."},{"q":"Activation of the sympathetic system leads to ___ except:","answer":"Contraction of bronchial smooth muscles","cue":"Odd one out: Contraction of bronchial smooth muscles is the one that does NOT belong."},{"q":"Phenylephrine is useful as:","answer":"All of the above","cue":"Phenylephrine squeezes vessels tight \u2014 pure alpha-1, nose and eyes open."},{"q":"d-Amphetamine is not used in:","answer":"Migraine","cue":"d-Amphetamine has no established role in migraine treatment, unlike narcolepsy, ADHD, or appetite suppression."},{"q":"The direct cardiac effects of dobutamine would be blocked by which one of the following agents?","answer":"Metoprolol","cue":"Metoprolol is a beta-blocker: 'olol' slows the heart. Check pulse under 60, hold it."},{"q":"A 10-year-old boy is diagnosed with attention deficit/attention deficit hyperactivity disorder (ADD/ADHD). Which drug is most likely to prove effective for relieving the boy's main symptoms?","answer":"Methylphenidate","cue":"Methylphenidate is the classic first-line stimulant for ADHD."},{"q":"A 7-year-old boy is brought in by his parents for complaints of hyperactivity at school. He is also inattentive and impulsive at home. After a detailed interview, the physician decides to give the boy amphetamine-containing medication for presumed attention hyperactivity disorder. Amphetamine?","answer":"Indirectly acts on norepinephrine receptors","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Where is the cytosolic catecholamine metabolizing enzyme catechol-O-methyl transferase (COMT) primarily found?","answer":"Liver","cue":"COMT is widely distributed but is classically taught as being especially abundant in the liver and kidney."},{"q":"Which of the following receptor subtypes relaxes smooth muscle and causes liver glycogenolysis and gluconeogenesis?","answer":"b2 (Gs)","cue":"Glucocorticoids favour gluconeogenesis \u2014 they make new sugar from protein."},{"q":"Which of the following receptor subtypes causes vascular smooth muscle contraction and genitourinary smooth muscle contraction?","answer":"Alpha 1 (Gq/Gi/Go)","cue":"Alpha-1 squeezes vessels \u2014 pressure goes up, nose opens."},{"q":"Which of the following receptor subtypes increases cardiac chronotropy (rate) and inotropy (contractility), increases AV-node conduction velocity, and increases renin secretion in renal juxtaglomerular cells?","answer":"b1 (Gs)","cue":"b1 (Gs) \u2014 Increased heart rate, contractility, AV conduction and renin release are all classic, textbook beta-1 receptor effects."},{"q":"Which of the following would NOT be used as a topical vasoconstrictor for a patient with epistaxis (nasal pack soaked in drug)?","answer":"Isoproterenol","cue":"Isoproterenol is a pure beta agonist \u2014 heart fast, airways open, no alpha squeeze."},{"q":"An \u03b11 drug can be given with local anesthetics as a vasoconstrictor to decrease blood flow to the site of administration. Which of the following should NOT be given above the web space (digit block)?","answer":"Epinephrine","cue":"Epinephrine in a finger block = no blood, dead finger. Never above the web space."},{"q":"Abrar was brought to the emergency department because of cardiogenic shock. Which of the following drugs would be most appropriate to treat this patient?","answer":"Dobutamine","cue":"Dobutamine is the heart's helper in cardiogenic shock \u2014 it squeezes harder."},{"q":"Which of the following adrenergic agonists is most likely to cause CNS side effects when administered systemically?","answer":"Ephedrine","cue":"Side effect sticks: Ephedrine \u2014 picture the effect happening."},{"q":"Which of the following is the main purpose of adding a vasoconstrictor drug to a local anesthetic?","answer":"To decrease the risk of systemic overdose toxicity of the drug","cue":"The main, textbook-taught purpose of adding a vasoconstrictor to a local anesthetic is to slow systemic absorption from the injection site, prolonging local action and reducing systemic toxicity risk."},{"q":"Saleem, a retired 70-year-old professor, was brought to LRH with a BP of 86/65 mm Hg, tachycardia, and low cardiac output. He was diagnosed with acute heart failure. Which of the following drugs would be most appropriate to improve his cardiac function?","answer":"Dobutamine","cue":"Dobutamine is the heart's helper in cardiogenic shock \u2014 it squeezes harder."},{"q":"Indicate the beta-1 selective agonist:","answer":"Dobutamine","cue":"Dobutamine is the heart's helper in cardiogenic shock \u2014 it squeezes harder."},{"q":"Which of the following sympathomimetic agents act indirectly?","answer":"Ephedrine","cue":"Ephedrine is the classic indirect-acting sympathomimetic, working by releasing stored norepinephrine."},{"q":"Catecholamine includes all of the following except:","answer":"Ephedrine","cue":"Odd one out: Ephedrine is the one that does NOT belong."},{"q":"Indicate the direct-acting sympathomimetic which is an alfa-1, alfa-2, beta-1 receptor agonist (and not significantly beta-2):","answer":"Norepinephrine","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Indicate the alfa-2 selective agonist:","answer":"Clonidine","cue":"Clonidine is the classic alpha-2 selective agonist among these options."},{"q":"Phenylephrine, upon stimulation of its respective receptors in various areas of the body, leads to:","answer":"Both A & C","cue":"Phenylephrine squeezes vessels tight \u2014 pure alpha-1, nose and eyes open."},{"q":"Which of the following statements is true regarding dopamine?","answer":"It acts directly on adrenergic receptors","cue":"Dopamine dose decides the effect \u2014 low dose kidney, higher dose heart."},{"q":"Adrenaline is added to local anesthetics to:","answer":"Prolong duration and reduce toxicity","cue":"Adrenaline = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"The drug used for emergency treatment of anaphylactic shock is:","answer":"Adrenaline","cue":"Adrenaline = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"At low doses (1\u20132 \u00b5g/kg/min), dopamine primarily acts on:","answer":"D1 receptors","cue":"Dopamine dose decides the effect \u2014 low dose kidney, higher dose heart."}]},{"n":9,"title":"Anti-Adrenergic (Sympatholytic) Drugs","cards":[{"q":"A 70 year old male has a blood pressure of 175/110 mmHg. Which of the following drugs would be effective to lower the BP?","answer":"Prazosin","cue":"Prazosin opens two doors at once: blood pressure down, urine flow up \u2014 alpha-1 blocker."},{"q":"The non-selective \u03b2-adrenergic blocking agent that is also a competitive antagonist at \u03b11-adrenoreceptors is:","answer":"Labetalol","cue":"Labetalol uniquely combines nonselective beta-blockade with alpha-1 blockade; propranolol lacks alpha activity."},{"q":"Propranolol has more of an effect on the ECG on the:","answer":"PR interval","cue":"Propranolol masks low sugar signs and is unsafe in asthma \u2014 'olol' slows the heart and the lungs."},{"q":"Propranolol has some exceptional properties compared to other beta blockers, which are:","answer":"Membrane stabilization","cue":"'Olol' = heart slows down. LOL \u2014 heart Laughs Out Loud, slowly."},{"q":"Which one of the following is not a beta blocker?","answer":"Tramadol","cue":"'Olol' = heart slows down. LOL \u2014 heart Laughs Out Loud, slowly."},{"q":"Propranolol is contraindicated in:","answer":"Bronchial asthma","cue":"Propranolol masks low sugar signs and is unsafe in asthma \u2014 'olol' slows the heart and the lungs."},{"q":"Atenolol, in high doses, is contraindicated in:","answer":"Syncope and congenital heart block","cue":"Beta-blockers like atenolol are contraindicated in significant bradyarrhythmias/heart block."},{"q":"Orthostatic hypotension is the most common adverse effect of which of the following drugs?","answer":"Alpha receptor blocking drugs","cue":"Side effect sticks: Alpha receptor blocking drugs \u2014 picture the effect happening."},{"q":"The selective blocker of beta-1 adrenoreceptors:","answer":"Atenolol","cue":"Beta-1 speeds the heart \u2014 the heart's accelerator."},{"q":"The drug with nonselective beta-adrenoblocking activity:","answer":"Propranolol","cue":"Propranolol masks low sugar signs and is unsafe in asthma \u2014 'olol' slows the heart and the lungs."},{"q":"Drugs that block the alpha receptor on effector cells at adrenergic nerve endings:","answer":"Antagonize some of the effects of epinephrine on the blood pressure","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"An elderly man was brought to the emergency room after he ingested a large quantity of carvedilol, a drug that blocks \u03b11, \u03b21, and \u03b22 adrenergic receptors, which mainly mediate the cardiovascular effects of epinephrine and norepinephrine. Which of the following symptoms would you expect in this patient?","answer":"Reduced heart rate (bradycardia)","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"What significant side effect of terazosin should the doctor warn a 69-year-old patient about?","answer":"Postural hypotension","cue":"Side effect sticks: Postural hypotension \u2014 picture the effect happening."},{"q":"Metoprolol differs from propranolol in which of the following aspects? (Note: metoprolol does not inhibit renin release from the kidney the way propranolol can)","answer":"Metoprolol is less likely to cause airway constriction","cue":"Propranolol masks low sugar signs and is unsafe in asthma \u2014 'olol' slows the heart and the lungs."},{"q":"Which one of the following adrenergic antagonist drugs is not used as an antihypertensive drug?","answer":"Tamsulosin","cue":"Tamsulosin relaxes the prostate outlet \u2014 urine flows again in BPH."},{"q":"Which may cause reflex tachycardia and/or postural hypotension on initial administration?","answer":"Prazosin","cue":"Prazosin opens two doors at once: blood pressure down, urine flow up \u2014 alpha-1 blocker."},{"q":"A patient with hypertension and benign prostatic hyperplasia (BPH) is started on an antihypertensive that also improves urinary symptoms. Which drug was most likely prescribed?","answer":"Prazosin","cue":"Prazosin opens two doors at once: blood pressure down, urine flow up \u2014 alpha-1 blocker."},{"q":"A patient with a hypertensive emergency due to pheochromocytoma requires urgent blood pressure control. Which drug should be given first?","answer":"Alpha-blocker (Phenoxybenzamine)","cue":"Alpha-blocker (Phenoxybenzamine) \u2014 Alpha blockade must always precede beta blockade in pheochromocytoma to avoid unopposed alpha-mediated hypertensive crisis."},{"q":"Indicate the alfa-1 selective antagonist:","answer":"Prazosin","cue":"Prazosin opens two doors at once: blood pressure down, urine flow up \u2014 alpha-1 blocker."},{"q":"Propranolol is contraindicated in which of the following conditions?","answer":"Asthma","cue":"Propranolol masks low sugar signs and is unsafe in asthma \u2014 'olol' slows the heart and the lungs."},{"q":"A patient with hypertension and benign prostatic hyperplasia (BPH) is started on an antihypertensive that also improves urinary symptoms. Which drug was most likely prescribed?","answer":"Prazosin","cue":"Prazosin opens two doors at once: blood pressure down, urine flow up \u2014 alpha-1 blocker."},{"q":"A patient develops bradycardia after beta-blocker therapy. The nurse should first:","answer":"Withhold the medication","cue":"'Olol' = heart slows down. LOL \u2014 heart Laughs Out Loud, slowly."},{"q":"Which of the following \u03b2-blockers also has vasodilator action?","answer":"Labetalol","cue":"Labetalol blocks \u03b11 as well as \u03b2 receptors, giving a vasodilator effect."},{"q":"A patient develops bradycardia after beta-blocker therapy. The nurse should first:","answer":"Withhold the medication","cue":"'Olol' = heart slows down. LOL \u2014 heart Laughs Out Loud, slowly."}]},{"n":10,"title":"Cholinergic (Parasympathomimetic) Drugs","cards":[{"q":"AV node in the human heart is supplied with:","answer":"Both a & c","cue":"Both a & c \u2014 The AV node has both adrenergic and cholinergic (muscarinic) innervation."},{"q":"In the autonomic nervous system, the neurotransmitter at the level of ganglia is:","answer":"Acetylcholine","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Acetylcholine is not a specific neurotransmitter at:","answer":"Sympathetic postganglionic nerve endings","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"The location of the M2 cholinoreceptor type:","answer":"Heart","cue":"Heart \u2014 M2 muscarinic receptors are the predominant cardiac muscarinic receptor subtype."},{"q":"Which of the following is an antagonist of ganglion-type nicotinic receptors?","answer":"Trimethaphan","cue":"Trimethaphan is the classic ganglionic (Nn) nicotinic blocker among these options."},{"q":"The ciliary muscle of the iris has predominant:","answer":"Parasympathetic innervation","cue":"Parasympathetic innervation \u2014 The ciliary muscle (accommodation) is predominantly under parasympathetic (muscarinic) control."},{"q":"Which of the following is correct regarding membrane receptors and signal transduction?","answer":"ANS neurotransmitters bind to membrane receptors on effector cells, leading to intracellular events.","cue":"ANS neurotransmitters bind to membrane receptors on effector cells, leading to intracellular events. \u2014 Statement A is the only true one: muscarinic receptors are actually metabotropic (not ionotropic), nicotinic receptors are actually ionotropic (not metabotropic)."},{"q":"Botulinum toxin causes paralysis by:","answer":"Blocking release of acetylcholine from storage vesicles","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Receptor actions of acetylcholine are mimicked by nicotine at which one of the following sites?","answer":"Adrenal medullary chromaffin cells","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Neostigmine would be expected to reverse which one of the following conditions?","answer":"Paralysis of skeletal muscle induced by a competitive, nondepolarizing muscle relaxant","cue":"Neostigmine reverses muscle weakness by saving acetylcholine \u2014 it blocks the breaker."},{"q":"A patient with Alzheimer disease is taking an acetylcholinesterase inhibitor specifically approved for that indication, primarily because it is quite lipophilic and so enters the CNS well. What drug is this patient most likely receiving?","answer":"Tacrine","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"A 38-year-old farmer is brought to the ER by his wife with symptoms of sudden difficulty breathing, sweatiness, and anxiety. He was spraying insecticide when this happened. It has been 25 minutes since symptoms started. The patient is emergently intubated and given atropine and another medication that acts to reactivate acetylcholinesterase. What medication is it?","answer":"Pralidoxime","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Muscarinic cholinoreceptor agonists may cause vasodilation through the release of endothelial:","answer":"Nitric Oxide","cue":"Muscarinic = rest and digest. M3 squeezes smooth muscle, M2 slows the heart."},{"q":"A MARK-1 autoinjection kit is given to certain medical and military personnel who may be exposed to nerve agents or organophosphate pesticides. The kit has two drugs, an acetylcholinesterase inhibitor and a cholinesterase reactivator (antidote). What two drugs would you expect to be in this kit?","answer":"Atropine and pralidoxime (2-PAM)","cue":"Organophosphate poisoning: SLUDGE \u2014 wet, slow and messy. Atropine is the antidote."},{"q":"Parasympathomimetic drugs have which of the following effects?","answer":"Diarrhea","cue":"Parasympathomimetics increase GI motility/secretions, causing diarrhea, and would cause urinary urgency (not retention) and miosis (not mydriasis)."},{"q":"During postoperative teaching, the nurse explains that the client is receiving bethanechol to treat:","answer":"Urinary Retention","cue":"Bethanechol wakes a sleepy bladder and gut \u2014 it turns the muscles back on."},{"q":"Antidote in organophosphate poisoning:","answer":"Pralidoxime","cue":"Organophosphate poisoning: SLUDGE \u2014 wet, slow and messy. Atropine is the antidote."},{"q":"A 43-year-old patient is recovering from abdominal surgery and develops post-operative urinary retention. A drug that could be given orally to treat this condition is:","answer":"Bethanechol","cue":"Bethanechol wakes a sleepy bladder and gut \u2014 it turns the muscles back on."},{"q":"In Alzheimer disease there is deficiency of cholinergic neuronal function in the brain. Which strategy is useful in treating symptoms of Alzheimer disease?","answer":"Inhibiting the acetylcholinesterase enzyme in the brain","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Which one drug does NOT antagonize the effect of acetylcholine?","answer":"Pilocarpine","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Sarin is a nerve gas that is an organophosphate cholinesterase inhibitor. Which of the following could be used as an antidote to sarin poisoning?","answer":"Atropine","cue":"Organophosphate poisoning: SLUDGE \u2014 wet, slow and messy. Atropine is the antidote."},{"q":"Which of the following is correct regarding ganglion blocking drugs?","answer":"Blockade of sympathetic ganglia could result in reduced blood pressure","cue":"Blocking sympathetic ganglia removes vasoconstrictor tone, lowering blood pressure \u2014 a true, standard fact; neither nicotine nor atropine is classified as a ganglion-blocking drug in this sense."},{"q":"A 2-year-old child is brought into the emergency department by her parents having signs and symptoms of sweating, nausea, diarrhea, urination, pinpoint pupil, and wheezing. Her mother states that the child has swallowed insecticides and jerking-like movement. What could be the treatment option for this patient?","answer":"Atropine","cue":"Atropine dries everything: dry mouth, dry eyes, fast heart \u2014 'A' for Anti-cholinergic, 'A' for dry."},{"q":"In case of Belladonna (Atropine) poisoning, which one is a specific antidote?","answer":"Physostigmine","cue":"Atropine dries everything: dry mouth, dry eyes, fast heart \u2014 'A' for Anti-cholinergic, 'A' for dry."},{"q":"Acetylcholine is not used in clinical practice because:","answer":"It is very rapidly hydrolyzed","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"The nicotinic receptor is what type of receptor?","answer":"Ion channel linked receptor","cue":"Ion channel linked receptor \u2014 Nicotinic receptors are ligand-gated ion channels; muscarinic receptors are G-protein coupled."},{"q":"Which of the following causes irreversible inhibition of acetylcholinesterase?","answer":"Organophosphates","cue":"Organophosphate poisoning: SLUDGE \u2014 wet, slow and messy. Atropine is the antidote."},{"q":"A reversible cholinesterase inhibitor used in myasthenia gravis is:","answer":"Neostigmine","cue":"Neostigmine reverses muscle weakness by saving acetylcholine \u2014 it blocks the breaker."},{"q":"A man with myasthenia gravis complains of muscle weakness. After an injection of edrophonium, his strength improves temporarily. This confirms:","answer":"Myasthenic crisis","cue":"Too little acetylcholine: weak muscles, edrophonium makes them strong again."},{"q":"Drug of choice to treat urinary retention due to atonic bladder is:","answer":"Bethanechol","cue":"Bethanechol wakes a sleepy bladder and gut \u2014 it turns the muscles back on."},{"q":"Which of the following causes irreversible inhibition of acetylcholinesterase?","answer":"Organophosphates","cue":"Organophosphate poisoning: SLUDGE \u2014 wet, slow and messy. Atropine is the antidote."},{"q":"Drug of choice to treat urinary retention due to atonic bladder is:","answer":"Bethanechol","cue":"Bethanechol wakes a sleepy bladder and gut \u2014 it turns the muscles back on."},{"q":"A man with myasthenia gravis complains of muscle weakness. After an injection of edrophonium, his strength improves temporarily. This confirms:","answer":"Myasthenic crisis","cue":"Too little acetylcholine: weak muscles, edrophonium makes them strong again."},{"q":"Activation of M3 receptors on smooth muscles causes:","answer":"Contraction","cue":"M3 = smooth muscle squeezes. Picture a muscle tightening its grip."}]},{"n":11,"title":"Anticholinergic (Parasympatholytic) Drugs","cards":[{"q":"Which of the following best describes the mechanism of action of scopolamine?","answer":"Reversible antagonist at muscarinic receptors","cue":"Muscarinic = rest and digest. M3 squeezes smooth muscle, M2 slows the heart."},{"q":"Hyoscine (scopolamine) differs from atropine in that it:","answer":"Exerts depressant effects on the CNS at relatively low doses","cue":"Atropine dries everything: dry mouth, dry eyes, fast heart \u2014 'A' for Anti-cholinergic, 'A' for dry."},{"q":"The drug this patient received (atropine, given to reactivate acetylcholinesterase after organophosphate poisoning) was most likely classified as, or worked most similarly to, which prototype?","answer":"Homatropine","cue":"Organophosphate poisoning: SLUDGE \u2014 wet, slow and messy. Atropine is the antidote."},{"q":"Which of the following drugs would be the most effective anti-motion sickness drug for a person planning to go on a tour to Naran Kaghan?","answer":"Scopolamine.","cue":"Scopolamine. \u2014 Scopolamine (as a transdermal patch) is the classic anti-motion-sickness agent."},{"q":"A patient is using a parasympatholytic agent such as atropine. Side effects to expect from this drug is:","answer":"Fever","cue":"Atropine dries everything: dry mouth, dry eyes, fast heart \u2014 'A' for Anti-cholinergic, 'A' for dry."},{"q":"A patient in the ER has developed flushed face, high grade fever, rapid pulse, and dilated pupils. Based on these symptoms, you suspect he has been 'poisoned'. Which of the following is the MOST obvious cause of poisoning?","answer":"Atropine Sulfate","cue":"Atropine dries everything: dry mouth, dry eyes, fast heart \u2014 'A' for Anti-cholinergic, 'A' for dry."},{"q":"Atropine is one of the ingredients in the antidiarrheal combination diphenoxylate/atropine. Which of the following effects is produced by atropine that contributes to its antidiarrheal effect?","answer":"Reduction in gastrointestinal motility","cue":"Atropine dries everything: dry mouth, dry eyes, fast heart \u2014 'A' for Anti-cholinergic, 'A' for dry."},{"q":"A drug that reduces motion sickness by blocking muscarinic receptors in the CNS is:","answer":"Scopolamine","cue":"Muscarinic = rest and digest. M3 squeezes smooth muscle, M2 slows the heart."}]},{"n":12,"title":"Cardiac Glycosides & Antiarrhythmic Drugs","cards":[{"q":"Digitalis has a profound effect on myocyte intracellular concentrations of Na+, K+, and Ca2+. These effects are caused by digitalis inhibiting:","answer":"Na+/K+-ATPase of the myocyte membrane","cue":"Digitalis's classic mechanism is inhibiting the myocyte membrane Na+/K+-ATPase pump, indirectly raising intracellular calcium."},{"q":"A 46-year-old man is admitted to the emergency department. He has taken more than 90 digoxin tablets (0.25 mg each), ingesting them about 3 hours before admission. His pulse is 50 to 60 beats per minute, and the ECG shows third-degree heart block. Which of the following is the most important therapy to initiate in this patient?","answer":"Digoxin immune Fab","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Digitalis is a:","answer":"Positive inotropic and negative chronotropic agent","cue":"Digitalis increases contractility (positive inotrope) while slowing heart rate (negative chronotrope)."},{"q":"Digoxin's major indications are:","answer":"A and B","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Digoxin has a:","answer":"B and C","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Factors predisposing to digitalis toxicity include:","answer":"All of the above","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"Digoxin:","answer":"Reduces the ventricular rate in atrial fibrillation","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Intravenous verapamil:","answer":"Is contraindicated in cardiac asthma","cue":"Verapamil slows the heart and blocks calcium \u2014 never mix with a beta-blocker lightly."},{"q":"The derivative of the plant Foxglove (Digitalis):","answer":"Digoxin","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Compare the half-life of digoxin and the half-life of digitoxin: i. Digoxin is greater than digitoxin ii. Digitoxin is greater than digoxin iii. The half-life of both drugs is equal iv. Digitoxin half-life is slightly less than digoxin's Answer: ii Rationale: Digitoxin has a much longer half-life (days) than digoxin (about 36-48 hours). 49. The following statements regarding cardiac glycosides are true EXCEPT:","answer":"They decrease intracellular concentrations of calcium in myocytes","cue":"Half-life, half gone \u2014 50% is the rule."},{"q":"The toxicities of glycosides are:","answer":"Both a & b","cue":"All of the above = every option is true. If one option is clearly true, check the others too."},{"q":"For digitalis-induced arrhythmias, the following drug is used:","answer":"Lidocaine","cue":"Lidocaine steadies a wild heart after a heart attack \u2014 the arrhythmia calmer."},{"q":"In digitalis toxicity, there is risk of:","answer":"Hypokalemia","cue":"Low potassium + digoxin = danger. 'Low K, high risk.'"},{"q":"In treatment of heart failure, the initial loading dose of digoxin is:","answer":"1.0mg","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Which one of the following is important to monitor in patients taking digoxin?","answer":"Potassium.","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"A patient had poisoned with an anti-arrhythmic drug who developed blurred vision, tinnitus, headache, psychosis (cinchonism). Which of the following is the MOST obvious cause of poisoning?","answer":"Quinidine","cue":"Cinchonism (tinnitus, blurred vision, headache) is a classic, named toxicity of quinidine (and quinine)."},{"q":"Which of the following drugs is used as both an antiarrhythmic drug and a local anesthetic?","answer":"Procainamide","cue":"Procainamide is a procaine derivative that blocks voltage-gated sodium channels, giving it both local anaesthetic membrane-stabilising activity and Class Ia antiarrhythmic action."},{"q":"The nurse is scheduled to administer a dose of digoxin (Lanoxin) to an adult client with atrial fibrillation. The client has a potassium level of 4.06mEq/L. The nurse interprets that:","answer":"Dose should be administered as ordered.","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"A 78-year-old female has been newly diagnosed with atrial fibrillation. She is not currently having any symptoms of palpitation or fatigue. Which of the following is appropriate to initiate for rate control as an outpatient?","answer":"Metoprolol","cue":"Metoprolol is a beta-blocker: 'olol' slows the heart. Check pulse under 60, hold it."},{"q":"Digoxin is used for congestive heart failure as its action on the heart is ___.","answer":"Increases inotropy & decreases chronotropy","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"According to the Vaughan Williams classification of antiarrhythmic drugs, class-I antiarrhythmic drugs are ___.","answer":"Sodium channel blockers","cue":"Class I = sodium channel blockers. They slow the heart's electrical firing."},{"q":"A 75-year-old male with heart failure is started on digoxin. A few weeks later, he presents with nausea, vomiting, confusion, and visual disturbances. His ECG shows bradycardia and scooped ST segments. Which of the following lab abnormalities is most likely to be associated with this condition?","answer":"Hypokalemia","cue":"Low potassium + digoxin = danger. 'Low K, high risk.'"},{"q":"A patient with atrial fibrillation is being treated with digoxin. During a routine check-up, his ECG shows a slow ventricular rate, and his serum digoxin level is found to be 3.5 ng/mL. Which of the following is the most appropriate management?","answer":"Stop digoxin and give digoxin-specific antibody (Digibind)","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Which of the following is a common side effect of digoxin?","answer":"Yellow-green vision disturbances","cue":"Digoxin: low potassium makes it toxic. Picture yellow-green halos and a slow pulse."},{"q":"Vaughan Williams Class I drugs act by:","answer":"Blocking Na+ channels","cue":"Vaughan Williams Class I blocks sodium, Class II blocks beta, Class III blocks potassium."},{"q":"The primary action of Class II antiarrhythmics is:","answer":"\u03b2-adrenergic receptor block","cue":"Class II = beta-blockers. They slow the heart to steady the rhythm."},{"q":"Quinidine belongs to which class?","answer":"Class IA","cue":"Quinidine, procainamide and disopyramide are Class IA antiarrhythmics."},{"q":"A 75-year-old male on digoxin presents with toxicity symptoms. Which lab abnormality is most likely?","answer":"Hypokalemia","cue":"Low potassium + digoxin = danger. 'Low K, high risk.'"},{"q":"The primary action of Class II antiarrhythmics is:","answer":"\u03b2-adrenergic receptor block","cue":"Class II = beta-blockers. They slow the heart to steady the rhythm."},{"q":"Vaughan Williams Class I drugs act by:","answer":"Blocking Na+ channels","cue":"Vaughan Williams Class I blocks sodium, Class II blocks beta, Class III blocks potassium."},{"q":"A 75-year-old male on digoxin presents with toxicity symptoms. Which lab abnormality is most likely?","answer":"Hypokalemia","cue":"Low potassium + digoxin = danger. 'Low K, high risk.'"}]},{"n":13,"title":"Anti-Anginal, Antihypertensive & Thrombolytic Drugs","cards":[{"q":"Drug of choice in hypertensive crisis is:","answer":"Labetalol","cue":"First choice = Labetalol \u2014 picture it at the front of the queue."},{"q":"ACE inhibitors can increase the amount of ... in the body:","answer":"Potassium","cue":"'Pril' = pressure down, but cough stays. Cough, high potassium, angioedema."},{"q":"Which one of the following is not an antihypertensive drug?","answer":"Prednisolone","cue":"Prednisolone is the steroid workhorse \u2014 remember sugar up, bone down."},{"q":"At the level of the kidneys, from the Bowman's capsule, a hormone is secreted which regulates blood pressure:","answer":"Renin","cue":"Renin is released from the juxtaglomerular apparatus near Bowman's capsule and initiates the RAAS cascade."},{"q":"ACE inhibitors are:","answer":"Associated sometimes with cough","cue":"'Pril' = pressure down, but cough stays. Cough, high potassium, angioedema."},{"q":"The principal beneficial effect in heart failure of which drug is to reduce preload (left ventricular filling pressure)?","answer":"Furosemide","cue":"Furosemide flushes fluid fast \u2014 'furo' = flush urine out, potassium out too."},{"q":"A calcium channel blocker such as amlodipine or nifedipine is preferred to a beta blocker such as atenolol to treat hypertension and angina in patients who also have:","answer":"Both A & B","cue":"Ankle edema: picture swollen ankles after a 'calcium' tablet \u2014 CCB = swollen ankles."},{"q":"Management of acute ST elevation myocardial infarction (STEMI) should usually include:","answer":"Intravenous opiate with an antiemetic","cue":"IV opiate analgesia with an antiemetic is a standard, well-supported component of STEMI management for pain relief."},{"q":"Nifedipine, in comparison to verapamil, is more likely to:","answer":"Have a positive chronotropic response","cue":"Verapamil slows the heart and blocks calcium \u2014 never mix with a beta-blocker lightly."},{"q":"All of the following are recommended at the initial stages of treating patients with heart failure EXCEPT:","answer":"Verapamil","cue":"Verapamil slows the heart and blocks calcium \u2014 never mix with a beta-blocker lightly."},{"q":"This drug is converted to an active metabolite after absorption:","answer":"Enalapril","cue":"Absorption = entering the blood."},{"q":"The drug that routinely produces some tachycardia:","answer":"Nifedipine","cue":"Nifedipine's potent peripheral vasodilation classically triggers reflex tachycardia; ACE inhibitors like enalapril generally do not."},{"q":"All the following statements regarding verapamil are true EXCEPT:","answer":"It increases heart rate","cue":"Verapamil slows the heart and blocks calcium \u2014 never mix with a beta-blocker lightly."},{"q":"In myocardial salvage:","answer":"All of the above, in combination, is used","cue":"All of the above, in combination, is used \u2014 GIK (glucose-insulin-potassium) therapy uses all three components together for myocardial salvage."},{"q":"This drug is a directly acting vasodilator:","answer":"Nifedipine","cue":"Nifedipine, a calcium channel blocker, causes direct smooth-muscle relaxation/vasodilation; labetalol works indirectly through alpha/beta receptor blockade, not direct vasodilation."},{"q":"The reason for beta-blocker administration for hypertension treatment is:","answer":"Decreasing heart work","cue":"'Olol' = heart slows down. LOL \u2014 heart Laughs Out Loud, slowly."},{"q":"A patient is reported to the Emergency room with intractable angina. The physician tried first line drugs. Now the physician is thinking to treat this intractable angina; what could be the possible drug therapy?","answer":"Amlodipine","cue":"Amlodipine = ankle edema. 'A' for Amlodipine, 'A' for Ankle."},{"q":"A 35-year-old female presents for a regular check-up. Her only complaint is current migraine headaches, which have increased in frequency over the years. On examination, her blood pressure is elevated at 150/70. You decide to start her on antihypertensive therapy that is also used for prophylaxis of migraines. Which medication is it?","answer":"Propranolol","cue":"Propranolol masks low sugar signs and is unsafe in asthma \u2014 'olol' slows the heart and the lungs."},{"q":"A drug that acts at prejunctional \u03b12-adrenoceptors and is used to treat hypertension is:","answer":"Clonidine","cue":"Clonidine is the classic prejunctional (presynaptic) alpha-2 agonist used as an antihypertensive."},{"q":"All of the following medications can be useful for managing stable angina in a patient with coronary artery disease except:","answer":"Immediate-release nifedipine","cue":"Stable angina: ST depression on exertion, relieved by rest and nitrates."},{"q":"A pregnant woman in her 22nd week came to the clinic with Gestational Hypertension, which may lead to pre-eclampsia for both mom and baby. What is the drug of choice in this case as anti-hypertensive?","answer":"Methyl dopa","cue":"First choice = Methyl dopa \u2014 picture it at the front of the queue."},{"q":"Which medication should be prescribed to all angina patients to treat an acute attack?","answer":"Nitroglycerin sublingual","cue":"Nitroglycerin relieves angina by dropping preload \u2014 headache is the clue it is working."},{"q":"Which of the following is a relative contraindication for using thrombolytic agents?","answer":"Major surgery within 2 weeks","cue":"Recent major surgery is classically taught as a relative (not absolute) contraindication to thrombolysis, unlike active bleeding or severe uncontrolled hypertension, which are typically absolute."},{"q":"A drug used in hypertensive crisis that causes direct arterial dilatation is ___.","answer":"Hydralazine","cue":"Hydralazine is a direct-acting arteriolar vasodilator used in hypertensive emergencies."},{"q":"A patient with a history of angina is started on a beta-blocker. Which of the following explains its benefit in angina treatment?","answer":"Decreases heart rate and myocardial contractility","cue":"'Olol' = heart slows down. LOL \u2014 heart Laughs Out Loud, slowly."},{"q":"Which class of antihypertensive drugs is most likely to cause peripheral edema?","answer":"Calcium channel blockers","cue":"Ankle edema: picture swollen ankles after a 'calcium' tablet \u2014 CCB = swollen ankles."},{"q":"A hypertensive patient is started on a new medication and returns with complaints of ankle swelling. Which drug is the most likely cause?","answer":"Amlodipine","cue":"Amlodipine = ankle edema. 'A' for Amlodipine, 'A' for Ankle."},{"q":"The main cause of systolic heart failure is which of the following?","answer":"Hypertension","cue":"Hypertension is the most common underlying cause of systolic heart failure among these options."},{"q":"A 60-year-old patient with stable angina is prescribed sublingual nitroglycerin for symptom relief. What is the primary mechanism of action of this drug?","answer":"Decreased myocardial oxygen demand by reducing preload","cue":"Nitroglycerin relieves angina by dropping preload \u2014 headache is the clue it is working."},{"q":"A 45-year-old is admitted with severe chest pain since 1 hour back. He is diagnosed to have an acute myocardial infarction. Which of the following is recommended to rapidly restore the patency of the occluded artery due to clot?","answer":"Streptokinase","cue":"Streptokinase dissolves a clot fast \u2014 'strep' breaks the block."},{"q":"A 55-year-old man presents with chest pain that occurs during exertion and is relieved by rest. His ECG during rest is normal, but ST-segment depression is noted on exertion. He has a history of hypertension and hyperlipidemia. Which of the following is the most likely diagnosis?","answer":"Stable angina","cue":"Stable angina: ST depression on exertion, relieved by rest and nitrates."},{"q":"Which of the following antihypertensive drugs is contraindicated in pregnancy?","answer":"Enalapril","cue":"Enalapril = dry cough. 'Pril' drugs cough \u2014 picture a cough that will not stop."},{"q":"A 58-year-old patient with stable angina takes sublingual nitroglycerin for chest pain relief. Shortly after administration, he experiences a severe headache and dizziness. What is the most likely cause of these symptoms?","answer":"Hypotension and reflex tachycardia","cue":"Nitroglycerin relieves angina by dropping preload \u2014 headache is the clue it is working."},{"q":"Nitrates/Organic nitrates work by:","answer":"A, B & C","cue":"A, B & C \u2014 Nitrates reduce preload (venodilation) and afterload (arterial dilation to a lesser degree) and help redistribute coronary blood flow \u2014 all three mechanisms contribute."},{"q":"A 55-year-old diabetic patient with hypertension needs an antihypertensive. Which drug class is the best choice to prevent diabetic nephropathy?","answer":"ACE inhibitors","cue":"'Pril' = pressure down, but cough stays. Cough, high potassium, angioedema."},{"q":"A 50-year-old male with hypertension develops a persistent dry cough after starting his medication. Which drug is most likely responsible?","answer":"Enalapril","cue":"Enalapril = dry cough. 'Pril' drugs cough \u2014 picture a cough that will not stop."},{"q":"A 50-year-old male with hypertension develops a persistent dry cough after starting his medication. Which drug is most likely responsible?","answer":"Enalapril","cue":"Enalapril = dry cough. 'Pril' drugs cough \u2014 picture a cough that will not stop."},{"q":"Nitroglycerin relieves angina mainly by:","answer":"Reducing preload","cue":"Nitroglycerin relieves angina by dropping preload \u2014 headache is the clue it is working."},{"q":"ST depression is most commonly seen in:","answer":"Stable angina","cue":"Stable angina: ST depression on exertion, relieved by rest and nitrates."},{"q":"Which class of antihypertensive drugs is most likely to cause peripheral edema?","answer":"Calcium channel blockers","cue":"Ankle edema: picture swollen ankles after a 'calcium' tablet \u2014 CCB = swollen ankles."},{"q":"Nitroglycerin may cause headache and dizziness due to:","answer":"Hypotension and reflex tachycardia","cue":"Nitroglycerin relieves angina by dropping preload \u2014 headache is the clue it is working."},{"q":"The main cause of systolic heart failure is which of the following?","answer":"Coronary artery disease","cue":"Ischemic heart disease (coronary artery disease and myocardial infarction) is the leading cause of impaired systolic contraction."},{"q":"Which of the following antihypertensive drugs is contraindicated in pregnancy?","answer":"Enalapril","cue":"Enalapril = dry cough. 'Pril' drugs cough \u2014 picture a cough that will not stop."},{"q":"ST depression is most commonly seen in:","answer":"Stable angina","cue":"Stable angina: ST depression on exertion, relieved by rest and nitrates."},{"q":"Loop diuretics cause:","answer":"Hypomagnesemia + hypokalemia","cue":"Low potassium + digoxin = danger. 'Low K, high risk.'"},{"q":"A 55-year-old diabetic patient with hypertension needs an antihypertensive. Which drug class is the best choice to prevent diabetic nephropathy?","answer":"ACE inhibitors","cue":"'Pril' = pressure down, but cough stays. Cough, high potassium, angioedema."},{"q":"Nitroglycerin relieves angina mainly by:","answer":"Reducing preload","cue":"Nitroglycerin relieves angina by dropping preload \u2014 headache is the clue it is working."},{"q":"Which class of antihypertensive drugs is most likely to cause peripheral edema?","answer":"Calcium channel blockers","cue":"Ankle edema: picture swollen ankles after a 'calcium' tablet \u2014 CCB = swollen ankles."}]},{"n":14,"title":"Respiratory Drugs: Asthma, COPD, Antihistamines, Antitussives & Expectorants","cards":[{"q":"Which of the following agents may be responsible for skeletal muscle tremors in children?","answer":"Salmeterol","cue":"Salmeterol is long-acting \u2014 it holds airways open for hours, not for a sudden attack."},{"q":"Which one of the following statements is not correct?","answer":"Dexamethasone is not indicated in asthma","cue":"Dexamethasone is a long-acting steroid \u2014 it stays in the body the longest."},{"q":"All of the following are correct for salbutamol except:","answer":"Beta receptor antagonist","cue":"Salbutamol opens the airways fast \u2014 'butamol' = breathe out."},{"q":"Anti-asthmatic drugs include all of the following except:","answer":"Labetalol","cue":"Odd one out: Labetalol is the one that does NOT belong."},{"q":"Beta2 receptors in the lungs, upon stimulation, will relieve:","answer":"Asthma","cue":"Beta-2 stimulation causes bronchodilation, relieving asthma/bronchospasm."},{"q":"Terbutaline is:","answer":"Anti-asthmatic","cue":"Anti-asthmatic \u2014 Terbutaline is a selective beta-2 agonist bronchodilator approved for the prevention and reversal of bronchospasm in asthma; its tocolytic use is off-label and limited to short-term hospital use."},{"q":"The most common side effects of beta2 receptor stimulants is/are?","answer":"Shivering","cue":"Side effect sticks: Shivering \u2014 picture the effect happening."},{"q":"Phenylephrine is used to treat patients with nasal mucosa stuffiness because it causes vasoconstriction by:","answer":"Stimulating \u03b1-adrenoceptors","cue":"Phenylephrine squeezes vessels tight \u2014 pure alpha-1, nose and eyes open."},{"q":"A patient with chronic obstructive pulmonary disease (COPD) is receiving an orally inhaled muscarinic receptor-blocking drug to maintain bronchodilation. What drug belongs to that class?","answer":"Ipratropium (or tiotropium)","cue":"Muscarinic = rest and digest. M3 squeezes smooth muscle, M2 slows the heart."},{"q":"A 26-year-old woman has rhinorrhea, excessive lacrimation, and ocular congestion from a bout with the common cold. Diphenhydramine provides symptomatic relief. What is the most likely mechanism by which this drug relieved her symptoms?","answer":"Histamine (H1) receptor blockade","cue":"Diphenhydramine is 1st-generation \u2014 it makes you sleepy. 2nd generation does not."},{"q":"What intracellular effect does albuterol, a \u03b22-agonist, produce?","answer":"Activates Gs-protein, resulting in stimulation of adenylyl cyclase","cue":"Beta-2 receptors are Gs-coupled, and albuterol's bronchodilation works through Gs-mediated adenylyl cyclase stimulation."},{"q":"Which of the following is a long-acting (oral) \u03b11-agonist and not a short-acting (nasal spray, ophthalmic drops) \u03b11-agonist?","answer":"Pseudoephedrine","cue":"Pseudoephedrine is the oral, longer-acting alpha-1 decongestant, unlike the short-acting topical agents listed."},{"q":"An asthma patient was given a nonselective \u03b2 agonist to relieve bronchoconstriction. Which of the following adverse effects would you expect to see in this patient?","answer":"Tachycardia","cue":"Side effect sticks: Tachycardia \u2014 picture the effect happening."},{"q":"One of your patients who is hypertensive gets mild asthma attacks. Which of the following drugs is the drug of choice for an asthma attack?","answer":"Salbutamol","cue":"Salbutamol opens the airways fast \u2014 'butamol' = breathe out."},{"q":"A patient with COPD having bronchospasm was prescribed Salbutamol, but the patient did not respond to the drug. Which of the following drugs or classes of drugs would you suggest for this patient as the next option?","answer":"Ipratropium","cue":"Salbutamol opens the airways fast \u2014 'butamol' = breathe out."},{"q":"Your 23-year-old patient recently diagnosed with asthma cannot tolerate the CNS side effects of his inhaled beta-2 agonist bronchodilator. As an alternative, what drug do you recommend him?","answer":"Ipratropium Bromide","cue":"Beta-2 opens the airways \u2014 breathe out wide."},{"q":"A patient is going on a trip to Murree and is worried about motion sickness. Which of the following would be the most appropriate?","answer":"Dimenhydrinate 1 hour prior to departure.","cue":"First choice = Dimenhydrinate 1 hour prior to departure. \u2014 picture it at the front of the queue."},{"q":"Which of the following suppresses the cough reflex in the brain?","answer":"Codeine","cue":"Codeine quiets the cough centre in the brain \u2014 it switches the cough off at the source."},{"q":"Which of the following drugs is used to treat productive cough that creates amounts of sputum?","answer":"Guaifenesin","cue":"Guaifenesin thins/loosens secretions to help a productive cough, while dextromethorphan suppresses the cough reflex entirely \u2014 the wrong tool for a productive cough."},{"q":"Which of the following drugs is a mucolytic drug?","answer":"Acetylcysteine","cue":"Acetylcysteine is the classic mucolytic agent that breaks down mucus."},{"q":"Which of the following medications has the most potential to significantly impair the ability to drive a car?","answer":"Diphenhydramine","cue":"Diphenhydramine is 1st-generation \u2014 it makes you sleepy. 2nd generation does not."},{"q":"Which of the following adrenergic agonists is commonly available over-the-counter (OTC) to treat nasal congestion?","answer":"Pseudoephedrine","cue":"Over The Counter = buy without a prescription."},{"q":"Which of the following is a non-sedating Antitussive?","answer":"Dextromethorphan","cue":"Dextromethorphan quiets cough without making you sleepy or dependent \u2014 the safe cough calmer."},{"q":"Which of the following drugs causes bronchodilation without significant cardiac stimulation?","answer":"Terbutaline","cue":"Terbutaline is a selective beta-2 agonist, giving bronchodilation with minimal beta-1 (cardiac) stimulation."},{"q":"Types of decongestants include all of the following except:","answer":"None","cue":"Odd one out: None is the one that does NOT belong."},{"q":"Which of the following drugs suppresses the cough reflex by direct action on the cough center in the medulla, and is commonly used as an anti-tussive drug?","answer":"Codeine","cue":"Codeine quiets the cough centre in the brain \u2014 it switches the cough off at the source."},{"q":"Which of the following bronchodilator drugs is a xanthine derivative?","answer":"Theophylline","cue":"Theophylline opens airways but has a narrow safe range \u2014 too much shakes the heart."},{"q":"Which generation of antihistamines causes drowsiness?","answer":"1st","cue":"1st \u2014 First-generation antihistamines are the classically sedating ones, unlike second-generation agents."},{"q":"Which of the following drugs belongs to 2nd generation antihistamines?","answer":"Cetirizine","cue":"Cetirizine is a 2nd-generation antihistamine \u2014 no sleepiness, unlike the 1st generation."},{"q":"Which non-opioid antitussive acts on the cough center without respiratory depression?","answer":"Dextromethorphan","cue":"Dextromethorphan quiets cough without making you sleepy or dependent \u2014 the safe cough calmer."},{"q":"Which of the following antitussive medications is an opioid derivative known for its cough-suppressing properties but also carries a risk of dependence?","answer":"Codeine","cue":"Codeine quiets the cough centre in the brain \u2014 it switches the cough off at the source."},{"q":"Which of the following is a potential side effect of opioid antitussives?","answer":"Respiratory depression","cue":"Side effect sticks: Respiratory depression \u2014 picture the effect happening."},{"q":"Expectorants are mainly used in patients with:","answer":"Productive cough","cue":"Expectorants thin and loosen secretions so they can be coughed up; they suit productive cough, not dry cough."},{"q":"Which of the following is an expectorant commonly used to increase the production of respiratory tract fluids and facilitate removal of mucus?","answer":"Guaifenesin","cue":"Guaifenesin increases respiratory tract fluid and helps clear mucus."},{"q":"Theophylline is used as a bronchodilator in asthma management. Its mechanism of action primarily involves inhibition of which enzyme?","answer":"Phosphodiesterase","cue":"Theophylline opens airways but has a narrow safe range \u2014 too much shakes the heart."},{"q":"Theophylline is used as a bronchodilator in asthma management. Its mechanism of action primarily involves inhibition of which enzyme?","answer":"Phosphodiesterase","cue":"Theophylline opens airways but has a narrow safe range \u2014 too much shakes the heart."},{"q":"Which of the following antitussive medications is an opioid derivative known for its cough-suppressing properties but also carries a risk of dependence?","answer":"Codeine","cue":"Codeine quiets the cough centre in the brain \u2014 it switches the cough off at the source."},{"q":"Inhaled corticosteroids (ICS) are considered first-line therapy for long-term control of persistent asthma. Which of the following is an example of an ICS?","answer":"Beclomethasone","cue":"Steroids raise sugar, thin bone, and puff the face. Long use = many side effects."},{"q":"Expectorants are mainly used in patients with:","answer":"Productive cough","cue":"Expectorants help clear secretions in productive cough."},{"q":"Which non-opioid antitussive acts on the cough center without respiratory depression?","answer":"Dextromethorphan","cue":"Dextromethorphan quiets cough without making you sleepy or dependent \u2014 the safe cough calmer."}]},{"n":15,"title":"Anti-Tubercular Drugs","cards":[{"q":"A 24-year-old male who is on treatment for tuberculosis states that he is having difficulty reading and feels he may need to get glasses. Which of the following drugs may be causing his decline in vision?","answer":"Ethambutol","cue":"Ethambutol is well known for causing optic neuritis/visual disturbance as a dose-related adverse effect."},{"q":"All of the following are first-line anti-tuberculosis drugs except:","answer":"(a fourth drug, not legibly transcribed in the source scan)","cue":"Odd one out: (a fourth drug, not legibly transcribed in... is the one that does NOT belong."}]},{"n":16,"title":"Ophthalmic Drugs","cards":[{"q":"Topical application of timolol to the eye would be expected to induce which of the following?","answer":"Decreased formation of aqueous humor","cue":"Timolol, a beta-blocker, lowers intraocular pressure by decreasing aqueous humor production."},{"q":"We want to describe scopolamine, as a transdermal drug delivery system (skin patch), for a patient who will be leaving for an expensive cruise and is very susceptible to motion sickness. What comorbidity would weigh against prescribing the drug because it is most likely to pose adverse effects or be truly contraindicated?","answer":"Angle-closure (narrow-angle) glaucoma","cue":"Side effect sticks: Angle-closure (narrow-angle) glaucoma \u2014 picture the effect happening."},{"q":"To facilitate a certain eye examination, we want to cause mydriasis, but not alter normal control of accommodation. All of the following drugs are available as topical ophthalmic formulations. Which one will dilate the pupil without altering accommodation?","answer":"Epinephrine","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"Pilocarpine reduces intraocular pressure in patients with glaucoma because it:","answer":"Inhibits acetylcholinesterase","cue":"Acetylcholine is the rest-and-digest messenger \u2014 slow heart, wet gut, small pupils."},{"q":"Which one of the following sympatholytic drugs can be used as an eye drop for a patient who has open angle glaucoma?","answer":"Apraclonidine","cue":"Apraclonidine is a recognized topical glaucoma agent that reduces aqueous humor production; terazosin has no established ophthalmic glaucoma use."},{"q":"Which of the following drugs is used as OTC artificial tears gel?","answer":"Carboxymethylcellulose","cue":"Over The Counter = buy without a prescription."},{"q":"Which of the following drugs used for Glaucoma belongs to Carbonic Anhydrase Inhibitors?","answer":"Acetazolamide","cue":"Acetazolamide is the classic carbonic anhydrase inhibitor used to reduce aqueous humor production in glaucoma."},{"q":"Ajmal, an RN officer, put an eye drop in the eyes of a patient that caused dilation of the pupil (mydriasis). Most likely, which of the following drugs did he use?","answer":"Tropicamide","cue":"Tropicamide blocks muscarinic receptors in the iris sphincter, causing mydriasis; pilocarpine is a muscarinic agonist that does the reverse, causing miosis."},{"q":"Select the alkaloid, muscarinic agonist used in the treatment of glaucoma:","answer":"Pilocarpine","cue":"Pilocarpine shrinks the pupil and drains eye pressure \u2014 small pupil, low pressure."},{"q":"Which drug is used in the treatment of glaucoma because it causes miosis and increases aqueous humor outflow?","answer":"Pilocarpine","cue":"Pilocarpine shrinks the pupil and drains eye pressure \u2014 small pupil, low pressure."},{"q":"Which drug is used in the treatment of glaucoma because it causes miosis and increases aqueous humor outflow?","answer":"Pilocarpine","cue":"Pilocarpine shrinks the pupil and drains eye pressure \u2014 small pupil, low pressure."}]},{"n":17,"title":"ENT Drugs","cards":[{"q":"Which of the following categories of allergic rhinitis medications is most likely to be associated with rebound nasal congestion with prolonged use?","answer":"Intranasal decongestant.","cue":"Intranasal decongestant. \u2014 Topical decongestants (e.g. oxymetazoline)"},{"q":"Which one of the following is a prescription corticosteroid drug that is sprayed into the nose to treat allergy symptoms?","answer":"Budesonide","cue":"Steroids raise sugar, thin bone, and puff the face. Long use = many side effects."},{"q":"Before installation of ear drops into the ear, which of the following measures should be taken?","answer":"Warm the ear-drops in the armpit for several minutes.","cue":"Ear drops are typically warmed gently, such as by holding in the armpit, before instillation to avoid vertigo from cold-drop stimulation."}]},{"n":18,"title":"Gastrointestinal Drugs","cards":[{"q":"Gastric acid secretion is not under the control of:","answer":"Serotonin","cue":"Histamine, acetylcholine and gastrin are the three classic regulators of gastric acid secretion; serotonin is not."},{"q":"Select the drug which is not an H2 receptor antagonist:","answer":"Pirenzepine","cue":"Pirenzepine is a selective muscarinic (M1) antagonist, not an H2 blocker."},{"q":"Which of the following drugs may cause reversible gynecomastia?","answer":"Cimetidine","cue":"Cimetidine calms enzymes down. PRP pushes them up."},{"q":"Choose the drug that causes constipation:","answer":"Aluminum hydroxide","cue":"Aluminum hydroxide \u2014 Aluminum-containing antacids are classically constipating, unlike magnesium salts, which tend to cause diarrhea."},{"q":"Which one of the following statements is not correct?","answer":"Omeprazole and ranitidine are drugs of choice in H. pylori eradication","cue":"Ranitidine blocks H2 and cuts stomach acid \u2014 the acid blocker before PPIs."},{"q":"Which one of the following drugs is not a good choice in patients with liver disease?","answer":"Cimetidine","cue":"Cimetidine calms enzymes down. PRP pushes them up."},{"q":"... exerts a cytoprotective effect on the stomach mucosa:","answer":"Sucralfate","cue":"Sucralfate coats the stomach like a bandage \u2014 it protects the raw lining."},{"q":"PPIs' mechanism of action is to:","answer":"Inhibit H+/K+ ATPase","cue":"Mechanism in one word: Inhibit H+/K+ ATPase."},{"q":"All of the following are not correct for H2 blockers except:","answer":"Ranitidine has a negative (inhibitory) effect on acid secretion","cue":"Ranitidine blocks H2 and cuts stomach acid \u2014 the acid blocker before PPIs."},{"q":"All of the following drugs decrease HCl secretion except:","answer":"Loratadine","cue":"Odd one out: Loratadine is the one that does NOT belong."},{"q":"Which one of the following bacteria causes peptic ulcer disease?","answer":"H. Pylori","cue":"H. Pylori \u2014 Helicobacter pylori is the classic bacterial cause of peptic ulcer disease."},{"q":"Melena is a condition in which:","answer":"The stool color becomes black","cue":"Melena is defined as black, tarry stool from digested upper-GI blood."}]},{"n":19,"title":"Analgesics, NSAIDs & Opioids","cards":[{"q":"Narcotic agents do not cause:","answer":"Antipyretic effect","cue":"Narcotics (opioids) lack a true antipyretic effect, unlike NSAIDs/paracetamol, even though they do cause respiratory depression, euphoria, and dependence."},{"q":"Which of the following non-narcotic agents is a selective COX-II inhibitor?","answer":"Celecoxib","cue":"Celecoxib is the classic selective COX-2 inhibitor among these options."},{"q":"All of the following drugs have anti-inflammatory activity except:","answer":"Paracetamol","cue":"Paracetamol kills pain and fever, not swelling \u2014 and too much destroys the liver."},{"q":"Correct statements concerning aspirin include all of the following except:","answer":"It has no effect on platelet aggregation","cue":"Aspirin thins blood and hurts the stomach \u2014 never in a bleeding patient or a child with fever."},{"q":"All of the following are undesirable effects of aspirin except:","answer":"Dysmenorrhea","cue":"Aspirin thins blood and hurts the stomach \u2014 never in a bleeding patient or a child with fever."},{"q":"Which one of the following drugs is an antagonist of morphine?","answer":"Naloxone","cue":"Morphine kills pain but slows breathing \u2014 antidote naloxone wakes breathing up."},{"q":"Prolonged bleeding time is usually associated with:","answer":"Aspirin","cue":"Aspirin thins blood and hurts the stomach \u2014 never in a bleeding patient or a child with fever."},{"q":"All of the following drugs selectively block the COX-II enzyme except:","answer":"Mefenamic acid","cue":"Odd one out: Mefenamic acid is the one that does NOT belong."},{"q":"Which one of the following statements is correct?","answer":"Both morphine and codeine have cough suppressing properties","cue":"Morphine kills pain but slows breathing \u2014 antidote naloxone wakes breathing up."},{"q":"All of the following statements are correct except:","answer":"Naloxone has a strong agonistic effect on opioid receptors","cue":"Naloxone reverses opioid overdose in seconds \u2014 the wake-up antidote."},{"q":"All of the following are true for morphine except:","answer":"Drug of choice in head injury","cue":"Morphine kills pain but slows breathing \u2014 antidote naloxone wakes breathing up."},{"q":"Which one of the following statements is not true for NSAIDs?","answer":"Increase cytoprotective mucus secretion","cue":"NSAIDs decrease, not increase, cytoprotective gastric mucus, since that mucus is prostaglandin-dependent."},{"q":"Which one of the following NSAIDs has an effect on platelets?","answer":"Aspirin","cue":"Aspirin thins blood and hurts the stomach \u2014 never in a bleeding patient or a child with fever."}]},{"n":20,"title":"Anticoagulants, Antiplatelets & Lipid-Lowering Drugs","cards":[{"q":"Which one of the following drugs can be used as antidote for warfarin?","answer":"Vitamin K","cue":"Warfarin thins blood slowly, antidote is vitamin K. Watch bleeding, check INR."},{"q":"Which medication must heparin bind to in order to exert its anticoagulant effect?","answer":"Antithrombin III","cue":"Heparin works fast, antidote is protamine. Fast in, fast out."},{"q":"Which medication must heparin bind to in order to exert its anticoagulant effect?","answer":"Antithrombin III","cue":"Heparin works fast, antidote is protamine. Fast in, fast out."},{"q":"Which is most appropriate for reversing the anticoagulant effects of heparin?","answer":"Protamine sulfate.","cue":"Heparin works fast, antidote is protamine. Fast in, fast out."},{"q":"A patient undergoes major surgery and later develops a deep vein thrombosis (DVT). Which of the following factors most likely contributed to thrombosis in this patient?","answer":"Endothelial injury and blood stasis","cue":"Endothelial injury and blood stasis are two legs of Virchow's triad, the classic framework for post-surgical DVT risk."},{"q":"A 50-year-old male on atorvastatin presents with muscle pain and elevated creatine kinase (CK). What is the most likely cause?","answer":"Statin-induced myopathy","cue":"Atorvastatin lowers cholesterol \u2014 watch muscle pain and liver tests."},{"q":"A patient is suffering from heparin overdose. As a nurse you should know how much protamine sulfate is required for heparin overdose.","answer":"1 mg for each 100 units of heparin","cue":"Heparin works fast, antidote is protamine. Fast in, fast out."},{"q":"A 58-year-old male with hyperlipidemia is prescribed a drug that inhibits HMG-CoA reductase, the rate-limiting enzyme in cholesterol synthesis. After a few weeks, his LDL cholesterol levels significantly decrease. Which of the following best describes the mechanism of this drug?","answer":"Inhibits endogenous cholesterol synthesis in the liver","cue":"Mechanism in one word: Inhibits endogenous cholesterol synthesis in...."},{"q":"What is the mechanism of action of clopidogrel?","answer":"Blocks ADP receptors on platelets","cue":"Clopidogrel stops platelets sticking \u2014 the anti-clot pill after a stent."},{"q":"A patient is started on rivaroxaban for the prevention of deep vein thrombosis (DVT). Which of the following best describes its mechanism of action?","answer":"Inhibits factor Xa","cue":"Mechanism in one word: Inhibits factor Xa."}]},{"n":21,"title":"Antidepressants: Tricyclics & MAO Inhibitors","cards":[{"q":"Tricyclic antidepressants are:","answer":"Mixed norepinephrine and serotonin reuptake inhibitors","cue":"Epinephrine = fight or flight in one injection \u2014 heart fast, airways open, vessels tight."},{"q":"The mechanism of MAO inhibitor action is:","answer":"Blocking a major degradative pathway for the amine neurotransmitters","cue":"MAO blockers + tyramine food = blood pressure crisis. Cheese and crisis go together."},{"q":"The irreversible MAO inhibitors have a very high risk of:","answer":"Hypertension","cue":"MAO blockers + tyramine food = blood pressure crisis. Cheese and crisis go together."},{"q":"The irreversible MAO inhibitors have a very high risk of:","answer":"Hypertension","cue":"MAO blockers + tyramine food = blood pressure crisis. Cheese and crisis go together."},{"q":"The mechanism of MAO inhibitor action is:","answer":"Blocking a major degradative pathway for the amine neurotransmitters","cue":"MAO blockers + tyramine food = blood pressure crisis. Cheese and crisis go together."}]}];
+
+  /* Difficult words, explained in easy words. The answer face shows the
+     meanings of whichever of these words appear in the card — question,
+     answer or Memory Cue — automatically when the answer is revealed.
+     No tapping, no popup, no leaving the card. */
+  var WORDS = [
+    { term: 'First-pass effect', keys: ['first pass'],
+      def: 'Liver breaks part of the drug first.' },
+    { term: 'Biotransformation', keys: ['biotransformation'],
+      def: 'Body changes the drug, mostly in the liver.' },
+    { term: 'Passive diffusion', keys: ['passive diffusion'],
+      def: 'Drug moves from more to less, no energy.' },
+    { term: 'Concentration gradient', keys: ['concentration gradient'],
+      def: 'More drug on one side, less on the other.' },
+    { term: 'GI tract', keys: ['gi tract'],
+      def: 'Stomach and intestines.' },
+    { term: 'Absorption', keys: ['absorption'],
+      def: 'Drug enters the blood.' },
+    { term: 'Distribution', keys: ['distribution'],
+      def: 'Drug spreads around the body.' },
+    { term: 'Plasma proteins', keys: ['plasma protein'],
+      def: 'Blood proteins that hold drugs.' },
+    { term: 'Lipid soluble', keys: ['lipid soluble'],
+      def: 'Dissolves in fat.' },
+    { term: 'Methylation', keys: ['methylation'],
+      def: 'Phase 2 change — a methyl group is added.' },
+    { term: 'Agonist', keys: ['agonist'],
+      def: 'Drug that switches a receptor ON.' },
+    { term: 'Efficacy', keys: ['efficacy'],
+      def: 'Biggest effect a drug can make.' },
+    { term: 'Potency', keys: ['potency'],
+      def: 'How small a dose still works.' },
+    { term: 'Enzyme induction', keys: ['enzyme induction'],
+      def: 'Liver enzymes work faster.' },
+    { term: 'Auto-induction', keys: ['auto induction'],
+      def: 'Drug speeds up its own breakdown.' },
+    { term: 'Enzyme inhibitor', keys: ['enzyme inhibitor'],
+      def: 'Drug that slows liver enzymes.' },
+    { term: 'Osteoporosis', keys: ['osteoporosis'],
+      def: 'Bones become thin and weak.' },
+    { term: 'Bisphosphonates', keys: ['bisphosphonate'],
+      def: 'Medicines that make bones stronger.' },
+    { term: 'Dosage form', keys: ['dosage form'],
+      def: 'Form of medicine — tablet, liquid, injection.' },
+    { term: 'Half-life', keys: ['half life'],
+      def: 'Time for drug in blood to fall to half.' },
+    { term: 'Teratogenic', keys: ['teratogenic'],
+      def: 'Harms the unborn baby.' },
+    { term: 'Fetus', keys: ['fetus'],
+      def: 'Unborn baby.' },
+    { term: 'Over the counter (OTC)', keys: ['over the counter'],
+      def: 'Medicine bought without a prescription.' },
+    { term: 'Prescription', keys: ['prescription'],
+      def: 'Doctor\u2019s written order for a medicine.' },
+    { term: 'Route of administration', keys: ['route of drug administration', 'route'],
+      def: 'Way the drug is given.' },
+    { term: 'Intravenous', keys: ['intravenous'],
+      def: 'Into a vein, straight to the blood.' },
+    { term: 'Calcium channel blocker', keys: ['calcium channel'],
+      def: 'Drug that relaxes blood vessels, lowers pressure.' },
+    { term: 'Beta blocker', keys: ['beta blocker', 'beta-blocker'],
+      def: 'Drug that slows the heart, lowers pressure.' },
+    { term: 'Alpha blocker', keys: ['alpha blocker', 'alpha-blocker'],
+      def: 'Drug that relaxes blood vessels.' },
+    { term: 'Growth hormone', keys: ['growth hormone'],
+      def: 'Hormone that makes the body grow.' },
+    { term: 'Urinary retention', keys: ['urinary retention'],
+      def: 'Bladder cannot empty its urine.' },
+    { term: 'Heart failure', keys: ['heart failure'],
+      def: 'Heart too weak to pump enough blood.' },
+    { term: 'Motion sickness', keys: ['motion sickness'],
+      def: 'Dizzy, vomiting feeling during travel.' },
+    { term: 'Insulin', keys: ['insulin'],
+      def: 'Hormone that lowers blood sugar.' },
+    { term: 'Hypoglycemia', keys: ['hypoglycemia', 'hypoglycaemia'],
+      def: 'Blood sugar too low.' },
+    { term: 'Hyperglycemia', keys: ['hyperglycemia', 'hyperglycaemia'],
+      def: 'Blood sugar too high.' },
+    { term: 'Glucose', keys: ['glucose'],
+      def: 'Blood sugar \u2014 the body\u2019s main fuel.' },
+    { term: 'Diabetes', keys: ['diabetes', 'diabetic'],
+      def: 'Disease of high blood sugar.' },
+    { term: 'Hormone', keys: ['hormone', 'hormonal'],
+      def: 'Chemical messenger carried in the blood.' },
+    { term: 'Thyroid', keys: ['thyroid'],
+      def: 'Neck gland that sets the body\u2019s speed.' },
+    { term: 'Hyperthyroidism', keys: ['hyperthyroidism'],
+      def: 'Thyroid gland works too much.' },
+    { term: 'Hypothyroidism', keys: ['hypothyroidism'],
+      def: 'Thyroid gland works too little.' },
+    { term: 'Seizure', keys: ['seizure'],
+      def: 'Sudden brain storm \u2014 the body shakes.' },
+    { term: 'Epilepsy', keys: ['epilepsy', 'epileptic'],
+      def: 'Disease of repeated seizures.' },
+    { term: 'Anticonvulsant', keys: ['anticonvulsant'],
+      def: 'Drug that stops seizures.' },
+    { term: 'Dopamine', keys: ['dopamine'],
+      def: 'Brain chemical for movement and mood.' },
+    { term: 'Parkinson disease', keys: ['parkinson'],
+      def: 'Brain disease \u2014 shaking, slow movement.' },
+    { term: 'Migraine', keys: ['migraine'],
+      def: 'Very bad one-sided headache.' },
+    { term: 'Receptor', keys: ['receptor'],
+      def: 'Lock on a cell; the drug is the key.' },
+    { term: 'Antagonist', keys: ['antagonist'],
+      def: 'Drug that blocks a receptor.' },
+    { term: 'Acetylcholine', keys: ['acetylcholine'],
+      def: 'Rest-and-digest messenger of the nerves.' },
+    { term: 'Cholinesterase', keys: ['acetylcholinesterase', 'cholinesterase'],
+      def: 'Enzyme that breaks down acetylcholine.' },
+    { term: 'Muscarinic', keys: ['muscarinic'],
+      def: 'Rest-and-digest type of receptor.' },
+    { term: 'Nicotinic', keys: ['nicotinic'],
+      def: 'Fast nerve and muscle receptor type.' },
+    { term: 'Cholinergic', keys: ['cholinergic'],
+      def: 'Works like the rest-and-digest messenger.' },
+    { term: 'Anticholinergic', keys: ['anticholinergic'],
+      def: 'Blocks rest-and-digest \u2014 dries the body.' },
+    { term: 'Sympathetic', keys: ['sympathetic', 'sympathomimetic'],
+      def: 'Fight-or-flight nerve system.' },
+    { term: 'Parasympathetic', keys: ['parasympathetic', 'parasympathomimetic'],
+      def: 'Rest-and-digest nerve system.' },
+    { term: 'Adrenergic', keys: ['adrenergic'],
+      def: 'Works like adrenaline \u2014 fight or flight.' },
+    { term: 'Epinephrine', keys: ['epinephrine', 'adrenaline'],
+      def: 'Fight-or-flight hormone \u2014 fast heart, open airways.' },
+    { term: 'Norepinephrine', keys: ['norepinephrine', 'noradrenaline'],
+      def: 'Fight-or-flight chemical \u2014 tightens vessels.' },
+    { term: 'Atropine', keys: ['atropine'],
+      def: 'Drug that dries the body and speeds the heart.' },
+    { term: 'Antidote', keys: ['antidote'],
+      def: 'Drug that cancels a poison or overdose.' },
+    { term: 'Toxicity', keys: ['toxicity'],
+      def: 'Poisoning by a drug.' },
+    { term: 'Contraindicated', keys: ['contraindicated', 'contraindication'],
+      def: 'Must NOT be given \u2014 it can harm.' },
+    { term: 'Digoxin', keys: ['digoxin', 'digitalis'],
+      def: 'Heart drug \u2014 makes the heart beat stronger.' },
+    { term: 'Cardiac glycoside', keys: ['glycoside'],
+      def: 'Heart drug group \u2014 digoxin is one.' },
+    { term: 'Arrhythmia', keys: ['arrhythmia', 'antiarrhythmic'],
+      def: 'Abnormal heart rhythm.' },
+    { term: 'Tachycardia', keys: ['tachycardia'],
+      def: 'Heart beats too fast.' },
+    { term: 'Bradycardia', keys: ['bradycardia'],
+      def: 'Heart beats too slow.' },
+    { term: 'Angina', keys: ['angina', 'antianginal'],
+      def: 'Chest pain \u2014 the heart gets less blood.' },
+    { term: 'Hypertension', keys: ['hypertension', 'antihypertensive'],
+      def: 'High blood pressure.' },
+    { term: 'Hypotension', keys: ['hypotension'],
+      def: 'Low blood pressure.' },
+    { term: 'Vasoconstrictor', keys: ['vasoconstrictor', 'vasoconstriction'],
+      def: 'Narrows blood vessels \u2014 pressure rises.' },
+    { term: 'Vasodilator', keys: ['vasodilator', 'vasodilation'],
+      def: 'Widens blood vessels \u2014 pressure falls.' },
+    { term: 'Diuretic', keys: ['diuretic'],
+      def: 'Drug that makes more urine \u2014 removes water.' },
+    { term: 'Edema', keys: ['edema', 'oedema'],
+      def: 'Swelling from extra water in the body.' },
+    { term: 'Asthma', keys: ['asthma'],
+      def: 'Airways narrow \u2014 hard to breathe.' },
+    { term: 'Bronchodilator', keys: ['bronchodilator'],
+      def: 'Drug that opens the airways.' },
+    { term: 'Bronchospasm', keys: ['bronchospasm'],
+      def: 'Airways suddenly squeeze shut.' },
+    { term: 'COPD', keys: ['copd'],
+      def: 'Long-term lung disease \u2014 airways stay narrow.' },
+    { term: 'Histamine', keys: ['histamine'],
+      def: 'Body chemical that causes allergy signs.' },
+    { term: 'Antihistamine', keys: ['antihistamine'],
+      def: 'Allergy drug \u2014 blocks histamine.' },
+    { term: 'Anaphylaxis', keys: ['anaphylaxis', 'anaphylactic'],
+      def: 'Severe allergy \u2014 can kill fast.' },
+    { term: 'Corticosteroid', keys: ['corticosteroid'],
+      def: 'Steroid drug that calms swelling.' },
+    { term: 'Cortisol', keys: ['cortisol'],
+      def: 'The body\u2019s own stress hormone.' },
+    { term: 'Testosterone', keys: ['testosterone'],
+      def: 'Main male hormone.' },
+    { term: 'Pituitary', keys: ['pituitary'],
+      def: 'Master gland in the brain.' },
+    { term: 'Oxytocin', keys: ['oxytocin'],
+      def: 'Hormone that starts labour contractions.' },
+    { term: 'Vasopressin', keys: ['vasopressin'],
+      def: 'Hormone that saves body water.' },
+    { term: 'ACTH', keys: ['acth'],
+      def: 'Pituitary hormone that wakes the adrenal gland.' },
+    { term: 'TSH', keys: ['tsh'],
+      def: 'Pituitary hormone that wakes the thyroid.' },
+    { term: 'Sodium', keys: ['sodium'],
+      def: 'A mineral salt the blood needs.' },
+    { term: 'Potassium', keys: ['potassium'],
+      def: 'A mineral salt \u2014 the heart needs it right.' },
+    { term: 'Calcium', keys: ['calcium'],
+      def: 'Mineral for bones, muscles and nerves.' },
+    { term: 'Hepatic', keys: ['hepatic'],
+      def: 'Of the liver.' },
+    { term: 'Renal', keys: ['renal'],
+      def: 'Of the kidney.' },
+    { term: 'Enteral', keys: ['enteral'],
+      def: 'Drug given through the gut, by mouth.' },
+    { term: 'Parenteral', keys: ['parenteral'],
+      def: 'Drug given by injection, not by mouth.' },
+    { term: 'Sublingual', keys: ['sublingual'],
+      def: 'Kept under the tongue.' },
+    { term: 'Pharmacokinetics', keys: ['pharmacokinetic'],
+      def: 'What the body does to the drug.' },
+    { term: 'Pharmacodynamics', keys: ['pharmacodynamic'],
+      def: 'What the drug does to the body.' },
+    { term: 'Glaucoma', keys: ['glaucoma'],
+      def: 'High pressure inside the eye.' },
+    { term: 'Miosis', keys: ['miosis', 'miotic'],
+      def: 'The pupil becomes small.' },
+    { term: 'Mydriasis', keys: ['mydriasis', 'mydriatic'],
+      def: 'The pupil becomes wide.' },
+    { term: 'Gastric', keys: ['gastric'],
+      def: 'Of the stomach.' },
+    { term: 'Ulcer', keys: ['ulcer'],
+      def: 'A sore in the stomach wall.' },
+    { term: 'Antitussive', keys: ['antitussive'],
+      def: 'Drug that stops cough.' },
+    { term: 'Expectorant', keys: ['expectorant'],
+      def: 'Drug that helps bring cough mucus out.' },
+    { term: 'Antiemetic', keys: ['antiemetic'],
+      def: 'Drug that stops vomiting.' },
+    { term: 'Nausea', keys: ['nausea'],
+      def: 'Feeling of wanting to vomit.' },
+    { term: 'Diarrhea', keys: ['diarrhea', 'diarrhoea'],
+      def: 'Loose, watery stool, again and again.' },
+    { term: 'Constipation', keys: ['constipation'],
+      def: 'Hard stool, difficult to pass.' },
+    { term: 'Platelet', keys: ['platelet'],
+      def: 'Tiny blood piece that starts a clot.' },
+    { term: 'Anticoagulant', keys: ['anticoagulant'],
+      def: 'Drug that stops blood clots forming.' },
+    { term: 'Antiplatelet', keys: ['antiplatelet'],
+      def: 'Drug that stops platelets sticking together.' },
+    { term: 'Thrombolytic', keys: ['thrombolytic'],
+      def: 'Drug that dissolves a clot already formed.' },
+    { term: 'Heparin', keys: ['heparin'],
+      def: 'Fast blood-thinning injection.' },
+    { term: 'Warfarin', keys: ['warfarin'],
+      def: 'Slow blood-thinning tablet.' },
+    { term: 'Aspirin', keys: ['aspirin'],
+      def: 'Pain drug that also stops platelets.' },
+    { term: 'NSAID', keys: ['nsaid'],
+      def: 'Pain and swelling drug, like ibuprofen.' },
+    { term: 'Opioid', keys: ['opioid'],
+      def: 'Strong pain drug, like morphine.' },
+    { term: 'Morphine', keys: ['morphine'],
+      def: 'Strongest common pain drug.' },
+    { term: 'Naloxone', keys: ['naloxone'],
+      def: 'Antidote that wakes up an opioid overdose.' },
+    { term: 'Analgesic', keys: ['analgesic'],
+      def: 'Pain-relief drug.' },
+    { term: 'Antipyretic', keys: ['antipyretic'],
+      def: 'Fever-lowering drug.' },
+    { term: 'Antidepressant', keys: ['antidepressant'],
+      def: 'Drug that lifts long low mood.' },
+    { term: 'Tricyclic', keys: ['tricyclic'],
+      def: 'Older group of mood-lifting drugs.' },
+    { term: 'Depressant', keys: ['depressant'],
+      def: 'Drug that slows the brain down.' },
+    { term: 'Anesthetic', keys: ['anesthetic', 'anaesthetic', 'anesthesia'],
+      def: 'Drug that removes feeling, or brings sleep.' },
+    { term: 'Myasthenia gravis', keys: ['myasthenia'],
+      def: 'Disease \u2014 muscles get weak fast.' },
+    { term: 'Alzheimer disease', keys: ['alzheimer'],
+      def: 'Brain disease \u2014 memory slowly lost.' },
+    { term: 'Vitamin', keys: ['vitamin'],
+      def: 'The body needs it in tiny amounts from food.' },
+    { term: 'Deficiency', keys: ['deficiency'],
+      def: 'Too little of something the body needs.' },
+    { term: 'Hyperplasia', keys: ['hyperplasia'],
+      def: 'An organ grows by making more cells.' },
+    { term: 'Prostate', keys: ['prostate'],
+      def: 'Small gland below the bladder in men.' },
+    { term: 'Tuberculosis', keys: ['tuberculosis', 'antitubercular', 'anti-tubercular'],
+      def: 'Lung infection by TB germs.' },
+    { term: 'Paralysis', keys: ['paralysis'],
+      def: 'Muscles cannot move at all.' },
+    { term: 'Myocyte', keys: ['myocyte', 'myocardium'],
+      def: 'Heart muscle cell.' },
+        { term: 'DPP-4 inhibitors', keys: ['dpp-4'],
+      def: 'Blocks an enzyme, so insulin lasts longer.' },
+    { term: 'Gluconeogenesis', keys: ['gluconeogenesis'],
+      def: 'Making new sugar from protein.' },
+    { term: 'Mineralocorticoids', keys: ['mineralocorticoid'],
+      def: 'Steroids that control salt and water.' },
+    { term: 'Long acting', keys: ['long acting'],
+      def: 'Works for a long time.' },
+    { term: 'Preterm labor', keys: ['preterm labor'],
+      def: 'Baby born too early.' },
+    { term: 'Neonate', keys: ['neonate'],
+      def: 'A newborn baby.' },
+    { term: 'Rheumatoid arthritis', keys: ['rheumatoid arthritis'],
+      def: 'Joints swollen and painful for long.' },
+    { term: 'Thioamides', keys: ['thioamide', 'thio-amide'],
+      def: 'Drugs that slow the thyroid.' },
+    { term: 'Agranulocytosis', keys: ['agranulocytosis'],
+      def: 'White blood cells almost gone.' },
+    { term: 'Metallic taste', keys: ['metallic taste'],
+      def: 'Mouth tastes like metal.' },
+    { term: 'Radioactive iodine', keys: ['radioactive iodine'],
+      def: 'Iodine that kills overactive thyroid.' },
+    { term: 'Remission', keys: ['remission'],
+      def: 'Disease gone for now.' },
+    { term: 'Thyrotoxicosis', keys: ['thyrotoxicosis'],
+      def: 'Too much thyroid hormone.' },
+    { term: 'Pro-drug', keys: ['pro-drug'],
+      def: 'Drug that turns active in the body.' },
+    { term: 'Status epilepticus', keys: ['status epilepticus'],
+      def: 'Fits that do not stop.' },
+    { term: 'Hepatitis', keys: ['hepatitis'],
+      def: 'Liver swollen and damaged.' },
+    { term: 'Neural tube defect', keys: ['neural tube defect'],
+      def: 'Baby\'s spine or brain not formed right.' },
+    { term: 'Inhalation induction', keys: ['inhalation induction'],
+      def: 'Breathing in gas to fall asleep.' },
+    { term: 'Pediatric', keys: ['pediatric'],
+      def: 'For children.' },
+    { term: 'Chloride channel', keys: ['chloride channel'],
+      def: 'Door that lets chloride in or out.' },
+    { term: 'Malignant hyperthermia', keys: ['malignant hyperthermia'],
+      def: 'Body heats up fast, muscles stiff.' },
+    { term: 'Tyramine', keys: ['tyramine'],
+      def: 'Chemical in cheese and aged food.' },
+    { term: 'Hypertensive crisis', keys: ['hypertensive crisis'],
+      def: 'Blood pressure shoots up, danger.' },
+    { term: 'Carbidopa', keys: ['carbidopa'],
+      def: 'Guards levodopa outside the brain.' },
+    { term: 'Levodopa', keys: ['levodopa'],
+      def: 'Drug the brain turns into dopamine.' },
+    { term: 'Peripheral metabolism', keys: ['peripheral metabolism'],
+      def: 'Drug broken down outside the brain.' },
+    { term: 'On-off phenomenon', keys: ['on-off'],
+      def: 'Drug works, then suddenly stops.' },
+    { term: 'CNS', keys: ['cns'],
+      def: 'Brain and spinal cord.' },
+    { term: 'Alpha-1', keys: ['alpha-1'],
+      def: 'One type of adrenaline switch.' },
+    { term: 'ADHD', keys: ['adhd'],
+      def: 'Hard to sit still and focus.' },
+    { term: 'COMT', keys: ['comt'],
+      def: 'Enzyme that breaks down adrenaline.' },
+    { term: 'Catecholamine', keys: ['catecholamine'],
+      def: 'Adrenaline-type chemical.' },
+    { term: 'Cardiogenic shock', keys: ['cardiogenic shock'],
+      def: 'Heart too weak to pump blood.' },
+    { term: 'Beta-1', keys: ['beta-1'],
+      def: 'Switch that speeds the heart.' },
+    { term: 'Myocardial infarction', keys: ['myocardial infarction'],
+      def: 'Heart attack, blocked heart vessel.' },
+    { term: 'Patency', keys: ['patency'],
+      def: 'Tube open, blood flowing.' },
+    { term: 'Occluded', keys: ['occluded'],
+      def: 'Blocked shut.' },
+    { term: 'Nitrates', keys: ['nitrate'],
+      def: 'Drugs that open blood vessels.' },
+    { term: 'Preload', keys: ['preload'],
+      def: 'Blood filling the heart.' },
+    { term: 'Afterload', keys: ['afterload'],
+      def: 'Push the heart works against.' },
+    { term: 'Venodilation', keys: ['venodilation'],
+      def: 'Veins widening.' },
+    { term: 'Tremor', keys: ['tremor'],
+      def: 'Shaking you cannot control.' },
+    { term: 'Anti-asthmatic', keys: ['anti-asthmatic'],
+      def: 'Drug that eases asthma.' },
+    { term: 'Cough reflex', keys: ['cough reflex'],
+      def: 'Body\'s cough trigger.' },
+    { term: 'Productive cough', keys: ['productive cough'],
+      def: 'Cough that brings up mucus.' },
+    { term: 'Sputum', keys: ['sputum'],
+      def: 'Mucus coughed up.' },
+    { term: 'Mucolytic', keys: ['mucolytic'],
+      def: 'Drug that thins mucus.' },
+    { term: '1st-generation', keys: ['1st-generation'],
+      def: 'Old type, makes you sleepy.' },
+    { term: 'Decongestant', keys: ['decongestant'],
+      def: 'Drug that clears a blocked nose.' },
+    { term: 'Medulla', keys: ['medulla'],
+      def: 'Brain part that controls cough.' },
+    { term: 'Rebound congestion', keys: ['rebound'],
+      def: 'Nose blocks again, worse than before.' },
+    { term: 'Allergic rhinitis', keys: ['allergic rhinitis'],
+      def: 'Nose allergy, sneezing and blocked nose.' },
+    { term: 'Intranasal decongestant', keys: ['intranasal decongestant'],
+      def: 'Nose spray that opens the nose.' },
+    { term: 'Ear drops', keys: ['ear drops'],
+      def: 'Drops put into the ear.' },
+    { term: 'Vertigo', keys: ['vertigo'],
+      def: 'Feeling the room spins.' },
+    { term: 'Gynecomastia', keys: ['gynecomastia'],
+      def: 'Male breast grows big.' },
+    { term: 'H. pylori', keys: ['h. pylori'],
+      def: 'Germ that causes stomach ulcers.' },
+    { term: 'Eradication', keys: ['eradication'],
+      def: 'Killing it off completely.' },
+    { term: 'Liver disease', keys: ['liver disease'],
+      def: 'Liver not working well.' },
+    { term: 'Cytoprotective', keys: ['cytoprotective'],
+      def: 'Protects the stomach lining.' },
+    { term: 'Mucosa', keys: ['mucosa'],
+      def: 'Soft lining inside the stomach.' },
+    { term: 'H+/K+ ATPase', keys: ['h+/k+ atpase'],
+      def: 'Acid pump in the stomach.' },
+    { term: 'PPI', keys: ['ppi'],
+      def: 'Drug that stops stomach acid.' },
+    { term: 'H2 blocker', keys: ['h2 blocker'],
+      def: 'Drug that cuts stomach acid.' },
+    { term: 'HCl', keys: ['hcl'],
+      def: 'Stomach acid.' },
+    { term: 'Melena', keys: ['melena'],
+      def: 'Black tarry stool from gut bleeding.' },
+    { term: 'COX-II', keys: ['cox-ii'],
+      def: 'Enzyme that makes swelling and pain.' },
+    { term: 'Anti-inflammatory', keys: ['anti-inflammatory'],
+      def: 'Reduces swelling.' },
+    { term: 'DVT', keys: ['dvt'],
+      def: 'Clot in a deep leg vein.' },
+    { term: 'Endothelial injury', keys: ['endothelial injury'],
+      def: 'Inner blood vessel wall hurt.' },
+    { term: 'Stasis', keys: ['stasis'],
+      def: 'Blood standing still, not flowing.' },
+    { term: 'Virchow\'s triad', keys: ['virchow'],
+      def: 'Three causes of clots.' },
+    { term: 'Myopathy', keys: ['myopathy'],
+      def: 'Muscle pain and damage.' },
+    { term: 'Creatine kinase', keys: ['creatine kinase'],
+      def: 'Muscle damage marker in blood.' },
+    { term: 'Statin', keys: ['statin'],
+      def: 'Drug that lowers cholesterol.' },
+    { term: 'HMG-CoA reductase', keys: ['hmg-coa reductase'],
+      def: 'Enzyme that makes cholesterol.' },
+    { term: 'LDL', keys: ['ldl'],
+      def: 'Bad cholesterol.' },
+    { term: 'Endogenous', keys: ['endogenous'],
+      def: 'Made inside the body.' },
+    { term: 'Factor Xa', keys: ['factor xa'],
+      def: 'Clotting factor that makes clots.' },
+    { term: 'MAO inhibitor', keys: ['mao inhibitor'],
+      def: 'Drug that saves brain chemicals.' },
+    { term: 'Neurotransmitter', keys: ['neurotransmitter'],
+      def: 'Brain message chemical.' }
+  ];
+
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  /* Which glossary words appear in this card (max 4, in glossary order).
+     Every card shows at least 1 and at most 4 meanings — the first 4
+     matching words only, exactly as printed in the PDF. Two Chapter 1
+     cards carry their meaning pinned in the card data ("words"): Card 8
+     is Auto-induction and Card 17 is Half-life, the exact short meanings
+     the PDF prints for those cards, so they can never come up empty. */
+  function cardWords(c){
+    var text = (' ' + c.q + ' ' + c.answer + ' ' + c.cue + ' ').toLowerCase().replace(/-/g, ' ');
+    var found = [], i, j;
+    if(c.words){
+      for(i = 0; i < c.words.length; i++){
+        for(j = 0; j < WORDS.length; j++){
+          if(WORDS[j].term === c.words[i]){ found.push(WORDS[j]); break; }
+        }
+      }
+      return found.slice(0, 4);
+    }
+    for(i = 0; i < WORDS.length && found.length < 4; i++){
+      for(j = 0; j < WORDS[i].keys.length; j++){
+        var key = WORDS[i].keys[j].toLowerCase().replace(/-/g, ' ');
+        if(new RegExp('\\b' + escRe(key) + 's?\\b').test(text)){ found.push(WORDS[i]); break; }
+      }
+    }
+    return found.slice(0, 4);
+  }
+
+  var homeView = document.getElementById('homeView');
+  var player   = document.getElementById('player');
+  var stage    = document.getElementById('stage');
+  var cardWrap = document.getElementById('cardWrap');
+  var card     = document.getElementById('card');
+  var faceFront= document.getElementById('faceFront');
+  var faceBack = document.getElementById('faceBack');
+  var pChapter = document.getElementById('pChapter');
+  var pProgress= document.getElementById('pProgress');
+  var barWrap  = document.getElementById('barWrap');
+  var barFill  = document.getElementById('barFill');
+  var chList   = document.getElementById('chList');
+  var btnExit  = document.getElementById('btnExit');
+  var tutOverlay = document.getElementById('tutOverlay');
+  var btnGotIt = document.getElementById('btnGotIt');
+  var srStatus = document.getElementById('srStatus');
+
+  /* Run state: curCh = chapter index in CHAPTERS; deck = that chapter's
+     cards in book order, played one at a time. */
+  var curCh = 0, deck = [], pos = 0;
+  var revealed = false, done = false;
+  /* One-time tutorial: shown on Card 1 at the first open only. Once the
+     student taps Got it, it stays dismissed for the rest of the session
+     (exit, replay and re-entering the deck do not bring it back). */
+  var tutorialSeen = false, tutOpen = false;
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function announce(text){
+    srStatus.textContent = '';
+    setTimeout(function(){ srStatus.textContent = text; }, 40);
+  }
+
+  function render(dir){
+    revealed = false; done = false;
+    var c = deck[pos];
+    /* Always start both faces scrolled to the very top, so the question —
+       and on reveal the correct answer — is fully visible, never cut off. */
+    faceFront.scrollTop = 0;
+    faceBack.scrollTop = 0;
+    card.classList.remove('revealed');
+    card.setAttribute('aria-expanded', 'false');
+    faceFront.innerHTML =
+      '<p class="q-label">Question</p>' +
+      '<p class="q-text">' + esc(c.q) + '</p>' +
+      '<p class="tap-hint">Tap to reveal the answer</p>';
+    var ws = cardWords(c);
+    var wordsHtml = '';
+    if(ws.length){
+      wordsHtml = '<div class="words"><ul>' +
+        ws.map(function(w){ return '<li><b>' + esc(w.term) + ':</b> ' + esc(w.def) + '</li>'; }).join('') +
+        '</ul></div>';
+    }
+    faceBack.innerHTML =
+      '<p class="q-label">Answer</p>' +
+      '<p class="ans-text">' + esc(c.answer) + '</p>' +
+      '<div class="cue"><span class="t-label">Memory Cue</span><p>' + esc(c.cue) + '</p></div>' +
+      wordsHtml;
+    var label = 'Card ' + (pos + 1) + ' of ' + deck.length;
+    pChapter.textContent = 'Chapter ' + CHAPTERS[curCh].n;
+    pProgress.textContent = label;
+    barWrap.setAttribute('aria-valuemax', String(deck.length));
+    barWrap.setAttribute('aria-valuenow', String(pos + 1));
+    barFill.style.width = ((pos + 1) / deck.length * 100) + '%';
+    announce('Chapter ' + CHAPTERS[curCh].n + '. ' + label + '. Question: ' + c.q);
+    cardWrap.classList.remove('from-right','from-left');
+    if(dir){ void cardWrap.offsetWidth; cardWrap.classList.add(dir === 'prev' ? 'from-left' : 'from-right'); }
+  }
+
+  function renderDone(){
+    done = true; revealed = false;
+    card.classList.remove('revealed');
+    card.setAttribute('aria-expanded', 'false');
+    var n = deck.length;
+    faceFront.innerHTML =
+      '<div class="done-wrap">' +
+      '<p class="big">All ' + n + ' cards done</p>' +
+      '<p class="small">You have finished Chapter ' + CHAPTERS[curCh].n + ' — ' + esc(CHAPTERS[curCh].title) + '.</p>' +
+      '<div class="done-btns">' +
+      '<button class="restart-btn" id="btnRestart">Replay all ' + n + ' cards</button>' +
+      '<button class="restart-btn" id="btnToList">Choose another chapter</button>' +
+      '</div>' +
+      '</div>';
+    faceBack.innerHTML = '';
+    pProgress.textContent = 'Finished';
+    barWrap.setAttribute('aria-valuemax', String(n));
+    barWrap.setAttribute('aria-valuenow', String(n));
+    barFill.style.width = '100%';
+    announce('Finished. All ' + n + ' cards of Chapter ' + CHAPTERS[curCh].n + ' done.');
+    var rb = document.getElementById('btnRestart');
+    if(rb){
+      rb.addEventListener('click', function(e){ e.stopPropagation(); startRun(); });
+      rb.focus();
+    }
+    var lb = document.getElementById('btnToList');
+    if(lb){
+      lb.addEventListener('click', function(e){ e.stopPropagation(); closePlayer(); });
+    }
+  }
+
+  function startRun(){
+    deck = CHAPTERS[curCh].cards;
+    pos = 0;
+    render('next');
+  }
+
+  function reveal(){
+    if(revealed || done) return;
+    revealed = true;
+    faceBack.scrollTop = 0;
+    card.classList.add('revealed');
+    card.setAttribute('aria-expanded', 'true');
+    var c = deck[pos];
+    var ws = cardWords(c);
+    var extra = ws.length ? ' Word meanings: ' + ws.map(function(w){ return w.term + ': ' + w.def; }).join(' ') : '';
+    announce('Answer: ' + c.answer + '. Memory cue: ' + c.cue + extra);
+  }
+
+  function hideAnswer(){
+    if(!revealed || done) return;
+    revealed = false;
+    card.classList.remove('revealed');
+    card.setAttribute('aria-expanded', 'false');
+    announce('Question: ' + deck[pos].q);
+  }
+
+  function goNext(){
+    if(done) return;
+    if(pos < deck.length - 1){ pos++; render('next'); }
+    else { renderDone(); }
+  }
+  function goPrev(){
+    if(done){ pos = deck.length - 1; render('prev'); return; }
+    if(pos > 0){ pos--; render('prev'); }
+  }
+
+  /* --- One-time tutorial popup --- */
+  function showTutorial(){
+    tutOpen = true;
+    tutOverlay.hidden = false;
+    btnGotIt.focus();
+    announce('How these cards work. Tap the middle and the answer comes. Tap the right side for the next card. Tap the left side for the previous card. Tap the middle again to go back to the question. Press the Got it button to start.');
+  }
+  function dismissTutorial(){
+    if(!tutOpen) return;
+    tutOpen = false;
+    tutorialSeen = true;
+    tutOverlay.hidden = true;
+    card.focus();
+  }
+  btnGotIt.addEventListener('click', function(e){ e.stopPropagation(); dismissTutorial(); });
+
+  /* --- Chapter list (home) --- */
+  CHAPTERS.forEach(function(ch, i){
+    var b = document.createElement('button');
+    b.className = 'ch-row';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Chapter ' + ch.n + ': ' + ch.title + ', ' + ch.cards.length + ' cards');
+    b.innerHTML =
+      '<span class="num">Chapter ' + ch.n + '</span>' +
+      '<span class="ttl">' + esc(ch.title) + '</span>' +
+      '<span class="cnt">' + ch.cards.length + ' cards</span>';
+    b.addEventListener('click', function(){ openPlayer(i); });
+    chList.appendChild(b);
+  });
+
+  /* --- Open / close player --- */
+  function openPlayer(chIdx){
+    curCh = chIdx;
+    player.hidden = false;
+    homeView.style.display = 'none';
+    document.body.style.overflow = 'hidden';
+    startRun();
+    // The player is a fixed inset-0 overlay, so it already covers the whole
+    // screen. No Fullscreen API: it is blocked in the app iframe and was
+    // resizing the player on phones.
+    if(!tutorialSeen && pos === 0){ showTutorial(); }
+    else { card.focus(); }
+  }
+
+  function closePlayer(){
+    tutOpen = false;
+    tutOverlay.hidden = true;
+    player.hidden = true;
+    homeView.style.display = '';
+    document.body.style.overflow = '';
+    var rows = chList.querySelectorAll('.ch-row');
+    if(rows[curCh]){ rows[curCh].focus(); }
+  }
+
+  btnExit.addEventListener('click', function(e){ e.stopPropagation(); closePlayer(); });
+
+  /* --- Three tap zones across the stage: left third = Previous,
+         middle third = toggle Question <-> Answer, right third = Next.
+         Unchanged navigation: no Previous / Reveal / Next buttons. --- */
+  stage.addEventListener('click', function(e){
+    if(tutOpen) return;
+    if(e.target.closest('.p-top')) return;
+    if(e.target.closest('button')) return;
+    if(done) return;
+    var r = stage.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    if(x < 1/3){ goPrev(); }
+    else if(x > 2/3){ goNext(); }
+    else if(revealed){ hideAnswer(); } else { reveal(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(player.hidden) return;
+    if(tutOpen){
+      if(e.key === 'Escape'){ dismissTutorial(); }
+      return;
+    }
+    if(e.key === 'Escape'){ closePlayer(); }
+    else if(e.key === 'ArrowRight'){ goNext(); }
+    else if(e.key === 'ArrowLeft'){ goPrev(); }
+    else if(e.key === ' ' || e.key === 'Enter'){
+      /* Let real buttons keep their own Space / Enter behaviour */
+      if(e.target && e.target.tagName === 'BUTTON') return;
+      e.preventDefault();
+      if(!done){ if(revealed){ hideAnswer(); } else { reveal(); } }
+    }
+  });
+})();
+</script>
+</body>
+</html>
