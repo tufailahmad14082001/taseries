@@ -1689,9 +1689,18 @@
       <div class="detail-line"><span class="d-label">Semester</span><span class="d-value" id="detail-semester">Semester 8</span></div>
       <div class="detail-line"><span class="d-label">Type</span><span class="d-value" id="detail-type">Book &middot; PDF</span></div>
       <div class="detail-line"><span class="d-label">Size</span><span class="d-value" id="detail-size">19 MB</span></div>
-      <div class="btn-row">
-        <a class="btn" id="detail-view" href="https://drive.google.com/file/d/1QfO0uo-Y9flad8iBgj3HsS6Szg2OoNvo/view?usp=drivesdk" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 32C14 17 23 12 32 12s18 5 26 20c-8 15-17 20-26 20S14 47 6 32Z" class="ia"/><circle cx="32" cy="32" r="8" class="ib"/></svg><span>View</span></a>
-        <a class="btn ghost" id="detail-download" href="https://drive.google.com/uc?export=download&amp;id=1QfO0uo-Y9flad8iBgj3HsS6Szg2OoNvo" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 9v29" class="ia"/><path d="M18.5 25.5L32 39l13.5-13.5" class="ia"/><path d="M13 53h38" class="ib"/></svg><span>Download</span></a>
+      <div id="detail-viewer">
+        <p class="page-line">Read it here on the website. Download it from the button above the file if you like it.</p>
+        <p class="page-line">&darr; Scroll down to view</p>
+        <div class="viewer-bar">
+          <span class="vname" id="detail-viewer-name">File</span>
+          <button type="button" id="detail-viewer-full" aria-label="Fullscreen">Fullscreen</button>
+          <a class="vdl" id="detail-viewer-download" href="#" target="_blank" rel="noopener">Download</a>
+        </div>
+        <iframe class="viewer-frame" id="detail-viewer-frame" title="File preview" allowfullscreen loading="lazy" src="https://drive.google.com/file/d/1QfO0uo-Y9flad8iBgj3HsS6Szg2OoNvo/preview"></iframe>
+        <div class="viewer-note" id="detail-viewer-no" hidden>This file cannot be previewed here. Tap Open directly to view it.</div>
+        <div class="btn-row"><a class="btn ghost" id="detail-viewer-open" href="#" target="_blank" rel="noopener">Open directly</a>
+        <button class="btn ghost" type="button" id="detail-viewer-share">Share</button></div>
       </div>
     </div>
   </div>
@@ -1999,16 +2008,7 @@ function book3(t){
     document.getElementById('detail-semester').textContent=f.semester;
     document.getElementById('detail-type').textContent=f.type+' \u00b7 '+(f.format||'PDF');
     document.getElementById('detail-size').textContent=f.size;
-    var view=document.getElementById('detail-view');
-    var down=document.getElementById('detail-download');
-    if(f.driveId){
-      view.href='https://drive.google.com/file/d/'+f.driveId+'/view?usp=drivesdk';
-      down.href='https://drive.google.com/uc?export=download&id='+f.driveId;
-      view.removeAttribute('aria-disabled');down.removeAttribute('aria-disabled');
-    }else{
-      view.href='#';down.href='#';
-      view.setAttribute('aria-disabled','true');down.setAttribute('aria-disabled','true');
-    }
+    if(window.setDetailViewer)window.setDetailViewer(f);
     go('resource');
   }
 
@@ -4322,15 +4322,35 @@ function book3(t){
     else if(navigator.clipboard)navigator.clipboard.writeText(viewerUrl).then(function(){show('Link copied.')});
     else show(viewerUrl);
   });
-  /* Resource View opens inside website viewer, Download marks downloaded */
-  var detailView=document.getElementById('detail-view');
-  detailView.removeAttribute('target');
-  detailView.addEventListener('click',function(e){
-    e.preventDefault();
-    openViewer(detailView.href,document.getElementById('detail-title').textContent);
+  /* Resource viewer open directly below details, no View/Download buttons */
+  var detailViewerUrl='',detailViewerName='';
+  window.setDetailViewer=function(f){
+    var frame=document.getElementById('detail-viewer-frame');
+    var no=document.getElementById('detail-viewer-no');
+    detailViewerName=f.title||'File';
+    document.getElementById('detail-viewer-name').textContent=detailViewerName;
+    if(f.driveId){
+      detailViewerUrl='https://drive.google.com/file/d/'+f.driveId+'/view?usp=drivesdk';
+      frame.hidden=false;no.hidden=true;
+      frame.src='https://drive.google.com/file/d/'+f.driveId+'/preview';
+      document.getElementById('detail-viewer-download').href='https://drive.google.com/uc?export=download&id='+f.driveId;
+      document.getElementById('detail-viewer-open').href=detailViewerUrl;
+    }else{
+      detailViewerUrl='';frame.hidden=true;frame.removeAttribute('src');no.hidden=false;
+      document.getElementById('detail-viewer-download').href='#';
+      document.getElementById('detail-viewer-open').href='#';
+    }
+  };
+  document.getElementById('detail-viewer-full').addEventListener('click',function(){
+    var f=document.getElementById('detail-viewer-frame');
+    if(f.requestFullscreen)f.requestFullscreen();
   });
-  document.getElementById('detail-download').addEventListener('click',function(){
-    markDownloaded(detailView.href);
+  document.getElementById('detail-viewer-download').addEventListener('click',function(){markDownloaded(detailViewerUrl)});
+  document.getElementById('detail-viewer-share').addEventListener('click',function(){
+    var data={title:detailViewerName,text:detailViewerName+' \u2014 TA SERIES',url:detailViewerUrl};
+    if(navigator.share)navigator.share(data).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(detailViewerUrl).then(function(){show('Link copied.')});
+    else show(detailViewerUrl);
   });
   /* Transcript form / fee slip also open in viewer */
   document.querySelectorAll('#view-transcript a.btn').forEach(function(a){
