@@ -712,6 +712,322 @@
   html.in-app header,html.in-app footer{display:none}
   .test-tools{display:flex;gap:8px;align-items:center}
   .test-tools button{min-height:40px;border:1.5px solid var(--line);background:var(--white);border-radius:11px;padding:0 11px;font:inherit;font-weight:700;color:var(--deep)}
+
+  /* What's New swipe cards in the ticker's place on Home: every
+     item is one thin line on an equal-size card exactly as wide
+     as the visible screen area between the page gutters — no
+     peeking next card, nothing cut off, nothing wrapping. The
+     first two lines are the counter, split in two: visitors
+     with study files, then results with practice MCQs, then
+     the eight What's New lines. One shared font size
+     for every line, fitted by script to the longest line so it
+     always fits the screen width exactly. Quiet warm ivory,
+     ink text, deep emerald only on the counter numbers. */
+  .news-cards{margin:12px var(--gutter) 0}
+  /* No filling line under the cards: the track's own scrollbar
+     stays hidden on every phone browser, so nothing gold or grey
+     ever shows below the card while it auto-swipes. */
+  .news-track{display:flex;gap:8px;overflow-x:auto;min-width:0;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+    -ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    padding:2px 0 4px}
+  .news-track::-webkit-scrollbar{display:none;width:0;height:0}
+  .news-track:focus-visible{outline:3px solid var(--deep);
+    outline-offset:2px;border-radius:10px}
+  .news-card{flex:0 0 100%;width:100%;max-width:100%;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;background:var(--white);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;
+    padding:8px 12px;min-height:40px;display:flex;
+    align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(11,61,46,.05)}
+  .news-card p{margin:0;min-width:0;white-space:nowrap;
+    font-size:var(--news-fs,min(14px,2.85vw));font-weight:600;
+    line-height:1.25;letter-spacing:-.01em;color:var(--ink);
+    text-align:center}
+  .news-card.counter p{font-weight:500;color:var(--muted)}
+  .news-card .num{font-weight:700;color:var(--deep)}
+  .news-card .sep{color:var(--gold);font-weight:700}
+
+  /* Empty folder: the plain empty state is replaced by one
+     curiosity question. The gold question mark and the
+     unanswered question itself are
+     the whole screen — tapping the button is the only way to get
+     the answer, on the Behind Every Resource page. No fake
+     urgency, no countdown, nothing shaking; the ring around the
+     question mark breathes gently and stops with reduced motion. */
+  .why-empty{position:relative;overflow:hidden;background:var(--white);
+    border:1.5px solid #e3d8bd;border-radius:18px;box-shadow:var(--shadow);
+    padding:28px 18px 22px;text-align:center}
+  .why-empty::before{content:"";position:absolute;top:0;left:0;right:0;
+    height:3px;background:linear-gradient(to right,var(--deep),var(--gold))}
+  .why-q{position:relative;width:58px;height:58px;margin:2px auto 15px;
+    border-radius:50%;background:var(--deep);color:var(--gold);
+    font-family:"Clash Display",sans-serif;font-size:32px;font-weight:600;
+    line-height:1;display:grid;place-items:center;
+    box-shadow:0 0 0 6px rgba(198,161,91,.18),0 10px 22px rgba(11,61,46,.25)}
+  .why-q::after{content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:1.5px solid rgba(198,161,91,.75);
+    animation:whyRing 2.6s ease-out infinite}
+  @keyframes whyRing{0%{transform:scale(.94);opacity:.75}
+    70%{transform:scale(1.16);opacity:0}100%{transform:scale(1.16);opacity:0}}
+  .why-btn{position:relative;overflow:hidden;isolation:isolate;
+    width:100%;max-width:460px;min-height:58px;margin:18px auto 0;
+    padding:13px 18px;border:1.5px solid var(--deep);
+    border-bottom:3px solid var(--gold);border-radius:13px;
+    background:var(--deep);color:#faf7f0;
+    font-family:"Clash Display",sans-serif;font-size:17px;font-weight:600;
+    line-height:1.3;display:flex;align-items:center;justify-content:center;
+    gap:10px;text-align:center;
+    box-shadow:0 12px 26px rgba(11,61,46,.28);
+    transition:color .3s ease}
+  .why-btn::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--gold);transform:scaleX(0);transform-origin:left;
+    transition:transform .35s ease}
+  .why-btn:hover,.why-btn:active{color:var(--deep)}
+  .why-btn:hover::before,.why-btn:active::before{transform:scaleX(1)}
+  .why-btn:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+  .why-btn .why-qmark{color:var(--gold);transition:color .3s ease}
+  .why-btn:hover .why-qmark,.why-btn:active .why-qmark{color:var(--deep)}
+  .why-btn svg{flex:none;width:20px;height:20px;display:block}
+  /* Same button at the top of every International exam folder,
+     full width where the green One answer box was */
+  .why-btn.intl-why{max-width:none;margin-top:2px}
+
+  /* Behind Every Resource, inside this sample: the website theme
+     and type sizes, 10 stages and 1 person as one quiet strip with
+     no empty space under it, the gold line filling as the stages
+     are read, and the Tufail Ahmad hook only after the last
+     stage, where the name is revealed at the end. */
+  .behind-head h1 .hl{color:var(--deep);
+    background:linear-gradient(transparent 62%,rgba(198,161,91,.34) 62%)}
+  .gold-rule{width:48px;height:3px;border-radius:3px;border:0;
+    background:linear-gradient(to right,var(--deep),var(--gold));
+    margin:14px 0}
+  .behind-lead{margin:0;font-size:16.5px;line-height:1.6;
+    color:var(--muted);max-width:560px}
+  .behind-meta{display:grid;grid-template-columns:auto auto minmax(0,1fr);
+    align-items:center;gap:16px;margin-top:18px;padding:16px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .meta-stat{display:flex;flex-direction:column;gap:3px}
+  .meta-stat strong{font-family:"Clash Display",sans-serif;font-size:26px;
+    font-weight:600;line-height:1;color:var(--deep);
+    font-variant-numeric:tabular-nums}
+  .meta-stat strong::after{content:"";display:block;width:18px;height:2px;
+    border-radius:2px;background:var(--gold);margin-top:6px}
+  .meta-stat span{font-size:13px;line-height:1.35;color:var(--muted)}
+  .meta-stat + .meta-stat,.meta-phrase{border-left:1px solid var(--line);
+    padding-left:16px}
+  .meta-phrase{font-size:14.5px;line-height:1.45;color:var(--muted);
+    min-width:0}
+  .meta-phrase strong{color:var(--deep);font-weight:700}
+  .behind-journey{margin-top:28px}
+  .behind-journey h2{margin:0;font-family:"Clash Display",sans-serif;
+    font-weight:600;font-size:clamp(17px,5vw,24px);line-height:1.2;
+    letter-spacing:-.01em;color:var(--ink)}
+  .timeline{position:relative;margin-top:8px}
+  .tl-track,.tl-progress{position:absolute;top:50px;bottom:50px;left:27px;
+    width:2px;margin-left:-1px}
+  .tl-track{background:var(--line)}
+  .tl-progress{background:linear-gradient(to bottom,var(--deep),var(--gold));
+    transform-origin:top;transform:scaleY(0);will-change:transform}
+  .tl-dot{position:absolute;left:27px;top:50px;width:11px;height:11px;
+    margin:-5px 0 0 -5px;border-radius:50%;background:var(--deep);
+    border:2px solid var(--bg);box-shadow:0 0 0 1px var(--gold);
+    opacity:0;will-change:transform}
+  .stage{position:relative;display:grid;
+    grid-template-columns:56px minmax(0,1fr);gap:14px;padding:22px 0}
+  .stage + .stage{border-top:1px solid var(--line)}
+  .stage-num{width:56px;height:56px;border-radius:50%;display:grid;
+    place-items:center;background:var(--white);
+    border:1.5px solid rgba(11,61,46,.28);color:var(--deep);
+    font-family:"Clash Display",sans-serif;font-size:16.5px;font-weight:600;
+    font-variant-numeric:tabular-nums;position:relative;z-index:1;
+    transition:background-color .55s ease,color .55s ease,
+      border-color .55s ease,transform .55s ease,box-shadow .55s ease}
+  .stage.done .stage-num{background:var(--soft);border-color:var(--primary)}
+  .stage.active .stage-num{background:var(--deep);border-color:var(--gold);
+    color:var(--gold);transform:scale(1.08);
+    box-shadow:0 0 0 6px rgba(20,83,45,.16)}
+  .stage-body{padding-top:2px;min-width:0}
+  .stage-kicker{margin:0 0 4px;font-size:12.5px;font-weight:500;
+    line-height:1.35;color:var(--primary)}
+  .stage-title{margin:0;font-family:"Clash Display",sans-serif;
+    font-size:17px;font-weight:600;line-height:1.25;color:var(--ink)}
+  .stage-detail{margin:5px 0 0;font-size:14.5px;line-height:1.5;
+    color:var(--muted)}
+  body.behind-anim .stage-body,body.behind-anim .behind-reveal{
+    opacity:.32;transform:translateY(16px);
+    transition:opacity .8s ease,transform .8s ease}
+  body.behind-anim .stage.in .stage-body,
+  body.behind-anim .behind-reveal.in{opacity:1;transform:translateY(0)}
+  .closing{margin:10px calc(var(--gutter) * -1) 0;background:var(--deep);
+    border-top:3px solid var(--gold);padding:28px var(--gutter) 26px;
+    color:#faf7f0}
+  .closing .gold-rule{margin:0 0 20px;background:var(--gold)}
+  .closing-statement{margin:0;font-family:"Clash Display",sans-serif;
+    font-weight:600;font-size:clamp(19px,5vw,24px);line-height:1.4}
+  .closing-statement .gold{color:var(--gold)}
+  .closing .name{margin:30px 0 0;font-family:"Clash Display",sans-serif;
+    font-weight:600;font-size:clamp(22px,5.6vw,26px);line-height:1.22}
+  .name-role{margin:5px 0 0;font-size:13.5px;font-weight:700;
+    line-height:1.4;color:var(--gold)}
+  .meet-sub{margin:10px 0 0;font-size:14.5px;line-height:1.5;
+    color:rgba(250,247,240,.88)}
+  .portfolio-btn{position:relative;overflow:hidden;isolation:isolate;
+    width:100%;min-height:62px;margin-top:20px;padding:12px 12px 12px 18px;
+    border:1px solid rgba(236,215,160,.75);border-radius:14px;
+    background:linear-gradient(135deg,#dcbd7d,var(--gold) 55%,#b8924e);
+    color:var(--deep);box-shadow:0 12px 26px rgba(0,0,0,.30),
+      inset 0 1px 0 rgba(255,255,255,.45);
+    font-family:"Clash Display",sans-serif;font-size:16.5px;font-weight:600;
+    line-height:1.3;display:flex;align-items:center;justify-content:space-between;
+    gap:12px;text-align:left;transition:color .3s ease}
+  .portfolio-btn::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:#faf7f0;transform:scaleX(0);transform-origin:left;
+    transition:transform .35s ease}
+  .portfolio-btn:hover::before,.portfolio-btn:active::before{transform:scaleX(1)}
+  .portfolio-btn:focus-visible{outline:3px solid #faf7f0;outline-offset:2px}
+  .portfolio-arrow{flex:none;width:36px;height:36px;border-radius:50%;
+    background:var(--deep);color:var(--gold);display:grid;place-items:center;
+    transition:transform .25s ease}
+  .portfolio-btn:hover .portfolio-arrow,
+  .portfolio-btn:active .portfolio-arrow{transform:translateX(3px)}
+  .portfolio-btn svg{width:18px;height:18px;display:block}
+  .closing-final{margin:24px 0 0;padding-top:20px;
+    border-top:1px solid rgba(250,247,240,.22);font-size:15px;
+    line-height:1.55;color:rgba(250,247,240,.85)}
+  .closing-brand{margin:20px 0 0;font-size:12.5px;line-height:1.4;
+    font-weight:500;color:rgba(250,247,240,.72)}
+  .closing-brand span{color:var(--gold);font-weight:700;letter-spacing:.6px}
+
+  /* Tufail Ahmad portfolio, inside this sample: minimalist, no
+     white box around the name or the vision, the same Clash
+     Display + Satoshi as the rest of the website, and the connect
+     links as one clean list with no boxes. */
+  .portfolio h1{margin:0;font-family:"Clash Display",sans-serif;
+    font-weight:600;font-size:clamp(28px,7vw,36px);line-height:1.12;
+    letter-spacing:-.01em;color:var(--ink)}
+  .portfolio .role{margin:6px 0 0;font-size:15.5px;font-weight:700;
+    line-height:1.4;color:#85652e}
+  .facts{display:grid;gap:12px;margin-top:2px}
+  .fact{display:flex;gap:11px;align-items:flex-start}
+  .fact svg{flex:none;width:20px;height:20px;margin-top:2px;color:#a97e3c}
+  .fact .label{display:block;font-size:12.5px;line-height:1.35;
+    color:var(--muted)}
+  .fact .value{display:block;font-size:15.5px;font-weight:500;
+    line-height:1.4;color:var(--ink)}
+  .pf-section{margin-top:28px}
+  .pf-section h2{margin:0;font-family:"Clash Display",sans-serif;
+    font-weight:600;font-size:20px;line-height:1.2;color:var(--deep);
+    display:flex;align-items:center;gap:12px}
+  .pf-section h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .pf-section p{margin:9px 0 0;font-size:15.5px;line-height:1.65;
+    color:#3d4d44;max-width:60ch}
+  .connect-links{margin-top:8px;border-top:1px solid var(--line)}
+  .connect-link{position:relative;overflow:hidden;isolation:isolate;
+    display:flex;align-items:center;gap:14px;min-height:62px;
+    padding:13px 6px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink)}
+  .connect-link::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--soft);transform:scaleX(0);transform-origin:left;
+    transition:transform .28s ease}
+  .connect-link:hover::before,.connect-link:active::before{transform:scaleX(1)}
+  .connect-link:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+  .connect-icon{flex:none;width:24px;display:grid;place-items:center;
+    color:var(--deep)}
+  .connect-icon svg{width:21px;height:21px;display:block}
+  .connect-text{flex:1;min-width:0}
+  .connect-name{display:block;font-size:16px;font-weight:700;line-height:1.3;
+    color:var(--deep)}
+  .connect-sub{display:block;font-size:14px;line-height:1.4;
+    color:var(--muted);overflow-wrap:anywhere}
+  .connect-arrow{flex:none;width:19px;height:19px;display:block;color:#a97e3c;
+    transition:transform .2s ease}
+  .connect-link:hover .connect-arrow,
+  .connect-link:active .connect-arrow{transform:translateX(3px)}
+  @media (max-width:380px){
+    .why-btn{font-size:16px}
+    .behind-meta{gap:12px}
+    .meta-stat + .meta-stat,.meta-phrase{padding-left:12px}
+    .meta-stat strong{font-size:23px}
+    .meta-phrase{font-size:13.5px}
+    .stage{gap:12px}
+    .stage-title{font-size:16px}
+    .stage-detail{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .why-q::after{animation:none}
+    .news-track{scroll-behavior:auto}
+    .why-btn::before,.portfolio-btn::before,
+    .connect-link::before{transition:none}
+    .stage-num,.connect-arrow,.portfolio-arrow{transition:none}
+  }
+
+  /* Live search on the Study Materials and Examination Results pages:
+     matches replace the folder rows below the search bar, and clearing
+     the search brings the folders back. */
+  .list[hidden]{display:none}
+  .search-count{margin:0 0 10px;font-size:13.5px;font-weight:500;line-height:1.4;color:var(--deep)}
+  .search-count:empty{display:none}
+  /* Examination Results details: one small compact box, three short
+     lines only, reduced padding and spacing */
+  .results-intro{margin:0 0 12px;padding:10px 13px 11px;background:var(--white);
+    border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .results-intro ul{margin:0;padding:0;list-style:none}
+  .results-intro li{position:relative;padding-left:15px;font-size:13.5px;font-weight:400;
+    line-height:1.45;color:var(--muted)}
+  .results-intro li + li{margin-top:4px}
+  .results-intro li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;
+    border-radius:2px;background:var(--gold)}
+  .results-intro b{font-weight:700;color:var(--deep)}
+  .results-intro[hidden]{display:none}
+  /* Inside every exam folder: the Why Is This Resource
+     Unavailable? button comes first, then the same questions
+     in the same order in every folder. The questions are plain
+     numbered rows — answers are not added yet. */
+  .intl-arrow{flex:none;width:18px;height:28px;display:flex;
+    align-items:center;justify-content:center}
+  .intl-arrow svg{width:18px;height:18px;display:block}
+  .intl-q-head{margin:22px 0 10px}
+  .intl-q-head h2{margin:0;font-family:"Clash Display",sans-serif;
+    font-weight:600;font-size:18px;line-height:1.25;color:var(--ink)}
+  .row.intl-q{height:auto;min-height:0;align-items:flex-start;
+    padding:13px;cursor:default}
+  .row.intl-q:active{background:var(--white);border-color:var(--line);
+    transform:none}
+  .intl-q-num{flex:none;min-width:27px;padding-top:1px;
+    font-family:"Clash Display",sans-serif;font-weight:600;
+    font-size:17px;line-height:1.3;color:var(--deep);
+    font-variant-numeric:tabular-nums}
+  .intl-q-num::after{content:"";display:block;width:18px;height:3px;
+    margin-top:4px;border-radius:3px;background:var(--gold)}
+  .intl-q-text{flex:1;min-width:0;font-size:15.5px;font-weight:500;
+    line-height:1.45;color:var(--ink);overflow-wrap:normal;
+    word-break:normal}
+  .intl-general{margin-top:10px}  /* Calculating: one loading bar fills smoothly over exactly
+     2 seconds, then the result replaces it. */
+  .calc-loading-bar{display:block;margin:12px auto 2px;max-width:320px;
+    height:6px;border-radius:3px;background:rgba(11,61,46,.12);
+    overflow:hidden}
+  .calc-loading-fill{display:block;height:100%;width:0;border-radius:3px;
+    background:linear-gradient(to right,var(--deep),var(--gold));
+    animation:calc-loading-fill 2s linear forwards}
+  @keyframes calc-loading-fill{from{width:0}to{width:100%}}
+  /* Final sample Back position / clearance */
+  body.has-back .page{padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer{padding-bottom:88px}
+  body.has-back footer{padding-bottom:calc(88px + 80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .back-fab{bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  @media (max-width:700px){
+    html:has(body.has-back:not(.test-open)){overflow:hidden;background:var(--bg)}
+    body.has-back:not(.test-open){height:100dvh;background:var(--bg)}
+    body.has-back:not(.test-open) .shell{height:calc(100dvh - 84px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:0;overflow-y:auto;overscroll-behavior:contain}
+    body.has-back:not(.test-open) .page{padding-bottom:6px}
+    body.has-back:not(.test-open) footer{padding-bottom:88px}
+    .back-fab.scroll-hidden{opacity:1;transform:none;pointer-events:auto}
+  }
 </style>
 </head>
 <body>
@@ -1202,9 +1518,21 @@
     </form>
 
     <div id="home-search-wrap" hidden><p class="search-count" id="home-search-count"></p><div class="list" id="home-search-results"></div></div>
-    <div class="counter" aria-label="TA SERIES counts">
-      <p><span class="counter-num">40,430</span> visitors <span class="counter-sep" aria-hidden="true">&middot;</span> <span class="counter-num">1,047</span> study files <span class="counter-sep" aria-hidden="true">&middot;</span> <span class="counter-num">171</span> results <span class="counter-sep" aria-hidden="true">&middot;</span> <span class="counter-num">6,735</span> practice MCQs</p>
+    <div class="news-cards" aria-label="What's new on TA SERIES">
+      <div class="news-track" id="news-track" tabindex="0" aria-label="What's new cards. Swipe for the next card.">
+        <article class="news-card counter"><p><span class="num">40,430</span> visitors <span class="sep">&middot;</span> <span class="num">1,047</span> study files</p></article>
+        <article class="news-card counter"><p><span class="num">171</span> results <span class="sep">&middot;</span> <span class="num">6,735</span> practice MCQs</p></article>
+        <article class="news-card"><p>New premium website design</p></article>
+        <article class="news-card"><p>Old &amp; New Curriculum, clearly separated</p></article>
+        <article class="news-card"><p>Slides, Slides Book, MCQs &amp; Short Notes in every subject</p></article>
+        <article class="news-card"><p>HEC &amp; KMU curriculum files added</p></article>
+        <article class="news-card"><p>Files open inside the website viewer</p></article>
+        <article class="news-card"><p>Examination Results arranged with search</p></article>
+        <article class="news-card"><p>GPA &amp; CGPA calculator with PDF report card</p></article>
+        <article class="news-card"><p>International Nursing Exams section added</p></article>
+      </div>
     </div>
+
 
     <section class="group" aria-label="Library">
       <div class="sec-head"><h2>Library</h2><p class="sec-line">Everything you need to study, in one place.</p></div>
@@ -1430,7 +1758,6 @@
         <div class="row sm is-soon" aria-disabled="true">
           <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-cards"/></svg></span>
           <span class="row-text"><span class="row-title">More subjects</span><span class="row-sub">New decks are being prepared</span></span>
-          <span class="soon">Coming<br>Soon</span>
         </div>
       </div>
     </div>
@@ -1451,39 +1778,23 @@
   <div class="view" id="view-international" hidden>
     <div class="page">
       <div class="page-head"><h1>International Nursing Exams</h1>
-        <p class="page-line">Country pathways for Pakistani BSN graduates.</p></div>
-      <div class="results-intro">
-        <ul>
-          <li><b>English tests</b> (IELTS, OET) prove your language — they are not a nursing licence.</li>
-          <li><b>Licensing authorities</b> (DHA, SCFHS, NHRA and others) approve you to practise in their country.</li>
-          <li><b>Exams</b> (Prometric, NCLEX, CBT, OSCE) are one step inside a country's pathway.</li>
-          <li>Your BSN degree and Pakistan Nursing &amp; Midwifery Council registration are verified in most pathways.</li>
-        </ul>
-      </div>
+        <p class="page-line">Choose your exam folder.</p></div>
       <div class="list" id="intl-list"></div>
-      <p class="intl-note">Requirements change from time to time. Always confirm the latest rules on the official authority website before you apply.</p>
     </div>
   </div>
 
-  <div class="view" id="view-intl-folder" hidden>
+  <!-- Inside one exam folder: the Why Is This Resource
+       Unavailable? button first, then the questions. No answer
+       is written here until Esum gives it. -->
+  <div class="view" id="view-intl-exam" hidden>
     <div class="page">
-      <div class="page-head"><h1 id="intl-folder-title">International English Tests</h1>
-        <p class="page-line">International Nursing Exams</p></div>
-      <div class="list" id="intl-folder-list"></div>
-      <p class="intl-note" id="intl-folder-note" hidden></p>
+      <div class="page-head"><h1 id="intl-exam-title">IELTS</h1>
+        <p class="page-line" id="intl-exam-line">International Nursing Exams</p></div>
+      <div id="intl-exam-body"></div>
     </div>
   </div>
 
-  <div class="view" id="view-intl-country" hidden>
-    <div class="page">
-      <div class="page-head"><h1 id="intl-country-title">United Arab Emirates</h1>
-        <p class="page-line">Gulf Countries</p></div>
-      <div class="list" id="intl-country-list"></div>
-    </div>
-  </div>
-
-  <!-- ============ EXAMINATION ============ -->
-  <div class="view" id="view-examination" hidden>
+  <!-- ============ EXAMINATION ============ -->  <div class="view" id="view-examination" hidden>
     <div class="page">
       <div class="page-head"><h1>Examination</h1>
         <p class="page-line">Your result and GPA, without the stress.</p></div>
@@ -1809,6 +2120,181 @@
       <p>New feedback appears here after review.</p></div>
     </div>
   </div>
+  <!-- ============ BEHIND EVERY RESOURCE ============ -->
+  <div class="view" id="view-behind" hidden>
+    <div class="page">
+      <div class="page-head behind-head"><h1>Behind Every <span class="hl">Resource</span></h1>
+        <hr class="gold-rule">
+        <p class="behind-lead">What reaches you as a finished resource goes through several stages behind the scenes.</p>
+        <div class="behind-meta">
+          <span class="meta-stat"><strong>10</strong><span>stages</span></span>
+          <span class="meta-stat"><strong>1</strong><span>person</span></span>
+          <span class="meta-phrase">First idea to <strong>final publication</strong></span>
+        </div>
+      </div>
+
+      <div class="behind-journey">
+        <h2>How a resource is made</h2>
+        <div class="timeline" id="behind-timeline">
+          <div class="tl-track" aria-hidden="true"></div>
+          <div class="tl-progress" id="behind-progress" aria-hidden="true"></div>
+          <div class="tl-dot" id="behind-dot" aria-hidden="true"></div>
+
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">01</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 1 of 10</p>
+            <h3 class="stage-title">Planning &amp; Research</h3>
+            <p class="stage-detail">Finding what students need most.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">02</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 2 of 10</p>
+            <h3 class="stage-title">Content Development</h3>
+            <p class="stage-detail">Preparing books, notes and questions.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">03</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 3 of 10</p>
+            <h3 class="stage-title">Data Collection</h3>
+            <p class="stage-detail">Gathering correct files and details.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">04</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 4 of 10</p>
+            <h3 class="stage-title">Content Organisation</h3>
+            <p class="stage-detail">Sorting by semester and subject.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">05</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 5 of 10</p>
+            <h3 class="stage-title">UI/UX Design</h3>
+            <p class="stage-detail">Making every page simple to use.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">06</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 6 of 10</p>
+            <h3 class="stage-title">Web Development</h3>
+            <p class="stage-detail">Building the website and its features.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">07</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 7 of 10</p>
+            <h3 class="stage-title">Testing &amp; Quality Assurance</h3>
+            <p class="stage-detail">Checking every button and file.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">08</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 8 of 10</p>
+            <h3 class="stage-title">Bug Fixing</h3>
+            <p class="stage-detail">Fixing problems before students face them.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">09</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 9 of 10</p>
+            <h3 class="stage-title">Maintenance &amp; Updates</h3>
+            <p class="stage-detail">Keeping resources fresh and correct.</p>
+          </div>
+        </section>
+        <section class="stage">
+          <div class="stage-num" aria-hidden="true">10</div>
+          <div class="stage-body">
+            <p class="stage-kicker">Stage 10 of 10</p>
+            <h3 class="stage-title">Deployment &amp; Publishing</h3>
+            <p class="stage-detail">Making it live for every student.</p>
+          </div>
+        </section>
+        </div>
+      </div>
+
+      <div class="closing">
+        <div class="behind-reveal">
+          <hr class="gold-rule">
+          <p class="closing-statement">From the first idea to the final publication, every stage is handled by <span class="gold">one person.</span></p>
+        </div>
+        <div class="behind-reveal">
+          <p class="name">Tufail Ahmad</p>
+          <p class="name-role">Founder &amp; Creator, TA SERIES</p>
+          <p class="meet-sub">Every resource here is planned, prepared and published by one person.</p>
+          <button class="portfolio-btn" type="button" data-go="portfolio"><span>Meet the Founder</span><span class="portfolio-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        </div>
+        <p class="closing-final behind-reveal">The work continues, even when you don&rsquo;t see it.</p>
+        <p class="closing-brand"><span>TA SERIES</span> &nbsp;&middot;&nbsp; BS NURSING RESOURCES</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TUFAIL AHMAD PORTFOLIO ============ -->
+  <div class="view" id="view-portfolio" hidden>
+    <div class="page portfolio">
+      <h1>Tufail Ahmad</h1>
+      <p class="role">Founder &amp; Creator of TA SERIES</p>
+      <hr class="gold-rule">
+      <div class="facts">
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><span class="label">Location</span><span class="value">Upper South Waziristan, Pakistan</span></span>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9.5V15"/></svg>
+          <span><span class="label">Education</span><span class="value">BS Nursing, 8th Semester</span></span>
+        </div>
+      </div>
+
+      <section class="pf-section">
+        <h2>My Journey</h2>
+        <p>Started in 2022, TA SERIES began with a simple goal: making nursing education more accessible to students who lacked adequate learning resources. What started as an individual initiative has grown into a digital educational platform supporting nursing students through their academic journey and beyond.</p>
+      </section>
+
+      <section class="pf-section">
+        <h2>What I Do</h2>
+        <p>I independently manage and develop TA SERIES, working across educational content, digital resources, website development, testing and platform maintenance.</p>
+      </section>
+
+      <section class="pf-section">
+        <h2>My Vision</h2>
+        <p>To use technology to make nursing education and professional development more accessible, practical and free, supporting nurses from the beginning of their education throughout their professional careers.</p>
+      </section>
+
+      <section class="pf-section">
+        <h2>Connect</h2>
+        <div class="connect-links">
+          <a class="connect-link" href="https://taseries.com/" target="_blank" rel="noopener">
+            <span class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+            <span class="connect-text"><span class="connect-name">Website</span><span class="connect-sub">taseries.com</span></span>
+            <svg class="connect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="connect-link" href="https://www.tiktok.com/@taseries_" target="_blank" rel="noopener">
+            <span class="connect-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-3.6V2h-3.4v13.1a2.9 2.9 0 1 1-2-2.7V8.9a6.3 6.3 0 1 0 5.4 6.2V8.7a8 8 0 0 0 4.6 1.4V6.7c-.4 0-.8-.1-1.1-.4z"/></svg></span>
+            <span class="connect-text"><span class="connect-name">TikTok</span><span class="connect-sub">@taseries_</span></span>
+            <svg class="connect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="connect-link" href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener">
+            <span class="connect-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.2.7l-.6.7c.7 1.3 1.7 2.3 3 3l.7-.6c.2-.2.5-.3.7-.2l1.9.8c.5.2.5.4.5.6v.6c0 .3 0 .6-.5.8-3.9 1.2-9.3-4.2-8.1-8.1z" fill="currentColor" stroke="none"/></svg></span>
+            <span class="connect-text"><span class="connect-name">WhatsApp Channel</span><span class="connect-sub">whatsapp.com/channel</span></span>
+            <svg class="connect-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
   </main>
 
   <footer>
@@ -2020,7 +2506,7 @@ function book3(t){
     'practice-subjects':'Practice Tests','practice-chapters':'Chapters',test:'Practice Test',flash:'Flash Cards',
     'flash-deck':'Flash Cards',entrance:'Nursing Entrance Tests',
     international:'International Nursing Exams',
-    'intl-folder':'International Nursing Exams','intl-country':'Gulf Countries',
+    'intl-exam':'International Nursing Exams',
     examination:'Examination',
     results:'Examination Results','results-step':'Results',gpa:'GPA & CGPA Calculator',
     'gpa-curriculum':'GPA Calculator','gpa-semesters':'GPA Calculator',
@@ -2028,7 +2514,7 @@ function book3(t){
     'cgpa-curriculum':'CGPA Calculator',
     cgpa:'CGPA Calculator',transcript:'Transcript',
     resource:'Resource Details',about:'About',terms:'Terms',privacy:'Privacy',
-    contact:'Contact',feedback:'Give Feedback',viewer:'View File',profile:'Your Profile',copyright:'Copyright'};
+    contact:'Contact',feedback:'Give Feedback',viewer:'View File',profile:'Your Profile',copyright:'Copyright',behind:'Behind Every Resource',portfolio:'Tufail Ahmad'};
   var stack=[{id:'home',label:'Home'}];
   var menu=document.getElementById('menu'),menuBtn=document.getElementById('menu-btn');
   var backFab=document.getElementById('back-fab'),backLabel=document.getElementById('back-label');
@@ -2175,7 +2661,7 @@ function book3(t){
   });
   /* ---------- Study Materials ---------- */
   var studySems=[
-    ['BSN 1st Semester',184],['BSN 2nd Semester',230],['BSN 3rd Semester',231],['BSN 4th Semester',76],['BSN 5th Semester',51],['BSN 6th Semester',125],['BSN 7th Semester',120],['BSN 8th Semester',28]];
+    ['BSN 1st Semester',184],['BSN 2nd Semester',230],['BSN 3rd Semester',231],['BSN 4th Semester',78],['BSN 5th Semester',51],['BSN 6th Semester',125],['BSN 7th Semester',120],['BSN 8th Semester',28]];
   document.getElementById('study-sem-list').innerHTML=studySems.map(function(s,i){
     return rowBtn('',semIcon(i+1),s[0],'<span class="count">'+s[1]+' files</span>',
       'data-study-sem="'+esc(s[0])+'"');
@@ -2303,7 +2789,7 @@ function book3(t){
       curriculumFolder+subjects.map(function(name){
       var n=studyFilesFor(name).length;
       return rowBtn('',book3(coverName(name)),name,
-        n?'<span class="count">'+n+' file'+(n===1?'':'s')+'</span>':'Coming Soon',
+        n?'<span class="count">'+n+' file'+(n===1?'':'s')+'</span>':'',
         'data-study-subject="'+esc(name)+'"','subject-row');
     }).join('');
   }
@@ -2438,12 +2924,48 @@ function book3(t){
           return studyTypeOf(f)===type}).length;
         return rowBtn('',curriculumIcon(type),type,
           count?'<span class="count">'+count+' file'+
-            (count===1?'':'s')+'</span>':'Coming Soon',
+            (count===1?'':'s')+'</span>':'',
           'data-study-type="'+esc(type)+'"','curriculum-row');
       }).join('');
     go('study-types',subject);
   }
 
+  /* Empty folder state: the unanswered question as the button,
+     with no extra line above it. Tapping it opens
+     Behind Every Resource; Back returns to this same folder. */
+  function whyBtnHTML(extraCls){
+    return '<button class="why-btn'+(extraCls?' '+extraCls:'')+
+      '" type="button" data-go="behind">'+
+      '<span>Why Is This Resource Unavailable'+
+      '<span class="why-qmark">?</span></span>'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+      'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" '+
+      'aria-hidden="true" focusable="false">'+
+      '<path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
+  }
+  function whyEmptyHTML(){
+    return '<div class="why-empty">'+
+      '<span class="why-q" aria-hidden="true">?</span>'+
+      whyBtnHTML()+'</div>';
+  }
+  var currentStudySubject='';
+  function openStudySubject(subject){
+    currentStudySubject=subject;
+    var files=studyFilesFor(subject);
+    document.getElementById('study-types-title').textContent=subject;
+    document.getElementById('study-types-line').textContent=
+      currentSem+' · '+currentCurriculum+' · Choose a folder.';
+    document.getElementById('study-type-list').innerHTML=
+      STUDY_TYPES.map(function(type){
+        var count=files.filter(function(f){
+          return studyTypeOf(f)===type}).length;
+        return rowBtn('',curriculumIcon(type),type,
+          count?'<span class="count">'+count+' file'+
+            (count===1?'':'s')+'</span>':'',
+          'data-study-type="'+esc(type)+'"','curriculum-row');
+      }).join('');
+    go('study-types',subject);
+  }
   /* Curriculum files (Drive links given by Esum, 22 Dec 2026):
      HEC Old in Old Curriculum, HEC New 2024 in New Curriculum,
      KMU Course Outline in both, Annexures in Old. Each file opens
@@ -2507,12 +3029,7 @@ function book3(t){
       files.slice(0,studyShown).map(fileRow).join('')+
       (files.length>studyShown?
         '<div class="btn-row"><button class="btn ghost" type="button" data-study-more="1">Show more files</button></div>':''):
-      '<div class="row sm is-soon" aria-disabled="true">'+
-        '<span class="icon">'+curriculumIcon(currentStudyType)+'</span>'+
-        '<span class="row-text"><span class="row-title">Coming Soon</span>'+
-        '<span class="row-sub">No '+esc(currentStudyType.toLowerCase())+
-        ' for this subject yet.</span></span>'+
-        '<span class="soon">Coming<br>Soon</span></div>';
+      whyEmptyHTML();
   }
   function openStudyType(type){
     currentStudyType=type;studyShown=30;
@@ -2842,92 +3359,138 @@ function book3(t){
     return '<div class="row sm uni-row is-soon" aria-disabled="true">'+
       '<span class="uni-tile">'+(u[2]?'<img src="'+TA_LOGOS[u[2]]+'" alt="'+esc(u[1])+' original logo" width="50" height="50">':esc(u[0]))+'</span>'+
       '<span class="row-text"><span class="row-title">'+esc(u[1])+'</span></span>'+
-      '<span class="soon">Coming<br>Soon</span></div>';
+      '</div>';
   }).join('');
 
   /* ---------- International Nursing Exams ----------
-     Final folder arrangement for Pakistani BSN graduates:
-     1 International English Tests (IELTS, OET inside);
-     2 Gulf Countries, with a country folder inside for United
-     Arab Emirates, Qatar, Saudi Arabia, Oman and Bahrain;
-     3 United Kingdom (CBT, OSCE); 4 USA, Canada & Australia
-     (NCLEX-RN, NCLEX-PN, CGFNS). The instruction is kept once
-     only, at the top of the main page — inside the folders there
-     is no repeated explanation, only the folder rows and the
-     Coming Soon rows. Official logo where a real one is safely
-     available (IELTS, OET, DHA, DOH, MOH, SCFHS, OMSB, NHRA,
-     NMC for CBT/OSCE, CGFNS). QCHP, NCLEX-RN and NCLEX-PN have
-     no standalone official logo safely available, so they use a
-     clean theme text monogram instead — no invented logo. No
-     counts, scores, fees or content are invented. */
-  var intlFolders=[
-    {name:'International English Tests',sub:'IELTS &middot; OET',
-     rows:[['IELTS','International English Language Testing System','ielts.png'],
-      ['OET','Occupational English Test for healthcare','oet.png']]},
-    {name:'Gulf Countries',
-     sub:'UAE &middot; Qatar &middot; Saudi Arabia &middot; Oman &middot; Bahrain',
-     countries:[
-      {name:'United Arab Emirates',sub:'DHA &middot; DOH (HAAD) &middot; MOH',
-       rows:[['DHA','Dubai Health Authority','dha.png'],
-        ['DOH (HAAD)','Department of Health, Abu Dhabi','doh.png'],
-        ['MOH','Ministry of Health &amp; Prevention &middot; Northern Emirates','moh.png']]},
-      {name:'Qatar',sub:'QCHP / Prometric',
-       rows:[['QCHP / Prometric','Qatar Council for Healthcare Practitioners',null,'QCHP']]},
-      {name:'Saudi Arabia',sub:'SCFHS / Prometric',
-       rows:[['SCFHS / Prometric','Saudi Commission for Health Specialties','scfhs.png']]},
-      {name:'Oman',sub:'OMSB / Prometric',
-       rows:[['OMSB / Prometric','Oman Medical Specialty Board','omsb.png']]},
-      {name:'Bahrain',sub:'NHRA',
-       rows:[['NHRA','National Health Regulatory Authority','nhra.png']]}]},
-    {name:'United Kingdom',sub:'CBT &middot; OSCE',
-     rows:[['CBT','NMC computer-based theory exam','nmc.png'],
-      ['OSCE','NMC practical exam','nmc.png']]},
-    {name:'USA, Canada & Australia',sub:'NCLEX-RN &middot; NCLEX-PN &middot; CGFNS',
-     note:'NCLEX-RN is used in the USA, Canada and Australia.',
-     rows:[['NCLEX-RN','Registered Nurse licensure exam',null,'RN'],
-      ['NCLEX-PN','Practical Nurse licensure exam',null,'PN'],
-      ['CGFNS','Credential evaluation','cgfns.png']]}];
+     Previous arrangement restored: all 14 tests in one place, in
+     the previous order, with the previous names — no country or
+     group folders, and no instruction block at the top. Every
+     test row opens that test's
+     own folder page with the questions inside. Official logo
+     where a real one is safely available; QCHP, NCLEX-RN and
+     NCLEX-PN use a clean theme text monogram instead — no
+     invented logo. */
+  var intlTests=[
+    ['NCLEX-RN','Registered Nurse &middot; USA, Canada, Australia',null,'RN'],
+    ['NCLEX-PN','Practical Nurse &middot; USA',null,'PN'],
+    ['OET','Occupational English Test','oet.png'],
+    ['IELTS','International English Language Testing System','ielts.png'],
+    ['CBT (UK)','NMC computer-based test','nmc.png'],
+    ['OSCE (UK)','NMC practical exam','nmc.png'],
+    ['DHA (Dubai)','Dubai Health Authority','dha.png'],
+    ['HAAD / DOH (Abu Dhabi)','Department of Health &ndash; Abu Dhabi','doh.png'],
+    ['MOH (UAE)','Ministry of Health &amp; Prevention','moh.png'],
+    ['QCHP / Prometric (Qatar)','Qatar Council for Healthcare Practitioners',null,'QCHP'],
+    ['SCFHS / Prometric (Saudi Arabia)','Saudi Commission for Health Specialties','scfhs.png'],
+    ['OMSB / Prometric (Oman)','Oman Medical Specialty Board','omsb.png'],
+    ['NHRA (Bahrain)','National Health Regulatory Authority','nhra.png'],
+    ['CGFNS','USA credential evaluation','cgfns.png']];
+  /* Every exam folder opens its own page. The arrangement, logos
+     above are kept — the row also
+     carries a small arrow, because tapping it opens the folder.
+     Inside, the Why Is This Resource Unavailable? button comes
+     first, in place of the old green One answer box, and opens
+     Behind Every Resource. Then the same ten questions in the
+     same order in every folder, in
+     clean simple English, with only the exam and place name
+     changed where it reads naturally. No answer, fee, score or
+     salary is written until Esum gives it. A General Questions
+     folder closes every exam page. */
+  var intlExamInfo={
+    'IELTS':{kind:'english',go:'go directly abroad',salary:'salary abroad'},
+    'OET':{kind:'english',go:'go directly abroad',salary:'salary abroad'},
+    'DHA (Dubai)':{go:'go directly to Dubai',salary:'salary in Dubai'},
+    'HAAD / DOH (Abu Dhabi)':{go:'go directly to Abu Dhabi',salary:'salary in Abu Dhabi'},
+    'MOH (UAE)':{go:'go directly to the UAE',salary:'salary in the UAE'},
+    'QCHP / Prometric (Qatar)':{go:'go directly to Qatar',salary:'salary in Qatar'},
+    'SCFHS / Prometric (Saudi Arabia)':{go:'go directly to Saudi Arabia',
+      salary:'salary in Saudi Arabia'},
+    'OMSB / Prometric (Oman)':{go:'go directly to Oman',salary:'salary in Oman'},
+    'NHRA (Bahrain)':{go:'go directly to Bahrain',salary:'salary in Bahrain'},
+    'CBT (UK)':{go:'go directly to the UK',salary:'salary in the UK'},
+    'OSCE (UK)':{go:'go directly to the UK',salary:'salary in the UK'},
+    'NCLEX-RN':{go:'go directly to the USA, Canada or Australia',
+      salary:'salary in the USA, Canada and Australia'},
+    'NCLEX-PN':{go:'go directly to the USA',salary:'salary in the USA'},
+    'CGFNS':{kind:'credential',
+      go:'go directly to the USA',salary:'salary in the USA'}};
+  function intlQuestions(name){
+    var info=intlExamInfo[name]||{};
+    var sequence=info.kind==='english'
+      ? 'What is the correct sequence \u2014 experience, registration, '+
+        name+', and the nursing exam?'
+      : 'What is the correct sequence \u2014 experience, registration, '+
+        'English, and '+name+'?';
+    var syllabus=info.kind==='credential'
+      ? 'What does '+name+' check? How can you prepare free, and what '+
+        'paid preparation is available?'
+      : 'What is the '+name+' syllabus? How can you prepare free, and '+
+        'what paid preparation is available?';
+    var after=info.kind==='credential'
+      ? 'After completing '+name+', can you '+info.go+', or is there '+
+        'more process?'
+      : 'After passing '+name+', can you '+info.go+', or is there '+
+        'more process?';
+    return [
+      'After BS Nursing, what is the first step for '+name+'?',
+      'Is internship mandatory for '+name+'? Where is it mandatory, '+
+        'and where is it not?',
+      'Can a fresh graduate apply for '+name+'? Where should a fresh '+
+        'graduate apply first?',
+      sequence,
+      'Where do you apply for '+name+', how is selection done, where '+
+        'is the interview, and what interview questions are asked?',
+      syllabus,
+      after,
+      'What are the '+name+' fees, total cost, visa fee, and documents '+
+        'needed?',
+      'How can you avoid agent fraud in the '+name+' pathway?',
+      'Myths vs facts about '+name+', '+info.salary+' (local currency '+
+        '+ PKR), and honest suggestions.'];
+  }
+  function intlExamRow(name){
+    var found=null;
+    intlTests.forEach(function(x){if(x[0]===name)found=x});
+    return found;
+  }
+  function openIntlExam(name){
+    var x=intlExamRow(name);if(!x)return;
+    document.getElementById('intl-exam-title').textContent=name;
+    document.getElementById('intl-exam-line').innerHTML=x[1];
+    var questions=intlQuestions(name).map(function(q,i){
+      return '<div class="row intl-q"><span class="intl-q-num">'+(i+1)+
+        '</span><span class="intl-q-text">'+esc(q)+'</span></div>';
+    }).join('');
+    document.getElementById('intl-exam-body').innerHTML=
+      whyBtnHTML('intl-why')+
+      '<div class="intl-q-head"><h2>Your questions</h2></div>'+
+      '<div class="list">'+questions+'</div>'+
+      '<div class="list intl-general"><div class="row sm intl-row is-soon" '+
+      'aria-disabled="true"><span class="icon">'+
+      curriculumIcon('General Questions')+'</span>'+
+      '<span class="row-text"><span class="row-title">General Questions</span>'+
+      '<span class="row-sub">For all international pathways</span></span>'+
+      '</div></div>';
+    go('intl-exam',name);
+  }
   function intlRow(x){
     var mark=x[2]
       ? '<img src="'+TA_LOGOS[x[2]]+'" alt="'+esc(x[0])+' official logo" width="64" height="50">'
       : '<span class="intl-mono'+(x[3].length>2?' long':'')+'" aria-hidden="true">'+esc(x[3])+'</span>';
-    return '<div class="row sm intl-row is-soon" aria-disabled="true">'+
+    return '<button class="row sm intl-row" type="button" '+
+      'data-intl-exam="'+esc(x[0])+'" '+
+      'aria-label="'+esc(x[0])+'. Open to see the questions">'+
       '<span class="intl-tile">'+mark+'</span>'+
       '<span class="row-text"><span class="row-title">'+esc(x[0])+'</span>'+
       '<span class="row-sub">'+x[1]+'</span></span>'+
-      '<span class="soon">Coming<br>Soon</span></div>';
+      '<span class="intl-arrow" aria-hidden="true">'+ICONS.arrow+'</span></button>';
   }
-  document.getElementById('intl-list').innerHTML=intlFolders.map(function(f,i){
-    return rowBtn('',curriculumIcon(f.name),f.name,f.sub,
-      'data-intl-folder="'+i+'"','curriculum-row');
-  }).join('');
-  function openIntlFolder(i){
-    var f=intlFolders[i];if(!f)return;
-    document.getElementById('intl-folder-title').textContent=f.name;
-    var note=document.getElementById('intl-folder-note');
-    note.textContent=f.note||'';note.hidden=!f.note;
-    document.getElementById('intl-folder-list').innerHTML=f.countries
-      ? f.countries.map(function(c,j){
-          return rowBtn('',curriculumIcon(c.name),c.name,c.sub,
-            'data-intl-country="'+j+'"','curriculum-row');
-        }).join('')
-      : f.rows.map(intlRow).join('');
-    go('intl-folder',f.name);
-  }
-  function openIntlCountry(j){
-    var c=intlFolders[1].countries[j];if(!c)return;
-    document.getElementById('intl-country-title').textContent=c.name;
-    document.getElementById('intl-country-list').innerHTML=
-      c.rows.map(intlRow).join('');
-    go('intl-country',c.name);
-  }
+  document.getElementById('intl-list').innerHTML=
+    intlTests.map(intlRow).join('');
   document.getElementById('intl-list').addEventListener('click',function(e){
-    var el=e.target.closest('[data-intl-folder]');if(!el)return;
-    openIntlFolder(+el.getAttribute('data-intl-folder'));
-  });
-  document.getElementById('intl-folder-list').addEventListener('click',function(e){
-    var el=e.target.closest('[data-intl-country]');if(!el)return;
-    openIntlCountry(+el.getAttribute('data-intl-country'));
+    var el=e.target.closest('[data-intl-exam]');if(!el)return;
+    openIntlExam(el.getAttribute('data-intl-exam'));
   });
 
   /* ---------- Examination Results: exact live arrangement ----------
@@ -3401,6 +3964,105 @@ function book3(t){
     go('gpa-sem','Semester '+gpaSemNum);
   });
 
+  function calculatingHtml(label){
+    return 'Calculating your '+label+'\u2026'+
+      '<span class="calc-loading-bar" role="progressbar" '+
+      'aria-label="Calculating your '+label+'" aria-valuemin="0" '+
+      'aria-valuemax="100"><span class="calc-loading-fill"></span></span>';
+  }
+  document.getElementById('gpa-folder-list').addEventListener('click',function(e){
+    var el=e.target.closest('[data-calc-folder]');if(!el)return;
+    go(el.getAttribute('data-calc-folder')+'-curriculum');
+  });
+  function openDetails(which){
+    detailsFor=which;
+    document.getElementById('details-line').textContent=
+      which==='gpa'?'For your Semester GPA report card.':
+        'For your CGPA report card.';
+    document.getElementById('details-continue').textContent=
+      'Download';
+    go('details');
+  }
+  document.getElementById('details-continue')
+    .addEventListener('click',function(){
+      if(detailsFor==='gpa')downloadGpaPdf();
+      else downloadCgpaPdf();
+    });
+
+  function renderGpaSemesters(){
+    document.getElementById('gpa-semesters-line').textContent=
+      calcKind+' · Choose your semester.';
+    var html='';
+    for(var i=1;i<=8;i++){
+      var subjects=calcSubjects(calcKind,i);
+      html+=rowBtn('',semIcon(i),'Semester '+i,
+        subjects.length+' subjects &middot; <span class="count">'+
+        semCredits(calcKind,i)+' credit hours</span>',
+        'data-gpa-sem="'+i+'"');
+    }
+    document.getElementById('gpa-sem-list').innerHTML=html;
+  }
+  document.getElementById('gpa-curriculum-list').addEventListener('click',function(e){
+    var el=e.target.closest('[data-calc-gpa]');if(!el)return;
+    calcKind=el.getAttribute('data-calc-gpa');
+    renderGpaSemesters();
+    go('gpa-semesters',calcKind);
+  });
+
+  function markRow(title,small,name,cr,part){
+    return '<div class="mark-row"><span class="mark-name">'+esc(title)+
+      '<small>'+esc(small)+'</small></span>'+
+      '<input class="mark-input gpa-mark" data-name="'+esc(name)+
+      '" data-part="'+esc(part)+'" data-cr="'+cr+
+      '" type="number" min="0" max="100" step="any" inputmode="decimal" '+
+      'placeholder="0" aria-label="'+esc(title)+' marks out of 100"></div>';
+  }
+  function renderGpaSemester(n){
+    gpaSemNum=n;
+    document.getElementById('gpa-sem-title').textContent='Semester '+n+' GPA';
+    document.getElementById('gpa-sem-line').textContent=
+      calcKind+' \u00b7 Enter marks out of 100 for every subject.';
+    document.getElementById('gpa-subjects').innerHTML=
+      calcSubjects(calcKind,n).map(function(s){
+        if(s.cr==null){
+          return '<div class="mark-row"><span class="mark-name">'+esc(s.name)+
+            '<small>Credit hours to be confirmed &middot; Not counted yet</small></span>'+
+            '<input class="mark-input" type="number" disabled placeholder="\u2014" '+
+            'aria-label="'+esc(s.name)+' not counted yet"></div>';
+        }
+        if(!s.parts){
+          return markRow(s.name,
+            'Credit hours: '+fmtCr(s.cr)+' \u00b7 Marks out of 100',
+            s.name,s.cr,'Marks');
+        }
+        var html='';
+        if(s.parts[0]>0){
+          html+=markRow(s.name,
+            'Theory \u00b7 Credit hours: '+fmtCr(s.parts[0])+
+            ' \u00b7 Marks out of 100',s.name,s.parts[0],'Theory');
+        }
+        html+=markRow(s.name+' + OSPE',
+          'OSPE \u00b7 Credit hours: '+fmtCr(s.parts[1])+
+          ' \u00b7 Marks out of 100',s.name,s.parts[1],'OSPE');
+        return html;
+      }).join('');
+    resetGpaResult();
+  }
+  var gpaCalcTimer=null;
+  function resetGpaResult(){
+    if(gpaCalcTimer){clearTimeout(gpaCalcTimer);gpaCalcTimer=null}
+    var btn=document.getElementById('gpa-calc');
+    btn.disabled=false;btn.textContent='Calculate GPA';
+    var box=document.getElementById('gpa-result');
+    box.className='gpa-result';box.innerHTML='';
+    document.getElementById('gpa-pdf-row').hidden=true;
+  }
+  document.getElementById('gpa-sem-list').addEventListener('click',function(e){
+    var el=e.target.closest('[data-gpa-sem]');if(!el)return;
+    renderGpaSemester(+el.getAttribute('data-gpa-sem'));
+    go('gpa-sem','Semester '+gpaSemNum);
+  });
+
   function computeGpa(){
     var totalQP=0,credits=0,entered=0,parts=0,missing=[],invalid=[],rows=[];
     document.querySelectorAll('.gpa-mark').forEach(function(inp){
@@ -3478,7 +4140,7 @@ function book3(t){
     var box=document.getElementById('gpa-result');
     document.getElementById('gpa-pdf-row').hidden=true;
     btn.disabled=true;btn.textContent='Calculating\u2026';
-    box.innerHTML='Calculating your GPA\u2026';
+    box.innerHTML=calculatingHtml('GPA');
     box.className='gpa-result show';
     box.scrollIntoView({block:'center'});
     gpaCalcTimer=setTimeout(function(){
@@ -4218,7 +4880,7 @@ function book3(t){
     var box=document.getElementById('cgpa-result');
     document.getElementById('cgpa-pdf-row').hidden=true;
     btn.disabled=true;btn.textContent='Calculating\u2026';
-    box.innerHTML='Calculating your CGPA\u2026';
+    box.innerHTML=calculatingHtml('CGPA');
     box.className='gpa-result show';
     box.scrollIntoView({block:'center'});
     cgpaCalcTimer=setTimeout(function(){
@@ -4493,6 +5155,198 @@ function book3(t){
   document.getElementById('q-next').addEventListener('click',function(){setTimeout(bookmarkPaint,0)});
 
   document.getElementById('detail-cover').innerHTML=book3('Community Health Nursing III');
+  /* What's New swipe cards: each card is exactly
+     the width of the visible track, so one card fills the
+     screen area edge to edge with nothing peeking or cut off.
+     The cards change by themselves every 3 seconds, one after
+     another, looping back to the first after the last. A manual
+     swipe restarts that card's 3 seconds; holding, hovering or
+     focusing holds the card only while it lasts. It never runs
+     while the page or Home is hidden or the cards are
+     off-screen, and with reduced motion the change is instant
+     instead of sliding. */
+  (function(){
+    var track=document.getElementById('news-track');
+    if(!track)return;
+    var cards=track.querySelectorAll('.news-card');
+    function step(){
+      return cards.length>1
+        ? cards[1].offsetLeft-cards[0].offsetLeft
+        : track.clientWidth;
+    }
+    function current(){
+      var st=step();
+      var idx=st?Math.round(track.scrollLeft/st):0;
+      return Math.max(0,Math.min(cards.length-1,idx));
+    }
+    /* One equal font size for every line: measure all lines at
+       14px and shrink the shared size just enough that the
+       longest line fits the card's inner width
+       exactly on this screen — one line, never wrapping, never
+       cut off, same size on every card. */
+    function fit(){
+      var avail=cards[0].clientWidth-24;
+      if(avail<=0)return;
+      track.style.setProperty('--news-fs','14px');
+      var widest=0;
+      for(var i=0;i<cards.length;i++){
+        var p=cards[i].querySelector('p');
+        if(p)widest=Math.max(widest,p.scrollWidth);
+      }
+      if(!widest)return;
+      var fs=Math.min(14,Math.max(9,14*avail/widest));
+      track.style.setProperty('--news-fs',fs.toFixed(2)+'px');
+    }
+    fit();
+    if(document.fonts&&document.fonts.ready)
+      document.fonts.ready.then(fit);
+    if(cards.length<2)return;
+    var reduced=window.matchMedia(
+      '(prefers-reduced-motion: reduce)').matches;
+    var holding=false,hovering=false,focused=false,timer=null;
+    function schedule(){
+      window.clearTimeout(timer);
+      timer=window.setTimeout(advance,3000);
+    }
+    function hold(){
+      window.clearTimeout(timer);
+    }
+    function advance(){
+      if(holding||hovering||focused){schedule();return}
+      if(document.hidden){schedule();return}
+      var home=document.getElementById('view-home');
+      if(home&&home.hidden){schedule();return}
+      var rect=track.getBoundingClientRect();
+      if(rect.bottom<0||rect.top>window.innerHeight){
+        schedule();return}
+      var next=(current()+1)%cards.length;
+      track.scrollTo({
+        left:cards[next].offsetLeft-cards[0].offsetLeft,
+        behavior:(reduced||next===0)?'auto':'smooth'});
+      schedule();
+    }
+    ['pointerdown','touchstart'].forEach(function(ev){
+      track.addEventListener(ev,function(){
+        holding=true;hold();
+      },{passive:true});
+    });
+    ['pointerup','pointercancel','touchend','touchcancel']
+      .forEach(function(ev){
+        track.addEventListener(ev,function(){
+          holding=false;schedule();
+        },{passive:true});
+      });
+    ['wheel','keydown'].forEach(function(ev){
+      track.addEventListener(ev,schedule,{passive:true});
+    });
+    track.addEventListener('mouseenter',function(){
+      hovering=true;hold()});
+    track.addEventListener('mouseleave',function(){
+      hovering=false;schedule()});
+    track.addEventListener('focusin',function(){
+      focused=true;hold()});
+    track.addEventListener('focusout',function(){
+      focused=false;schedule()});
+    /* Keep the current card fitted exactly to the new screen
+       width when the phone rotates or the window resizes. */
+    window.addEventListener('resize',function(){
+      fit();
+      var idx=current();
+      track.scrollTo({
+        left:cards[idx].offsetLeft-cards[0].offsetLeft,
+        behavior:'auto'});
+    });
+    schedule();
+  })();
+
+  /* Behind Every Resource: stages brighten as they are reached
+     and the gold line fills from the first stage circle to the
+     last. Content is fully visible by default; the muted-ahead
+     style is only switched on when motion is allowed. */
+  (function(){
+    var timeline=document.getElementById('behind-timeline');
+    if(!timeline)return;
+    var stages=Array.prototype.slice.call(
+      timeline.querySelectorAll('.stage'));
+    var reveals=Array.prototype.slice.call(
+      document.querySelectorAll('#view-behind .behind-reveal'));
+    var progress=document.getElementById('behind-progress');
+    var dot=document.getElementById('behind-dot');
+    var reduced=window.matchMedia(
+      '(prefers-reduced-motion: reduce)').matches;
+    if(reduced){
+      stages.concat(reveals).forEach(function(el){
+        el.classList.add('in')});
+      progress.style.transform='scaleY(1)';
+      return;
+    }
+    document.body.classList.add('behind-anim');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+      stages.concat(reveals).forEach(function(el){io.observe(el)});
+    }else{
+      stages.concat(reveals).forEach(function(el){
+        el.classList.add('in')});
+    }
+    var ticking=false;
+    function update(){
+      ticking=false;
+      if(document.getElementById('view-behind').hidden)return;
+      var vh=window.innerHeight||
+        document.documentElement.clientHeight;
+      var readingLine=vh*.58;
+      var first=stages[0].querySelector('.stage-num')
+        .getBoundingClientRect();
+      var last=stages[stages.length-1].querySelector('.stage-num')
+        .getBoundingClientRect();
+      var startY=first.top+first.height/2;
+      var endY=last.top+last.height/2;
+      var span=Math.max(endY-startY,1);
+      var filled=Math.min(Math.max((readingLine-startY)/span,0),1);
+      progress.style.transform='scaleY('+filled+')';
+      var rect=timeline.getBoundingClientRect();
+      dot.style.transform='translateY('+
+        (filled*Math.max(rect.height-100,0))+'px)';
+      dot.style.opacity=(filled>0&&filled<1)?'1':'0';
+      var activeIndex=-1;
+      stages.forEach(function(stage,i){
+        var num=stage.querySelector('.stage-num')
+          .getBoundingClientRect();
+        if(num.top+num.height/2<=readingLine)activeIndex=i;
+      });
+      stages.forEach(function(stage,i){
+        stage.classList.toggle('active',i===activeIndex);
+        stage.classList.toggle('done',i<activeIndex);
+        if(i<=activeIndex)stage.classList.add('in');
+      });
+      stages.concat(reveals).forEach(function(el){
+        if(el.getBoundingClientRect().top<vh*.92){
+          el.classList.add('in');
+        }
+      });
+    }
+    function requestUpdate(){
+      if(!ticking){
+        ticking=true;
+        window.requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener('scroll',requestUpdate,
+      {passive:true,capture:true});
+    window.addEventListener('resize',requestUpdate);
+    document.addEventListener('click',function(){
+      setTimeout(requestUpdate,60);
+    });
+    update();
+  })();
+
   render();
 })();
 </script>
