@@ -165,7 +165,7 @@
   /* Page-end space on inner pages: the floating Back button sits
      over this empty space, never over the last row (for example
      BSN 8th Semester) or the footer text below it. */
-  body.has-back .page{padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-back .page{padding-bottom:24px}
   .page-head{margin-bottom:14px}
   .page-head h1{margin:0;font-family:"Clash Display",sans-serif;font-weight:600;
     font-size:clamp(20px,5.6vw,26px);line-height:1.22;letter-spacing:-.01em;color:var(--ink)}
@@ -579,9 +579,9 @@
   .about button svg{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-left:2px}
 
   /* Footer — demo small size */
-  footer{margin-top:28px;padding:18px var(--gutter) 88px;background:var(--white);
+  footer{margin-top:28px;padding:18px var(--gutter) 24px;background:var(--white);
     border-top:1px solid var(--line)}
-  body.has-back footer{padding-bottom:calc(88px + 80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-back footer{padding-bottom:24px}
   .foot-divider{height:3px;border-radius:3px;margin-bottom:18px;
     background:linear-gradient(to right,var(--deep),var(--gold))}
   .foot-brand{display:flex;align-items:center;gap:8px;font-family:"Clash Display",sans-serif;
@@ -604,7 +604,7 @@
      in the same place, ready to tap. Still, never shaking. */
   .back-fab{position:fixed;z-index:55;min-height:44px;padding:5px 14px 6px 10px;
     left:max(10px,calc(50vw - 310px));
-    bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     display:flex;align-items:center;gap:7px;border:1.5px solid var(--gold);border-radius:12px;
     background:var(--deep);color:#fff;text-align:left;
     box-shadow:0 8px 20px rgba(11,61,46,.35),0 0 0 2px rgba(250,247,240,.8);
@@ -618,15 +618,11 @@
      white writing, thin gold edge, raised a little, always
      visible and tappable in its strip. The practice test keeps
      the full screen, with no strip. */
+  /* No reserved Back strip: page and footer use full height,
+     small Back floats only. */
   @media (max-width:700px){
-    html:has(body.has-back:not(.test-open)){overflow:hidden;background:var(--bg)}
-    body.has-back:not(.test-open){height:100dvh;background:var(--bg)}
-    body.has-back:not(.test-open) .shell{
-      height:calc(100dvh - 84px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-      min-height:0;overflow-y:auto;overscroll-behavior:contain}
-    body.has-back:not(.test-open) .page{padding-bottom:6px}
-    body.has-back:not(.test-open) footer{padding-bottom:88px}
-    .back-fab.scroll-hidden{opacity:1;transform:none;pointer-events:auto}
+    body.has-back:not(.test-open) .page{padding-bottom:24px}
+    body.has-back:not(.test-open) footer{padding-bottom:24px}
   }
   .back-fab{--glyph:#ffffff;--accent:var(--gold)}
   .back-fab svg{width:19px;height:19px;flex:none;display:block}
@@ -691,6 +687,31 @@
   }
   a.btn{text-decoration:none}
   .flash-frame{width:100%;height:72dvh;border:1.5px solid var(--line);border-radius:16px;background:var(--white)}
+
+  /* Live functions in Premium design */
+  .wa-head{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:12px;background:var(--white);color:var(--deep);text-decoration:none;font-weight:700}
+  .viewer-title{font-size:clamp(20px,6vw,28px);line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
+  .viewer-bar{display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:8px;margin:14px 0 10px}
+  .viewer-bar .vname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px}
+  .viewer-bar button,.viewer-bar a{min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:var(--white);color:var(--deep);padding:0 12px;font:inherit;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+  .viewer-bar .vdl{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .viewer-frame{width:100%;height:72dvh;min-height:420px;border:1.5px solid var(--line);border-radius:16px;background:#222}
+  .viewer-frame:fullscreen{height:100%;border-radius:0}
+  .viewer-note{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:14px;line-height:1.55}
+  .dl-badge{color:var(--deep);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{min-height:40px;padding:0 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:inherit}
+  .chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .stars{display:flex;gap:4px;margin:8px 0}
+  .star{width:44px;height:44px;border:0;background:none;font-size:28px;color:#cbbd97}
+  .star.on{color:var(--gold)}
+  .wall-card{background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;line-height:1.55}
+  .wall-card .meta{color:var(--muted);font-size:13px}
+  .contact-actions{display:grid;gap:10px;margin:14px 0}
+  .contact-actions a{display:flex;justify-content:space-between;gap:10px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);text-decoration:none;font-weight:600}
+  html.in-app header,html.in-app footer{display:none}
+  .test-tools{display:flex;gap:8px;align-items:center}
+  .test-tools button{min-height:40px;border:1.5px solid var(--line);background:var(--white);border-radius:11px;padding:0 11px;font:inherit;font-weight:700;color:var(--deep)}
 </style>
 </head>
 <body>
@@ -1135,6 +1156,7 @@
       <button class="head-search" id="head-search-btn" type="button" aria-label="Search" hidden>
         <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="27" cy="27" r="16" class="ia"/><path d="M39 39L53 53" class="ib"/></svg>
       </button>
+      <a class="wa-head" href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener" aria-label="WhatsApp channel">WA</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
         <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 18h42" class="ia"/><path d="M11 32h42" class="ib"/><path d="M11 46h42" class="ia"/></svg>
         <span>Menu</span>
@@ -1153,7 +1175,8 @@
       <button type="button" data-go="entrance"><span class="m-num">10</span>Nursing Entrance Tests<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
       <button type="button" data-go="international"><span class="m-num">11</span>International Nursing Exams<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
       <button type="button" data-go="about"><span class="m-num">12</span>About<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
-      <button type="button" data-go="contact"><span class="m-num">13</span>Contact<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
+      <button type="button" data-go="profile"><span class="m-num">13</span>Your Profile<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
+      <button type="button" data-go="contact"><span class="m-num">14</span>Contact<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
     </nav>
   </header>
   <div id="head-searchbar">
@@ -1375,7 +1398,7 @@
           <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M15 32h37" class="ib"/><path d="M31 12L13 32l18 20" class="ia"/></svg>
           Back
         </button>
-        <span class="test-score">Score <b id="q-score">0 of 0</b></span>
+        <span class="test-tools"><span id="q-timer" aria-label="Timer">00:00</span><button type="button" id="q-bookmark" aria-label="Bookmark question">☆</button><span class="test-score">Score <b id="q-score">0 of 0</b></span></span>
       </div>
       <h1 class="test-title" id="test-title">Practice Test</h1>
       <p class="test-line">Tap an option to check your answer.</p>
@@ -1673,6 +1696,37 @@
     </div>
   </div>
 
+
+  <div class="view" id="view-viewer" hidden><div class="page">
+    <h1 class="viewer-title" id="viewer-title">View File</h1>
+    <p class="page-line">Read it here on the website. Download it from the button above the file if you like it.</p>
+    <p class="page-line">&darr; Scroll down to view</p>
+    <div class="viewer-bar">
+      <button type="button" id="viewer-back" aria-label="Back">&larr;</button>
+      <span class="vname" id="viewer-name">File</span>
+      <button type="button" id="viewer-full" aria-label="Fullscreen">Fullscreen</button>
+      <a class="vdl" id="viewer-download" href="#" target="_blank" rel="noopener">Download</a>
+    </div>
+    <iframe class="viewer-frame" id="viewer-frame" title="File preview" allowfullscreen loading="lazy"></iframe>
+    <div class="viewer-note" id="viewer-no" hidden>This file cannot be previewed here. Tap Open directly to view it.</div>
+    <div class="btn-row"><a class="btn ghost" id="viewer-open" href="#" target="_blank" rel="noopener">Open directly</a>
+    <button class="btn ghost" type="button" id="viewer-share">Share</button></div>
+    <p class="page-line">If the file does not load above, use Open directly.</p>
+  </div></div>
+
+  <div class="view" id="view-profile" hidden><div class="page plain">
+    <div class="page-head"><h1>Your Profile</h1><p class="page-line">Sign in to see your profile.</p></div>
+    <div class="btn-row"><a class="btn" href="https://taseries.com/profile" target="_blank" rel="noopener">Sign in with Google</a>
+    <a class="btn ghost" href="https://taseries.com/profile" target="_blank" rel="noopener">Create Account with Google</a></div>
+    <p>Your TA SERIES account opens on the main website. Demo design stays here.</p>
+  </div></div>
+
+  <div class="view" id="view-copyright" hidden><div class="page plain">
+    <div class="page-head"><h1>Copyright &amp; Takedown</h1><p class="page-line">Original credit stays with every file.</p></div>
+    <p>If you are the owner of any book, notes or paper and want it removed or corrected, contact us with the file name and proof of ownership.</p>
+    <div class="btn-row"><a class="btn" href="https://wa.me/923055959410?text=TA%20SERIES%3A%20copyright%20request%0A%0AFile%20name%3A%20" target="_blank" rel="noopener">Report on WhatsApp</a></div>
+  </div></div>
+
   <!-- ============ FOOTER PAGES ============ -->
   <div class="view" id="view-about" hidden>
     <div class="page plain">
@@ -1707,7 +1761,16 @@
       <div class="page-head"><h1>Contact</h1>
         <p class="page-line">We read every message.</p></div>
       <p>Found a wrong file, a missing book, or a mistake in a result? Tell us the subject, semester and file name, and we will check it.</p>
-      <div class="btn-row"><button class="btn" type="button" data-go="feedback">Give Feedback</button></div>
+      <div class="contact-actions">
+        <a href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener"><span>Follow TA SERIES Official channel</span><span>&nearr;</span></a>
+        <a href="https://wa.me/923055959410?text=TA%20SERIES%3A%20broken%20link%20report%0A%0AFile%20name%3A%20%0AWhere%20I%20found%20it%3A%20%0AWhat%20happens%20when%20I%20open%20it%3A%20" target="_blank" rel="noopener"><span>Report a broken link</span><span>WhatsApp</span></a>
+        <a href="https://wa.me/923055959410?text=TA%20SERIES%3A%20resource%20request%0A%0ABook%20or%20file%20name%3A%20%0ASemester%3A%20%0ASubject%3A%20" target="_blank" rel="noopener"><span>Request a resource</span><span>WhatsApp</span></a>
+        <a href="https://wa.me/923055959410?text=TA%20SERIES%3A%20correction%0A%0APage%20or%20file%3A%20%0AWhat%20is%20wrong%3A%20%0AWhat%20it%20should%20be%3A%20" target="_blank" rel="noopener"><span>Submit a correction</span><span>WhatsApp</span></a>
+        <a href="https://wa.me/923055959410?text=TA%20SERIES%3A%20question%0A%0AYour%20question%3A%20" target="_blank" rel="noopener"><span>Ask a question</span><span>WhatsApp</span></a>
+        <a href="https://wa.me/923055959410" target="_blank" rel="noopener"><span>+92 305 5959410</span><span>WhatsApp</span></a>
+      </div>
+      <div class="btn-row"><button class="btn" type="button" data-go="feedback">Give Feedback</button>
+      <button class="btn ghost" type="button" data-go="copyright">Copyright</button></div>
     </div>
   </div>
 
@@ -1715,13 +1778,26 @@
     <div class="page plain">
       <div class="page-head"><h1>Give Feedback</h1>
         <p class="page-line">Help us make TA SERIES better.</p></div>
+      <div class="btn-row"><button class="btn" type="button" id="fb-tab-form-btn">Share your feedback</button>
+      <button class="btn ghost" type="button" id="fb-tab-wall-btn">Student feedback</button></div>
       <form id="feedback-form">
-        <label class="sr-only" for="feedback-name">Your name</label>
-        <input class="field" id="feedback-name" type="text" placeholder="Your name" autocomplete="name">
+        <p><b>1. Choose topic</b></p><div class="chips" id="fb-topics"></div>
+        <p><b>2. How was your experience?</b> (optional)</p><div class="stars" id="fb-stars"></div><p id="fb-star-word"></p>
         <label class="sr-only" for="feedback-text">Your feedback</label>
-        <textarea class="field" id="feedback-text" rows="5" placeholder="Write your feedback..."></textarea>
-        <div class="btn-row"><button class="btn" type="submit">Send Feedback</button></div>
+        <textarea class="field" id="feedback-text" rows="5" maxlength="500" placeholder="Write your feedback..."></textarea>
+        <p class="page-line"><span id="fb-count">0/500</span></p>
+        <label class="sr-only" for="feedback-name">Your name</label>
+        <input class="field" id="feedback-name" type="text" maxlength="100" placeholder="Your name (optional)" autocomplete="name">
+        <p id="fb-hint" hidden>Please pick a topic and write your feedback first.</p>
+        <div class="btn-row"><button class="btn" type="submit" id="fb-send">Send Feedback</button></div>
+        <div id="fb-fallback" hidden><p><b>Could not send here.</b> Send it on WhatsApp instead.</p>
+        <div class="btn-row"><a class="btn" id="fb-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button class="btn ghost" type="button" id="fb-try">Try again</button></div></div>
       </form>
+      <div id="fb-thanks" hidden><h2>Thank you!</h2><p>Your feedback is saved. We read every message.</p>
+      <div class="btn-row"><button class="btn" type="button" id="fb-again">Send another</button></div></div>
+      <div id="fb-wall" hidden><h2>What students said</h2><p id="fb-summary"></p><div id="fb-grid"></div>
+      <p>New feedback appears here after review.</p></div>
     </div>
   </div>
   </main>
@@ -1741,6 +1817,8 @@
       <button type="button" data-go="privacy">Privacy</button>
       <button type="button" data-go="contact">Contact</button>
       <button type="button" data-go="feedback">Give Feedback</button>
+      <button type="button" data-go="copyright">Copyright</button>
+      <button type="button" data-go="profile">Your Profile</button>
     </nav>
   </footer>
 </div>
@@ -1949,7 +2027,7 @@ function book3(t){
     'cgpa-curriculum':'CGPA Calculator',
     cgpa:'CGPA Calculator',transcript:'Transcript',
     resource:'Resource Details',about:'About',terms:'Terms',privacy:'Privacy',
-    contact:'Contact',feedback:'Give Feedback'};
+    contact:'Contact',feedback:'Give Feedback',viewer:'View File',profile:'Your Profile',copyright:'Copyright'};
   var stack=[{id:'home',label:'Home'}];
   var menu=document.getElementById('menu'),menuBtn=document.getElementById('menu-btn');
   var backFab=document.getElementById('back-fab'),backLabel=document.getElementById('back-label');
@@ -4163,11 +4241,203 @@ function book3(t){
 
   document.getElementById('feedback-form').addEventListener('submit',function(e){
     e.preventDefault();
-    if(!document.getElementById('feedback-text').value.trim()){
-      show('Write your feedback first.');return;
-    }
-    show('Thank you. Feedback noted.');
+    var text=document.getElementById('feedback-text').value.trim();
+    if(!fbTopic||!text){document.getElementById('fb-hint').hidden=false;return}
+    var msg='Topic: '+fbTopic+(fbRating?' | Rating: '+fbRating+'/5':'')+'\n\n'+text;
+    var payload={name:document.getElementById('feedback-name').value.trim().slice(0,100),
+      message:msg,page:location.pathname,time:new Date().toISOString()};
+    var btn=document.getElementById('fb-send');btn.disabled=true;btn.textContent='Sending…';
+    fetch('https://taseries.com/api/feedback',{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){if(!r.ok)throw new Error('bad');return r.json()})
+      .then(function(){
+        document.getElementById('feedback-form').hidden=true;
+        document.getElementById('fb-thanks').hidden=false;
+      }).catch(function(){
+        document.getElementById('fb-wa').href=
+          'https://wa.me/923055959410?text='+encodeURIComponent(msg);
+        document.getElementById('fb-fallback').hidden=false;
+      }).finally(function(){btn.disabled=false;btn.textContent='Send Feedback'});
   });
+
+
+  /* ---------- Live functions: viewer, app mode, downloads ---------- */
+  (function(){
+    var inApp=/[?&]app=1/.test(location.search);
+    try{if(sessionStorage.getItem('ta-app')==='1')inApp=true;
+      if(inApp)sessionStorage.setItem('ta-app','1');}catch(e){}
+    if(inApp)document.documentElement.classList.add('in-app');
+    window.taBack=function(){
+      if(stack.length>1){stack.pop();render();return true}return false;
+    };
+  })();
+  function downloadedSet(){
+    try{return JSON.parse(localStorage.getItem('ta-downloaded')||'[]')}catch(e){return[]}
+  }
+  function markDownloaded(url){
+    try{var a=downloadedSet();if(a.indexOf(url)===-1){a.push(url);
+      localStorage.setItem('ta-downloaded',JSON.stringify(a));}}catch(e){}
+  }
+  var viewerUrl='',viewerName='';
+  function driveParts(u){
+    var m;
+    m=/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/.exec(u||'');
+    if(m)return{preview:'https://drive.google.com/file/d/'+m[1]+'/preview',
+      download:'https://drive.google.com/uc?export=download&id='+m[1]};
+    m=/docs\.google\.com\/document\/d\/([A-Za-z0-9_-]+)/.exec(u||'');
+    if(m)return{preview:'https://docs.google.com/document/d/'+m[1]+'/preview',
+      download:'https://docs.google.com/document/d/'+m[1]+'/export?format=pdf'};
+    m=/docs\.google\.com\/presentation\/d\/([A-Za-z0-9_-]+)/.exec(u||'');
+    if(m)return{preview:'https://docs.google.com/presentation/d/'+m[1]+'/preview',
+      download:'https://docs.google.com/presentation/d/'+m[1]+'/export/pdf'};
+    m=/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]+)/.exec(u||'');
+    if(m)return{preview:'https://docs.google.com/spreadsheets/d/'+m[1]+'/preview',
+      download:'https://docs.google.com/spreadsheets/d/'+m[1]+'/export?format=pdf'};
+    return null;
+  }
+  function openViewer(url,name){
+    viewerUrl=url||'';viewerName=(name||'View File').replace(/\.(pdf|docx?|pptx?|zip|xlsx?|mp4)$/i,'');
+    document.getElementById('viewer-title').textContent=viewerName;
+    document.getElementById('viewer-name').textContent=viewerName;
+    var parts=driveParts(url),frame=document.getElementById('viewer-frame');
+    var no=document.getElementById('viewer-no');
+    if(parts){frame.hidden=false;no.hidden=true;frame.src=parts.preview;}
+    else{frame.hidden=true;frame.removeAttribute('src');no.hidden=false;}
+    var dl=document.getElementById('viewer-download');
+    dl.href=parts?parts.download:url;
+    document.getElementById('viewer-open').href=url;
+    go('viewer','View File');
+  }
+  document.getElementById('viewer-back').addEventListener('click',function(){
+    if(stack.length>1){stack.pop();render()}
+  });
+  document.getElementById('viewer-full').addEventListener('click',function(){
+    var f=document.getElementById('viewer-frame');
+    if(f.requestFullscreen)f.requestFullscreen();
+  });
+  document.getElementById('viewer-download').addEventListener('click',function(){markDownloaded(viewerUrl)});
+  document.getElementById('viewer-share').addEventListener('click',function(){
+    var data={title:viewerName,text:viewerName+' — TA SERIES',url:viewerUrl};
+    if(navigator.share)navigator.share(data).catch(function(){});
+    else if(navigator.clipboard)navigator.clipboard.writeText(viewerUrl).then(function(){show('Link copied.')});
+    else show(viewerUrl);
+  });
+  /* Resource View opens inside website viewer, Download marks downloaded */
+  var detailView=document.getElementById('detail-view');
+  detailView.removeAttribute('target');
+  detailView.addEventListener('click',function(e){
+    e.preventDefault();
+    openViewer(detailView.href,document.getElementById('detail-title').textContent);
+  });
+  document.getElementById('detail-download').addEventListener('click',function(){
+    markDownloaded(detailView.href);
+  });
+  /* Transcript form / fee slip also open in viewer */
+  document.querySelectorAll('#view-transcript a.btn').forEach(function(a){
+    a.removeAttribute('target');
+    a.addEventListener('click',function(e){e.preventDefault();openViewer(a.href,a.textContent.trim())});
+  });
+  /* Results files open in viewer (capture before old window.open handlers) */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('[data-res-file]');
+    if(!el)return;
+    var r=(typeof LIVE_RESULTS!=='undefined')?LIVE_RESULTS[+el.getAttribute('data-res-file')]:null;
+    if(r&&r[6]){e.preventDefault();e.stopPropagation();openViewer(r[6],r[0]);}
+  },true);
+
+  /* ---------- Live feedback: topics, stars, wall, API + WhatsApp fallback ---------- */
+  var FB_TOPICS=[['Study material','Which material, and what is wrong or missing?'],
+    ['Past paper / book','Which paper or book, and what is the problem?'],
+    ['Result','Which result, and what is wrong?'],
+    ['Practice test','Which test, and what should change?'],
+    ['Website problem','What went wrong, and on which page?'],
+    ['Suggestion','What should we add or improve?'],
+    ['Other','Write anything you want to say…']];
+  var fbTopic=null,fbRating=0;
+  var fbTopicsEl=document.getElementById('fb-topics');
+  FB_TOPICS.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.className='chip';
+    b.textContent=t[0];b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      fbTopic=t[0];
+      fbTopicsEl.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      document.getElementById('feedback-text').placeholder=t[1];
+      document.getElementById('fb-hint').hidden=true;
+    });fbTopicsEl.appendChild(b);
+  });
+  var FB_WORDS=['','Poor','Not good','OK','Good','Excellent'];
+  for(var fs=1;fs<=5;fs++)(function(n){
+    var b=document.createElement('button');b.type='button';b.className='star';b.textContent='★';
+    b.setAttribute('aria-label',n+' star'+(n>1?'s':''));
+    b.addEventListener('click',function(){
+      fbRating=n;
+      document.querySelectorAll('#fb-stars .star').forEach(function(s,i){s.classList.toggle('on',i<n)});
+      document.getElementById('fb-star-word').textContent=FB_WORDS[n];
+    });document.getElementById('fb-stars').appendChild(b);
+  })(fs);
+  document.getElementById('feedback-text').addEventListener('input',function(){
+    document.getElementById('fb-count').textContent=this.value.length+'/500';
+  });
+  var FB_WALL=[
+    ['Content correction','Completed','The answer to one MCQ in the study material appears to be incorrect.','Anonymous · KMU · 26 Nov 2026','Thank you for reporting this. We reviewed and corrected the answer.'],
+    ['Technical issue','In Progress','One of the PDF links is not opening properly.','A Nursing Student · 25 Nov 2026','We have identified the issue and are working on a fix.'],
+    ['Feature request','Reviewed','Please add more semester-wise practice tests.','Anonymous · 24 Nov 2026','Thank you for the suggestion. We have added it to our development list.'],
+    ['Missing resource','Reviewed','Please add a complete Nursing section for BSN, Post-RN and LHV students, with NCLEX preparation, practice tests, and past papers.','Saeed Ahmad · Riphah Islamic International Medical College of Nursing · 27 Nov 2026','Thank you. We have added it to our development list.'],
+    ['Missing resource','Reviewed','Please add complete BSN study material as per the latest KMU syllabus, with notes, MCQs, past papers, and video lectures.','Muhammad Talha · 25 Nov 2026','Thank you. We have added it to our development list.'],
+    ['Feature request','Reviewed','Please start online tests for BSN 6th semester, and guide about biostatistics MCQs.','Laiba · BSN 6th Semester · 22 Nov 2026','Thank you. We have noted it.'],
+    ['Technical issue','In Progress','The website is showing an inappropriate ad, which is not right because female students use this site for study.','Anonymous · 24 Nov 2026','We have identified the issue and are working on a fix.']];
+  document.getElementById('fb-grid').innerHTML=FB_WALL.map(function(w){
+    return '<div class="wall-card"><b>'+esc(w[0])+'</b> · '+esc(w[1])+'<p>'+esc(w[2])+
+      '</p><p class="meta">'+esc(w[3])+'</p><p><b>TA SERIES RESPONSE</b><br>'+esc(w[4])+'</p></div>';
+  }).join('');
+  document.getElementById('fb-summary').textContent='7 feedback · 1 completed · 2 in progress · 4 reviewed';
+  document.getElementById('fb-tab-wall-btn').textContent='Student feedback (7)';
+  document.getElementById('fb-tab-form-btn').addEventListener('click',function(){
+    document.getElementById('feedback-form').hidden=false;
+    document.getElementById('fb-wall').hidden=true;
+  });
+  document.getElementById('fb-tab-wall-btn').addEventListener('click',function(){
+    document.getElementById('feedback-form').hidden=true;
+    document.getElementById('fb-thanks').hidden=true;
+    document.getElementById('fb-wall').hidden=false;
+  });
+  document.getElementById('fb-try').addEventListener('click',function(){
+    document.getElementById('fb-fallback').hidden=true;
+  });
+  document.getElementById('fb-again').addEventListener('click',function(){
+    document.getElementById('fb-thanks').hidden=true;
+    document.getElementById('feedback-form').hidden=false;
+  });
+
+  /* ---------- Practice extras: timer + bookmark ---------- */
+  var qTimerInt=null,qTimerSec=0;
+  function qTimerStart(){
+    qTimerSec=0;clearInterval(qTimerInt);
+    var el=document.getElementById('q-timer');if(el)el.textContent='00:00';
+    qTimerInt=setInterval(function(){
+      qTimerSec++;
+      var m=String(Math.floor(qTimerSec/60)).padStart(2,'0');
+      var s=String(qTimerSec%60).padStart(2,'0');
+      var e2=document.getElementById('q-timer');if(e2)e2.textContent=m+':'+s;
+    },1000);
+  }
+  document.getElementById('practice-chapter-list').addEventListener('click',function(){qTimerStart()});
+  function bookmarkKey(){
+    try{return (practiceTest?practiceTest.slug:'')+'-'+(questions[qIndex]?questions[qIndex].q:'')}catch(e){return ''}
+  }
+  function bookmarkPaint(){
+    var all={};try{all=JSON.parse(localStorage.getItem('ta-bookmarks')||'{}')}catch(e){}
+    document.getElementById('q-bookmark').textContent=all[bookmarkKey()]?'★':'☆';
+  }
+  document.getElementById('q-bookmark').addEventListener('click',function(){
+    var all={};try{all=JSON.parse(localStorage.getItem('ta-bookmarks')||'{}')}catch(e){}
+    var k=bookmarkKey();if(all[k])delete all[k];else all[k]=1;
+    try{localStorage.setItem('ta-bookmarks',JSON.stringify(all))}catch(e){}
+    bookmarkPaint();show(all[k]?'Question bookmarked.':'Bookmark removed.');
+  });
+  document.getElementById('q-options').addEventListener('click',function(){setTimeout(bookmarkPaint,0)});
+  document.getElementById('q-next').addEventListener('click',function(){setTimeout(bookmarkPaint,0)});
 
   document.getElementById('detail-cover').innerHTML=book3('Community Health Nursing III');
   render();
