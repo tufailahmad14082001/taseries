@@ -3,48 +3,31 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Pharmacology-II · Flash Cards — All 21 Chapters</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --sage:#E8EBDC;
-    --sage-soft:#EFF1E6;
-    --card:#FFFFFF;
-    --ink:#171A17;
-    --ink-soft:#3E423C;
-    --grey:#7C8178;
-    --green:#49651E;
-    --green-bright:#5C7A26;
-    --lime:#C5E86C;
-    --line:#D8DCCB;
-    --cue-bg:#F1F5E4;
-    --shadow:0 18px 44px rgba(46,58,28,.18), 0 3px 10px rgba(46,58,28,.10);
+    --sage:#faf7f0;
+    --sage-soft:#f6f0df;
+    --card:#fffdf8;
+    --ink:#1c2b23;
+    --ink-soft:#5a6b60;
+    --grey:#8a978e;
+    --green:#0b3d2e;
+    --green-bright:#14532d;
+    --gold:#c6a15b;
+    --line:rgba(11,61,46,.13);
+    --cue-bg:#f3ecd9;
+    --shadow:0 18px 44px rgba(11,61,46,.18), 0 3px 10px rgba(11,61,46,.10);
     --radius:26px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --sage:#1D211B;
-      --sage-soft:#242924;
-      --card:#2A2F28;
-      --ink:#F1F3EA;
-      --ink-soft:#C9CDC0;
-      --grey:#9AA091;
-      --green:#B9D97E;
-      --green-bright:#C5E86C;
-      --line:#3A4036;
-      --cue-bg:#333B2A;
-      --shadow:0 18px 44px rgba(0,0,0,.5), 0 3px 10px rgba(0,0,0,.4);
-    }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
     margin:0;
-    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:var(--sage);
     color:var(--ink);
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
@@ -73,7 +56,7 @@
   .ch-row{
     display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;
     background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:13px 16px;box-shadow:0 2px 8px rgba(46,58,28,.05);
+    padding:13px 16px;box-shadow:0 2px 8px rgba(11,61,46,.05);
   }
   .ch-row .num{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green);min-width:80px}
   .ch-row .ttl{flex:1;font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink)}
@@ -90,7 +73,7 @@
   .icon-btn{
     display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;
     padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);
-    font-size:14px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(46,58,28,.07);
+    font-size:14px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(11,61,46,.07);
     justify-content:center;margin-left:auto;
   }
   .icon-btn .arr{font-size:19px;line-height:1}
@@ -161,18 +144,18 @@
      zones; the Got it button dismisses it for the rest of the session. */
   .tut-overlay{
     position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
-    background:rgba(23,26,23,.45);padding:20px;
+    background:rgba(23,26,23,.45);padding:20px;overflow-y:auto;
   }
   .tut-overlay[hidden]{display:none}
   .tut-box{
     background:var(--card);border-radius:22px;box-shadow:var(--shadow);
-    width:100%;max-width:330px;padding:20px 20px 18px;text-align:center;
+    width:100%;max-width:330px;padding:22px 20px 18px;text-align:center;margin:auto;
   }
-  .tut-title{font-size:17px;font-weight:800;margin:0 0 4px}
+  .tut-title{font-size:17px;font-weight:700;line-height:1.4;padding-top:2px;margin:0 0 4px}
   .tut-stage{position:relative;height:182px;margin-top:6px}
   .tut-card{
     position:absolute;left:50%;top:4px;width:210px;height:106px;margin-left:-105px;
-    background:var(--sage-soft);border:1.5px solid var(--line);border-radius:14px;
+    background:var(--sage-soft);border:1.5px solid rgba(198,161,91,.55);border-radius:14px;
     animation:tutMove 6s ease-in-out infinite;
   }
   .tut-face{
@@ -194,7 +177,7 @@
   .tut-zone.z-left{animation:tutZoneLeft 6s ease-in-out infinite}
   .tut-dot{
     width:15px;height:15px;border-radius:50%;border:3px solid var(--green);
-    background:var(--lime);align-self:center;margin-bottom:26px;
+    background:var(--gold);align-self:center;margin-bottom:26px;
     animation:tutDot 6s ease-in-out infinite;
   }
   .tut-caps{position:absolute;left:0;right:0;bottom:0;height:46px}
@@ -210,21 +193,11 @@
     width:100%;background:var(--green);color:#fff;font-size:16px;font-weight:800;
     padding:13px 20px;border-radius:999px;min-height:50px;
   }
-  @media (prefers-color-scheme: dark){.tut-btn{background:var(--lime);color:#26320C}}
-  @keyframes tutMove{
-    0%,40%{transform:translateX(0)}
-    47%{transform:translateX(-36px)}
-    53%{transform:translateX(36px)}
-    60%,73%{transform:translateX(0)}
-    80%{transform:translateX(36px)}
-    86%{transform:translateX(-36px)}
-    93%,100%{transform:translateX(0)}
-  }
   @keyframes tutQ{0%,8%{opacity:1}14%,40%{opacity:0}46%,100%{opacity:1}}
   @keyframes tutA{0%,8%{opacity:0}14%,40%{opacity:1}46%,100%{opacity:0}}
-  @keyframes tutZoneMid{0%,28%{background:rgba(197,232,108,.5)}33%,100%{background:transparent}}
-  @keyframes tutZoneRight{0%,33%{background:transparent}38%,61%{background:rgba(197,232,108,.5)}66%,100%{background:transparent}}
-  @keyframes tutZoneLeft{0%,66%{background:transparent}71%,94%{background:rgba(197,232,108,.5)}100%{background:transparent}}
+  @keyframes tutZoneMid{0%,28%{background:rgba(198,161,91,.34)}33%,100%{background:transparent}}
+  @keyframes tutZoneRight{0%,33%{background:transparent}38%,61%{background:rgba(198,161,91,.34)}66%,100%{background:transparent}}
+  @keyframes tutZoneLeft{0%,66%{background:transparent}71%,94%{background:rgba(198,161,91,.34)}100%{background:transparent}}
   @keyframes tutDot{0%,4%{opacity:0;transform:scale(.6)}8%,14%{opacity:1;transform:scale(1.15)}20%,26%{opacity:1;transform:scale(.85)}30%,100%{opacity:0}}
   @keyframes tutCap1{0%,28%{opacity:1}33%,100%{opacity:0}}
   @keyframes tutCap2{0%,33%{opacity:0}38%,61%{opacity:1}66%,100%{opacity:0}}
@@ -262,10 +235,11 @@
     .tut-cap{opacity:0}
     .tut-cap.cap1{opacity:1}
   }
+  h1,h2,.home h1{font-family:"Clash Display",sans-serif;font-weight:600}
 </style>
 </head>
 <body>
-<a href="index.html#/flash-cards" aria-label="Back to Flash Cards" style="position:fixed;left:10px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#49651E;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(23,26,23,.25)">&#8592; Back<span style="font-weight:500;opacity:.85">to Flash Cards</span></a>
+<a href="index.html#/flash-cards" aria-label="Back to Flash Cards" style="position:fixed;left:10px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#0b3d2e;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(23,26,23,.25)">&#8592; Back<span style="font-weight:500;opacity:.85">to Flash Cards</span></a>
 
 <!-- ============ START ============ -->
 <main class="home" id="homeView">
