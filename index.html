@@ -2008,6 +2008,7 @@ function book3(t){
     document.getElementById('detail-semester').textContent=f.semester;
     document.getElementById('detail-type').textContent=f.type+' \u00b7 '+(f.format||'PDF');
     document.getElementById('detail-size').textContent=f.size;
+    document.getElementById('detail-size').parentNode.hidden=!f.size;
     if(window.setDetailViewer)window.setDetailViewer(f);
     go('resource');
   }
@@ -2296,7 +2297,7 @@ function book3(t){
        New Curriculum list, before the subjects: syllabus / course
        outline only, Coming Soon until Esum gives the files. */
     var curriculumFolder=rowBtn('',curriculumIcon(currentCurriculum),
-      'Curriculum','Syllabus / Course Outline &middot; Coming Soon',
+      'Curriculum','Syllabus / Course Outline &middot; '+(currentCurriculum==='Old Curriculum'?'3':'2')+' files',
       'data-study-curriculum-folder="1"','curriculum-row');
     document.getElementById('study-subject-list').innerHTML=
       curriculumFolder+subjects.map(function(name){
@@ -2442,19 +2443,51 @@ function book3(t){
       }).join('');
     go('study-types',subject);
   }
+
+  /* Curriculum files (Drive links given by Esum, 22 Dec 2026):
+     HEC Old in Old Curriculum, HEC New 2024 in New Curriculum,
+     KMU Course Outline in both, Annexures in Old. Each file opens
+     Resource Details with the viewer directly below the details. */
+  var CURR_KMU=['1rUCu64xH8v9tcD9aYR1_cJexcDCYXmmr', '1LcesDl8UNFu8qsR_xVzXYOXWirwrzPPh', '14RExIoIzIN1krIVHzfm1OrZrap0pSIfU', '1-FTbIhm6oicEVbpBJxk4xsLiOVGqsHf_', '1FcYNu2meSo8UPvlcJniW-Onplx9b4WIH', '1VdxTuceQZrH4kmD3JaupYESXuGUbEoDa', '1k5JT2tP3eK2A46O4Ya7kXDeOG8lkMuCd', '1tqwbW54Q-8nWvd2HNPwWzGy2c7F0cdhs'];
+  var CURR_OLD=['1IeobzobBpC-RwpOI1ApHDXbo_m-4ovUf', '1Yh03EEvv0AJ5FgGo-z1_mbA2l7DqIm4B', '15wfbn_nlKFwvSiNgo8C5PK_vL2HK9kEN', '1q2UPvj77MXsA9ctDRQ6_g_8wEhi-FOjV', '1ofrT7m1uGNAkpwfwJsqhLpeuUwRZBvEx', '1ubUW24WsTbElosdKwbX0BRVPBLHkEdb9', '1OoXWbhUsZq0jXf5_VBANkze8HUeXgraF', '1OX1nYyn9ODnxsm9eJd1-9CbdFz3aohVD'];
+  var CURR_NEW=['1j05zZcczMtX1S_MCyr5K6k_IDERNgPCU', '1kqfIgqf70WIKd4JC82eNZ-NSlEPCVsPS', '1GdxLunYRN9n3_pl0Czjrk_JfixcjigBn', '1Oe2GPa0-Id7yfxrA1dp7kFe-ArZzshA9', '1MH_EkcyKlomvbMO43HH3kPL61Lz1zCIB', '1xXNJQ1cSRmtkJcgwGD3VGg9hEE4KGiQU', '1lObXRbJmhV08G386Uq0GgjgP7DG1Fk-u', '1SEOgLI5DQRVoFDW6ai3h4TffTPOfwN3V'];
+  var CURR_ANNEX='1I9I8tX4otaxe4B50UTm-9FU-G9xNGSee';
+  function curriculumFiles(){
+    var m=/([1-8])(?:st|nd|rd|th)/.exec(currentSem);var n=m?+m[1]:1;
+    var isOld=currentCurriculum==='Old Curriculum';
+    var files=[{title:'BSN Semester '+n+' '+(isOld?'HEC Old Curriculum':'HEC New 2024 Curriculum'),
+      coverTitle:'Curriculum',author:'',platform:'TA SERIES',
+      semester:'Semester '+n,type:'Curriculum',format:'PDF',size:'',
+      driveId:(isOld?CURR_OLD:CURR_NEW)[n-1]},
+      {title:'BSN Semester '+n+' KMU Course Outline',
+      coverTitle:'Course Outline',author:'',platform:'TA SERIES',
+      semester:'Semester '+n,type:'Course Outline',format:'PDF',size:'',
+      driveId:CURR_KMU[n-1]}];
+    if(isOld)files.push({title:'BSN HEC Old Curriculum Annexures A-D',
+      coverTitle:'Annexures',author:'',platform:'TA SERIES',
+      semester:'Semester '+n,type:'Curriculum',format:'PDF',size:'',
+      driveId:CURR_ANNEX});
+    return files;
+  }
   function openStudyCurriculumFolder(){
     document.getElementById('study-curriculum-folder-line').textContent=
       currentSem+' \u00b7 '+currentCurriculum+' \u00b7 Syllabus / Course Outline.';
+    window._currFiles=curriculumFiles();
     document.getElementById('study-curriculum-folder-list').innerHTML=
-      '<div class="row sm is-soon" aria-disabled="true">'+
-        '<span class="icon">'+curriculumIcon(currentCurriculum)+'</span>'+
-        '<span class="row-text"><span class="row-title">Coming Soon</span>'+
-        '<span class="row-sub">Syllabus / Course Outline for '+
-        esc(currentSem)+' \u00b7 '+esc(currentCurriculum)+
-        ' will be added here.</span></span>'+
-        '<span class="soon">Coming<br>Soon</span></div>';
+      window._currFiles.map(function(f,i){
+        return '<button class="row file-row" type="button" data-curr-file="'+i+'">'+
+        '<span class="cover" aria-hidden="true">'+book3(f.coverTitle)+'</span>'+
+        '<span class="file-text"><span class="file-title">'+esc(f.title)+'</span>'+
+        '<span class="file-platform">TA SERIES</span>'+
+        '<span class="file-meta">'+esc(f.semester)+'</span>'+
+        '<span class="file-meta">'+esc(f.type)+' &middot; PDF</span></span></button>';
+      }).join('');
     go('study-curriculum-folder','Curriculum');
   }
+  document.getElementById('study-curriculum-folder-list').addEventListener('click',function(e){
+    var el=e.target.closest('[data-curr-file]');if(!el)return;
+    openResourceData(window._currFiles[+el.getAttribute('data-curr-file')]);
+  });
   document.getElementById('study-subject-list').addEventListener('click',function(e){
     if(e.target.closest('[data-study-curriculum-folder]')){
       openStudyCurriculumFolder();return;
