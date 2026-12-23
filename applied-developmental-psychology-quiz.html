@@ -171,13 +171,13 @@ h1.big em{font-style:normal;color:var(--teal)}
 .backbtn{background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:4px;padding:8px 14px;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm)}
 .chip{flex:1;text-align:center;font-size:12px;color:var(--muted);line-height:1.4}
 .chip b{color:var(--ink)}
-.scorepill{background:var(--card);border:1px solid var(--border);color:var(--ink);border-radius:4px;padding:7px 12px;font-size:13px;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.scorepill{background:transparent;border:0;color:var(--ink);border-radius:4px;padding:7px 12px;font-size:13px;white-space:nowrap;box-shadow:none;}
 .scorepill b{color:var(--teal-dark)}
 .prog{height:6px;background:var(--border);border-radius:6px;margin:8px 20px 16px;overflow:hidden;position:relative;z-index:2}
 .prog i{display:block;height:100%;background:var(--teal);border-radius:6px;transition:width .4s}
 .qcard{margin:2px 16px 18px;padding:22px 18px;position:relative;z-index:2;animation:pagein .45s ease;border-top:4px solid var(--teal)}
 @keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.qtag{display:inline-block;background:var(--teal-soft);color:var(--teal-dark);font-size:12px;font-weight:700;padding:6px 11px;border-radius:4px;margin-bottom:13px}
+.qtag{display:inline-block;background:transparent;color:var(--teal-dark);font-size:12px;font-weight:700;padding:6px 11px;border-radius:4px;margin-bottom:13px}
 .qtext{font-weight:700;font-size:20px;line-height:1.55;color:var(--ink)}
 .opts{margin-top:18px;display:flex;flex-direction:column;gap:11px}
 .opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--border);border-radius:6px;padding:14px;font-size:16px;line-height:1.45;cursor:pointer;color:var(--ink);transition:transform .45s,opacity .45s,background .25s,border-color .25s,box-shadow .25s;animation:optin .45s ease both}
@@ -211,9 +211,9 @@ h1.big em{font-style:normal;color:var(--teal)}
 .topbar2{display:flex;align-items:center;gap:10px;padding:6px 16px 14px}
 .logo{width:44px;height:44px;border-radius:6px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex:none}
 .brand{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:.02em}
-.brand-pill{margin-left:auto;background:var(--teal);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:4px}
+.brand-pill{margin-left:auto;background:transparent;color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:4px}
 .hero{padding:10px 20px 0;position:relative;z-index:2}
-.hero-badge{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--teal-dark);font-size:12px;font-weight:800;padding:7px 12px;border-radius:4px;box-shadow:var(--shadow-sm)}
+.hero-badge{display:inline-block;background:transparent;border:0;color:var(--teal-dark);font-size:12px;font-weight:800;padding:7px 12px;border-radius:4px;box-shadow:none;}
 .hero-h{font-size:40px;line-height:1.05;font-weight:900;margin:14px 0 10px;color:var(--ink)}
 .hero-h .b{color:var(--ink)}
 .hero-h .n{color:var(--teal)}
@@ -231,9 +231,9 @@ h1.big em{font-style:normal;color:var(--teal)}
 .sec-label{margin:18px 16px 2px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--teal-dark);text-transform:uppercase}
 .fcard{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow-sm);padding:14px 16px;cursor:pointer;width:100%}
 .fcard:active{transform:scale(.98)}
-.f-ico{flex:0 0 auto;width:52px;height:52px;border-radius:6px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
-.fcard.mock .f-ico{background:var(--blue)}
-.fcard.kmu .f-ico{background:var(--green)}
+.f-ico{flex:0 0 auto;width:52px;height:52px;border-radius:6px;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.fcard.mock .f-ico{background:transparent;}
+.fcard.kmu .f-ico{background:transparent;}
 .f-body{flex:1;min-width:0}
 .f-tag{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--teal-dark);text-transform:uppercase}
 .f-title{display:block;color:var(--ink);font-size:16px;font-weight:800;line-height:1.25}
@@ -261,6 +261,7 @@ h1.big em{font-style:normal;color:var(--teal)}
 }
 #splash h1{font-size:clamp(26px,7.5vw,38px);line-height:1.15;text-wrap:balance}
 
+footer.rd-f3{padding:20px 18px 14px;background:#f7f8f5;border-top:1px solid #dfe4da;text-align:center}.rd-f3-brand{font-size:19px;font-weight:850;letter-spacing:-.05em;color:#171a17}.rd-f3-line{margin:8px auto 0;color:#626960;font-size:14px;line-height:1.65;max-width:480px}.rd-f3-rule{width:44px;height:3px;background:#c5e86c;margin:16px auto 8px}.rd-f3-links,.rd-f3-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.rd-f3-links a,.rd-f3-social a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#171a17;text-decoration:none}.rd-f3-bottom{margin-top:8px;border-top:1px solid #dfe4da;padding:14px 0 0;color:#626960;font-size:12.5px}
 </style>
 <style>
 /* FULL Ready Design for old separate pages. Content and flows unchanged. */
@@ -292,7 +293,7 @@ p{line-height:1.65}
 .menu-btn,.wa-top,.icon-btn,.backbtn,.toggle-btn,.jump-sel,.clear-btn{
 border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#171a17!important;box-shadow:none!important;min-height:44px}
 .hero,.intro,.home{background:#f7f8f5!important;color:#171a17!important;box-shadow:none!important}
-.hero-arcs,.glass{display:none!important}
+.hero-arcs{display:none!important}
 .hero-kicker,.eyebrow,.sec-label,.kicker,.q-label,.t-label,.fc-chapter{
 color:#49651e!important;font-size:11px!important;font-weight:850!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 .hero p,.intro p,.home .sub,.page-head p{color:#525a50!important;line-height:1.65!important}
@@ -305,7 +306,7 @@ background:transparent!important;border:1px solid #dfe4da!important;border-radiu
 .card-grid{gap:16px!important}
 .card{padding:20px!important}
 .card:hover{transform:none!important;border-color:#c8d0c3!important}
-.tile,.mini-ic,.file-badge,.fico,.setup-ico{background:#edf3df!important;color:#49651e!important;border-radius:6px!important;box-shadow:none!important}
+.tile,.mini-ic,.file-badge,.fico,.setup-ico{background:transparent;color:#49651e!important;border-radius:6px!important;box-shadow:none;}
 .row,.ch-row,.topic-row,.optrow{
 background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important;
 box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a17!important}
@@ -315,7 +316,7 @@ box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a
 .row .body span,.row .row-hint,.ch-row .cnt,.tcount,.count,.count-line,.meta{color:#5e665c!important}
 .row .chev,.ch-row .num,.trank{color:#49651e!important}
 .badge,.tag,.chip,.repeat-badge,.scorepill{
-border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#424a41!important;box-shadow:none!important}
+border:0;border-radius:4px!important;background:transparent;color:#424a41!important;box-shadow:none;}
 .chip.teal,.chip.on,.toggle-btn.on,.optrow.on{background:#edf3df!important;border-color:#49651e!important;color:#171a17!important}
 .btn,.btn-teal,.hero-cta,.qbtn,.restart-btn,.tut-btn,.dl-btn{
 min-height:50px;border:1px solid #171a17!important;border-radius:4px!important;background:#171a17!important;
@@ -393,7 +394,7 @@ body{font-family:var(--sans)!important;font-size:16px;line-height:1.55}
 /* No pill buttons, no big rounded old cards anywhere */
 button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn,.backbtn,
 .toggle-btn,.jump-sel,.clear-btn,.test-back,.why-btn,.rd-primary,.primary-link,.secondary-link,
-.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none!important}
+.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none;}
 .card,.panel,.results-intro,.res-note,.viewer-note,.rationale,.gpa-result,.flash-card,.flashcard,
 .test-card,.wall-card,.why-empty,.student-details,.scale-card,.note,.result-box,.stat,.option,.opt{
   box-shadow:none!important}
@@ -476,18 +477,18 @@ footer.rd-f3,footer.f3,.site-footer{background:#f7f8f5!important;border-top:1px 
 :root{--pill:6px;--r-md:6px;--r-lg:6px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
 --sunken:#f7f8f5;--border:#dfe4da;--why:#edf3df;--shadow-sm:none;--shadow-md:none}
 .row,.qcard,.intro,.glass,.setupinfo,.note-box,.why,.qzopt,.opt,.stat,.tile,.fico{
-  box-shadow:none!important}
+  box-shadow:none;}
 .row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important}
 .qcard,.intro,.glass,.setupinfo{background:transparent!important;border:1px solid #dfe4da!important;border-radius:8px!important}
 .note-box,.why{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#424a41!important}
-.fico,.tile{background:#edf3df!important;color:#49651e!important;border:1px solid #c8d0c3!important;border-radius:4px!important}
+.fico,.tile{background:transparent;color:#49651e!important;border:0;border-radius:4px!important}
 .search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}
 .qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:transparent!important}
 .brand-mark{border-radius:4px!important;background:#171a17!important}
 .site-nav a{border-radius:4px!important}
 /* Full sample gaps: separate pages */
 .wa-top{display:none!important}
-.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none!important}
+.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none;}
 .folder-ico{color:#49651e!important}
 .pv-logo{background:transparent!important;border:0!important;box-shadow:none!important}
 .pv-logo img{mix-blend-mode:multiply;object-fit:contain}
@@ -501,7 +502,7 @@ a[href="index.html#/flash-cards"]{display:none!important}
 <body>
 <div id="app">
   <header class="site-header"><div class="site-header-in">
-    <a class="brand" href="index.html"><span class="brand-mark">TA</span><span class="brand-name">TA <em>SERIES</em></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">TA</span><span class="brand-name">SERIES</span></a>
     <details class="menu"><summary class="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
     <nav class="menu-list" aria-label="Site menu"><a href="index.html">Home</a><a href="material.html">Study Materials</a><a href="examination.html#results">Examination Results</a><a href="examination.html#gpa">GPA &amp; CGPA Calculator</a></nav></details>
   </div></header>
