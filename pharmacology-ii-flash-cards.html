@@ -8,9 +8,9 @@
 <title>Pharmacology-II · Flash Cards — All 21 Chapters</title>
 <style>
   :root{
-    --sage:#faf7f0;
+    --sage:#f7f8f5;
     --sage-soft:#f6f0df;
-    --card:#fffdf8;
+    --card:transparent;
     --ink:#1c2b23;
     --ink-soft:#5a6b60;
     --grey:#8a978e;
@@ -54,7 +54,7 @@
   .ch-list{display:flex;flex-direction:column;gap:10px;margin-top:22px}
   .ch-row{
     display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
     padding:13px 16px;box-shadow:0 2px 8px rgba(11,61,46,.05);
   }
   .ch-row .num{flex:none;font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--green);min-width:80px}
@@ -63,24 +63,24 @@
 
   /* ---------- PLAYER ---------- */
   .player{
-    position:fixed;inset:0;z-index:50;background:var(--sage);
+    position:fixed;inset:0;z-index:50;background:#f7f8f5;
     display:flex;flex-direction:column;
-    padding:6px 16px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:12px 16px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   .player[hidden]{display:none}
-  .p-top{display:flex;align-items:center;gap:10px;min-height:44px}
+  .p-top{display:flex;align-items:flex-start;gap:10px;min-height:52px;padding-top:4px}
   .icon-btn{
     display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;
-    padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+    padding:8px 14px;border-radius:6px;background:var(--card);border:1px solid var(--line);
     font-size:14px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(11,61,46,.07);
     justify-content:center;margin-left:auto;
   }
   .icon-btn .arr{font-size:19px;line-height:1}
   .p-title{min-width:0}
-  .p-title .sysname{font-size:14.5px;font-weight:800;line-height:1.3}
-  .p-title .progress{font-size:13px;color:var(--grey);font-weight:600;margin-top:2px;white-space:nowrap}
-  .bar{height:6px;border-radius:999px;background:var(--line);margin:8px 2px 0;overflow:hidden}
-  .bar i{display:block;height:100%;background:var(--green-bright);border-radius:999px;transition:width .3s ease;width:5%}
+  .p-title .sysname{font-size:14.5px;font-weight:800;line-height:1.4}
+  .p-title .progress{font-size:13px;line-height:1.45;color:var(--grey);font-weight:600;margin-top:4px;white-space:nowrap}
+  .bar{height:6px;border-radius:4px;background:var(--line);margin:8px 2px 0;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green-bright);border-radius:4px;transition:width .3s ease;width:5%}
 
   .stage{
     flex:1;display:flex;align-items:flex-start;justify-content:center;position:relative;margin-top:10px;
@@ -125,7 +125,7 @@
 
   .ans-text{font-size:clamp(20px,5.2vw,24px);line-height:1.4;font-weight:700;margin:0;color:var(--ink)}
   .cue{
-    margin-top:22px;background:var(--cue-bg);border-radius:16px;padding:14px 16px;
+    margin-top:22px;background:var(--cue-bg);border-radius:6px;padding:14px 16px;
   }
   .cue .t-label{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;display:block;margin-bottom:5px}
   .cue p{margin:0;font-size:16.5px;line-height:1.5;font-weight:600;color:var(--ink)}
@@ -147,14 +147,14 @@
   }
   .tut-overlay[hidden]{display:none}
   .tut-box{
-    background:var(--card);border-radius:22px;box-shadow:var(--shadow);
+    background:#f7f8f5;border:1px solid #c8d0c3;border-radius:6px;box-shadow:var(--shadow);
     width:100%;max-width:330px;padding:22px 20px 18px;text-align:center;margin:auto;
   }
   .tut-title{font-size:17px;font-weight:700;line-height:1.4;padding-top:2px;margin:0 0 4px}
   .tut-stage{position:relative;height:182px;margin-top:6px}
   .tut-card{
     position:absolute;left:50%;top:4px;width:210px;height:106px;margin-left:-105px;
-    background:var(--sage-soft);border:1.5px solid rgba(198,161,91,.55);border-radius:14px;
+    background:var(--sage-soft);border:1.5px solid rgba(198,161,91,.55);border-radius:6px;
     animation:tutMove 6s ease-in-out infinite;
   }
   .tut-face{
@@ -169,7 +169,7 @@
   }
   .tut-zone{
     flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;
-    font-size:17px;font-weight:800;color:var(--green);border-radius:14px;
+    font-size:17px;font-weight:800;color:var(--green);border-radius:6px;
   }
   .tut-zone.z-mid{animation:tutZoneMid 6s ease-in-out infinite}
   .tut-zone.z-right{animation:tutZoneRight 6s ease-in-out infinite}
@@ -190,7 +190,7 @@
   .tut-note{font-size:13.5px;line-height:1.45;color:var(--grey);margin:2px 0 14px}
   .tut-btn{
     width:100%;background:var(--green);color:#fff;font-size:16px;font-weight:800;
-    padding:13px 20px;border-radius:12px;min-height:50px;
+    padding:13px 20px;border-radius:6px;min-height:50px;
   }
   @keyframes tutQ{0%,8%{opacity:1}14%,40%{opacity:0}46%,100%{opacity:1}}
   @keyframes tutA{0%,8%{opacity:0}14%,40%{opacity:1}46%,100%{opacity:0}}
@@ -209,7 +209,7 @@
   .done-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
   .restart-btn{
     background:var(--card);color:var(--ink);font-size:15px;font-weight:700;
-    padding:12px 26px;border-radius:12px;min-height:48px;min-width:240px;
+    padding:12px 26px;border-radius:6px;min-height:48px;min-width:240px;
     border:1.5px solid var(--line);
   }
   /* Short and landscape screens: give the card the room back */
@@ -238,7 +238,7 @@
 </style>
 <style>
 /* FULL Ready Design for old separate pages. Content and flows unchanged. */
-:root{--bg:#f7f8f5;--paper:#f7f8f5;--surface:#ffffff;--card:#ffffff;--white:#ffffff;
+:root{--bg:#f7f8f5;--paper:#f7f8f5;--surface:#f7f8f5;--card:transparent;--white:#f7f8f5;
 --ink:#171a17;--text:#171a17;--muted:#5e665c;--faint:#8a9187;--line:#dfe4da;--line-dark:#c8d0c3;
 --border:#dfe4da;--primary:#49651e;--brand:#49651e;--teal:#49651e;--accent:#c5e86c;--lime:#c5e86c;
 --green:#49651e;--green-soft:#edf3df;--soft:#edf3df;--gold:#c5e86c;--deep:#171a17;--navy:#171a17;
@@ -271,8 +271,8 @@ border:1px solid #c8d0c3!important;border-radius:4px!important;background:transp
 color:#49651e!important;font-size:11px!important;font-weight:850!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 .hero p,.intro p,.home .sub,.page-head p{color:#525a50!important;line-height:1.65!important}
 .stats-card,.panel,.card,.qcard,.note-box,.sheet,.tut-box,.done-wrap{
-background:#fff!important;border:1px solid #dfe4da!important;border-radius:8px!important;box-shadow:none!important}
-.raise,.sunk{background:#fff!important;box-shadow:none!important;border:1px solid #dfe4da!important}
+background:transparent!important;border:1px solid #dfe4da!important;border-radius:8px!important;box-shadow:none!important}
+.raise,.sunk{background:transparent!important;box-shadow:none!important;border:1px solid #dfe4da!important}
 .section{padding:32px 0!important}
 .sec-head{margin-bottom:16px!important}
 .sec-head h2::before{background:#c5e86c!important}
@@ -284,12 +284,12 @@ background:#fff!important;border:1px solid #dfe4da!important;border-radius:8px!i
 background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important;
 box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a17!important}
 .row:first-child,.ch-row:first-child{border-top:1px solid #c8d0c3!important}
-.row:hover,.ch-row:hover,.topic-row:hover,.optrow:hover{background:#fff!important;transform:none!important}
+.row:hover,.ch-row:hover,.topic-row:hover,.optrow:hover{background:var(--soft,#edf3df)!important;transform:none!important}
 .row .body b,.row .fname,.ch-row .ttl,.tname{color:#171a17!important;font-weight:720!important;line-height:1.4!important}
 .row .body span,.row .row-hint,.ch-row .cnt,.tcount,.count,.count-line,.meta{color:#5e665c!important}
 .row .chev,.ch-row .num,.trank{color:#49651e!important}
 .badge,.tag,.chip,.repeat-badge,.scorepill{
-border:1px solid #c8d0c3!important;border-radius:4px!important;background:#fff!important;color:#424a41!important;box-shadow:none!important}
+border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#424a41!important;box-shadow:none!important}
 .chip.teal,.chip.on,.toggle-btn.on,.optrow.on{background:#edf3df!important;border-color:#49651e!important;color:#171a17!important}
 .btn,.btn-teal,.hero-cta,.qbtn,.restart-btn,.tut-btn,.dl-btn{
 min-height:50px;border:1px solid #171a17!important;border-radius:4px!important;background:#171a17!important;
@@ -300,7 +300,7 @@ background:#49651e!important;border-color:#49651e!important;color:#fff!important
 background:transparent!important;border:1px solid #c8d0c3!important;color:#171a17!important;box-shadow:none!important}
 .qbtn.grad{background:#171a17!important}
 .search,.filters select,input,select,textarea{
-border:1px solid #c8d0c3!important;border-radius:4px!important;background:#fff!important;color:#171a17!important;box-shadow:none!important}
+border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#171a17!important;box-shadow:none!important}
 .search input{border:0!important;background:transparent!important}
 input:focus,select:focus,textarea:focus,.search:focus-within{border-color:#49651e!important;outline:3px solid #edf3df!important}
 .crumbs,.crumbs a{color:#5e665c!important}
@@ -313,7 +313,7 @@ input:focus,select:focus,textarea:focus,.search:focus-within{border-color:#49651
 font-size:16.5px!important;font-weight:730!important;line-height:1.55!important;color:#171a17!important}
 .opts,.options{display:grid;gap:8px}
 .opt,.option{display:flex;gap:12px;align-items:flex-start;min-height:54px;padding:14px 16px!important;
-background:#fff!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#171a17!important;box-shadow:none!important}
+background:transparent!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#171a17!important;box-shadow:none!important}
 .opt:hover,.option:hover{border-color:#c8d0c3!important}
 .opt .ol,.option .ol{flex:none;width:28px;height:28px;border-radius:4px!important;background:#edf3df!important;color:#49651e!important;font-weight:800}
 .opt.correct,.option.correct{background:#edf3df!important;border-color:#49651e!important}
@@ -324,7 +324,7 @@ background:#fff!important;border:1px solid #dfe4da!important;border-radius:6px!i
 .why b,.setupinfo b{color:#49651e!important}
 .prog,.bar,.progress,.tbar{height:6px!important;background:#dfe4da!important;border-radius:3px!important;overflow:hidden}
 .prog i,.bar i,.progress i,.tfill{background:#49651e!important;border-radius:3px!important}
-.radio{border-color:#c8d0c3!important;background:#fff!important}
+.radio{border-color:#c8d0c3!important;background:transparent!important}
 .optrow.on .radio{background:#49651e!important;border-color:#49651e!important}
 .star-btn.on,.fav-btn.on{color:#49651e!important}
 mark{background:#c5e86c!important;color:#171a17!important}
@@ -336,15 +336,15 @@ mark{background:#c5e86c!important;color:#171a17!important}
 .player{background:#f7f8f5!important}
 .p-title{color:#171a17!important}
 .p-title .progress{color:#5e665c!important}
-.card-wrap .card,.flashcard{background:#fff!important;border:1px solid #c8d0c3!important;border-radius:8px!important;box-shadow:none!important}
-.face{background:#fff!important;color:#171a17!important}
+.card-wrap .card,.flashcard{background:transparent!important;border:1px solid #c8d0c3!important;border-radius:8px!important;box-shadow:none!important}
+.face{background:transparent!important;color:#171a17!important}
 .q-text{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(26px,7vw,38px)!important;font-weight:500!important;line-height:1.18!important}
 .ans-text{color:#424a41!important;line-height:1.7!important}
 .tap-hint{color:#5e665c!important}
 .cue,.words{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important}
 .tut-overlay{background:rgba(23,26,23,.72)!important}
 .tut-face{border-radius:8px!important}
-.tut-face.q{background:#fff!important}.tut-face.a{background:#edf3df!important}
+.tut-face.q{background:transparent!important}.tut-face.a{background:#edf3df!important}
 .tut-zone{border-radius:6px!important}
 .done-btns{gap:12px!important}
 @media (max-width:680px){
@@ -357,7 +357,7 @@ mark{background:#c5e86c!important;color:#171a17!important}
 }
 
 /* FULL complete-sample design, nothing old (2026-12-23, Esum) */
-:root{--ink:#171a17;--muted:#626960;--paper:#f7f8f5;--bg:#f7f8f5;--surface:#fff;--white:#fff;
+:root{--ink:#171a17;--muted:#626960;--paper:#f7f8f5;--bg:#f7f8f5;--surface:#f7f8f5;--white:#f7f8f5;
 --line:#dfe4da;--line-dark:#c8d0c3;--lime:#c5e86c;--gold:#c5e86c;--green:#49651e;--primary:#49651e;
 --green-soft:#edf3df;--soft:#edf3df;--deep:#171a17;--shadow:none;--radius:6px;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -371,8 +371,8 @@ button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn
 .card,.panel,.results-intro,.res-note,.viewer-note,.rationale,.gpa-result,.flash-card,.flashcard,
 .test-card,.wall-card,.why-empty,.student-details,.scale-card,.note,.result-box,.stat,.option,.opt{
   box-shadow:none!important}
-.card,.panel,.gpa-result,.flash-card,.flashcard{border:1px solid #dfe4da!important;border-radius:8px!important;background:#fff!important}
-.results-intro,.res-note,.viewer-note,.rationale,.note{border:1px solid #dfe4da!important;border-radius:6px!important;background:#fff!important}
+.card,.panel,.gpa-result,.flash-card,.flashcard{border:1px solid #dfe4da!important;border-radius:8px!important;background:transparent!important}
+.results-intro,.res-note,.viewer-note,.rationale,.note{border:1px solid #dfe4da!important;border-radius:6px!important;background:transparent!important}
 .why-empty{background:transparent!important;border:0!important;border-top:1px solid #c8d0c3!important;
   border-bottom:1px solid #dfe4da!important;border-radius:0!important;padding:24px 2px!important;text-align:left!important}
 .why-empty::before{display:none!important}
@@ -403,7 +403,7 @@ button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn
 /* Rows: sample open rows, clean icons, no tray/box */
 .list{border-top:1px solid #c8d0c3!important}
 .row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important;box-shadow:none!important}
-.row:hover,.row:active{background:#fff!important;transform:none!important}
+.row:hover,.row:active{background:var(--soft,#edf3df)!important;transform:none!important}
 .row .icon svg{filter:none!important}
 .curriculum-row .icon,.gpa-row .icon{width:40px!important;height:40px!important}
 .curriculum-row .icon svg,.gpa-row .icon svg{width:40px!important;height:40px!important}
@@ -426,7 +426,7 @@ img.logo,img.uni-logo,img.exam-logo{mix-blend-mode:multiply;object-fit:contain;b
   background:transparent!important;color:#171a17!important;font-weight:750!important}
 .viewer-bar .vdl{background:#171a17!important;border-color:#171a17!important;color:#fff!important}
 .viewer-bar .vdl:hover{background:#49651e!important;border-color:#49651e!important}
-.viewer-frame{border:1px solid #c8d0c3!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
+.viewer-frame{border:1px solid #c8d0c3!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important}
 .detail-title{text-align:left!important}
 .detail-cover{margin:0 0 16px!important}
 /* Breadcrumb sample arrangement */
@@ -447,23 +447,22 @@ footer.rd-f3,footer.f3,.site-footer{background:#f7f8f5!important;border-top:1px 
   .uni-tile{width:56px!important}.intl-tile{width:64px!important}
   .crumbs{padding:12px 18px 0}
 }
-:root{--pill:4px;--r-md:8px;--r-lg:8px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
+:root{--pill:6px;--r-md:6px;--r-lg:6px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
 --sunken:#f7f8f5;--border:#dfe4da;--why:#edf3df;--shadow-sm:none;--shadow-md:none}
 .row,.qcard,.intro,.glass,.setupinfo,.note-box,.why,.qzopt,.opt,.stat,.tile,.fico{
   box-shadow:none!important}
 .row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important}
-.qcard,.intro,.glass,.setupinfo{background:#fff!important;border:1px solid #dfe4da!important;border-radius:8px!important}
+.qcard,.intro,.glass,.setupinfo{background:transparent!important;border:1px solid #dfe4da!important;border-radius:8px!important}
 .note-box,.why{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#424a41!important}
 .fico,.tile{background:#edf3df!important;color:#49651e!important;border:1px solid #c8d0c3!important;border-radius:4px!important}
-.search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important}
-.qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:#fff!important}
+.search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}
+.qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:transparent!important}
 .brand-mark{border-radius:4px!important;background:#171a17!important}
 .site-nav a{border-radius:4px!important}
 /* Full sample gaps: separate pages */
 .wa-top{display:none!important}
 .t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none!important}
 .folder-ico{color:#49651e!important}
-.badge.soon,.soon-badge{display:none!important}
 .pv-logo{background:transparent!important;border:0!important;box-shadow:none!important}
 .pv-logo img{mix-blend-mode:multiply;object-fit:contain}
 .site-footer,footer{background:#f7f8f5!important;border-top:1px solid #dfe4da!important;text-align:center!important;box-shadow:none!important}
@@ -474,7 +473,7 @@ a[href="index.html#/flash-cards"]{display:none!important}
 </style>
 </head>
 <body>
-<a href="index.html#/flash-cards" aria-label="Back to Flash Cards" style="position:fixed;left:10px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#0b3d2e;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(23,26,23,.25)">&#8592; Back<span style="font-weight:500;opacity:.85">to Flash Cards</span></a>
+<a class="flash-back-link" href="index.html#/flash-cards" aria-label="Back to Flash Cards" style="position:fixed;left:10px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;background:#0b3d2e;color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;padding:10px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(23,26,23,.25)">&#8592; Back<span style="font-weight:500;opacity:.85">to Flash Cards</span></a>
 
 <!-- ============ START ============ -->
 <main class="home" id="homeView">
@@ -536,6 +535,7 @@ a[href="index.html#/flash-cards"]{display:none!important}
   <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
 </section>
 
+<script>if(location.search.indexOf("app=1")>-1){var bl=document.querySelector(".flash-back-link");if(bl)bl.style.display="none";}</script>
 <script>
 (function(){
   "use strict";
