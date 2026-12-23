@@ -465,3 +465,17 @@ mark{background:#c5e86c!important;color:#171a17!important}
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 
+
+/* Demo mistake fixes (2026-12-23, Esum: fix all) */
+.wa-top,.wa-head,.back-fab{display:none!important}
+.site-footer,footer.rd-f3{background:#f7f8f5!important;border-top:1px solid #dfe4da!important;color:#5e665c!important;box-shadow:none!important}
+footer.rd-f3{margin-top:0;padding:24px 18px 16px;text-align:center}
+.rd-f3-brand{font-size:19px;font-weight:850;letter-spacing:-.05em;color:#171a17}
+.rd-f3-line{margin:8px auto 0;color:#5e665c;font-size:14px;line-height:1.65;max-width:480px}
+.rd-f3-rule{width:44px;height:3px;background:#c5e86c;margin:16px auto 8px}
+.rd-f3-links,.rd-f3-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+.rd-f3-links a,.rd-f3-social a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#171a17;text-decoration:none}
+.rd-f3-bottom{margin-top:8px;border-top:1px solid #dfe4da;padding:16px 0 0}
+.rd-f3-bottom .copy{color:#5e665c;font-size:12.5px;line-height:1.5}
+.uni-tile{background:transparent!important;border:0!important}
+.uni-tile img{object-fit:contain;background:transparent}
