@@ -704,8 +704,8 @@
   .viewer-note{background:var(--soft);border:1.5px solid var(--line);border-radius:6px;padding:14px;line-height:1.55}
   .dl-badge{color:var(--deep);font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-  .chip{min-height:40px;padding:0 13px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit}
-  .chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .chip{min-height:40px;padding:0 13px;border-radius:6px;border:0;background:transparent;color:var(--ink);font:inherit}
+  .chip[aria-pressed="true"]{background:transparent;color:#fff;border-color:var(--deep)}
   .stars{display:flex;gap:4px;margin:8px 0}
   .star{width:44px;height:44px;border:0;background:none;font-size:28px;color:#c8d0c3}
   .star.on{color:var(--gold)}
@@ -1353,8 +1353,8 @@
   .contact-actions a:hover{color:var(--green);background:var(--soft,#edf3df)}
   .contact-actions a span:last-child{color:var(--green);font-size:13px;font-weight:750}
   .chips{gap:8px;margin:12px 0 16px}
-  .chip{min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--line-dark);background:transparent;color:var(--ink);font-weight:650}
-  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip{min-height:44px;padding:0 14px;border-radius:4px;border:0;background:transparent;color:var(--ink);font-weight:650}
+  .chip[aria-pressed="true"]{background:transparent;border-color:var(--ink);color:#fff}
   .stars{gap:4px;margin:8px 0 16px}
   .star{color:var(--line-dark)}
   .star.on{color:var(--green)}
@@ -1470,7 +1470,7 @@ body{font-family:var(--sans)!important;font-size:16px;line-height:1.55}
 /* No pill buttons, no big rounded old cards anywhere */
 button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn,.backbtn,
 .toggle-btn,.jump-sel,.clear-btn,.test-back,.why-btn,.rd-primary,.primary-link,.secondary-link,
-.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none!important}
+.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none;}
 .card,.panel,.results-intro,.res-note,.viewer-note,.rationale,.gpa-result,.flash-card,.flashcard,
 .test-card,.wall-card,.why-empty,.student-details,.scale-card,.note,.result-box,.stat,.option,.opt{
   box-shadow:none!important}
@@ -1556,18 +1556,18 @@ footer.rd-f3,footer.f3,.site-footer{background:#f7f8f5!important;border-top:1px 
 :root{--pill:6px;--r-md:6px;--r-lg:6px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
 --sunken:#f7f8f5;--border:#dfe4da;--why:#edf3df;--shadow-sm:none;--shadow-md:none}
 .row,.qcard,.intro,.glass,.setupinfo,.note-box,.why,.qzopt,.opt,.stat,.tile,.fico{
-  box-shadow:none!important}
+  box-shadow:none;}
 .row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important}
 .qcard,.intro,.glass,.setupinfo{background:transparent!important;border:1px solid #dfe4da!important;border-radius:8px!important}
 .note-box,.why{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#424a41!important}
-.fico,.tile{background:#edf3df!important;color:#49651e!important;border:1px solid #c8d0c3!important;border-radius:4px!important}
+.fico,.tile{background:transparent;color:#49651e!important;border:0;border-radius:4px!important}
 .search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}
 .qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:transparent!important}
 .brand-mark{border-radius:4px!important;background:#171a17!important}
 .site-nav a{border-radius:4px!important}
 /* Full sample gaps: separate pages */
 .wa-top{display:none!important}
-.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none!important}
+.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none;}
 .folder-ico{color:#49651e!important}
 .pv-logo{background:transparent!important;border:0!important;box-shadow:none!important}
 .pv-logo img{mix-blend-mode:multiply;object-fit:contain}
