@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="TA SERIES — free BS Nursing study library: study materials, solved past papers, practice MCQs, flash cards, examination results, GPA calculator and international nursing exams.">
-<meta name="theme-color" content="#0b3d2e">
+<meta name="theme-color" content="#f7f8f5">
 <meta property="og:title" content="TA SERIES – Free BS Nursing Study Library">
 <meta property="og:description" content="Nursing Knowledge, Beyond Boundaries. Study materials, past papers, practice tests, results and GPA tools for BS Nursing students.">
 <meta property="og:type" content="website">
@@ -1027,6 +1027,87 @@
   footer{padding-bottom:24px}
   body.has-back footer{padding-bottom:24px}
   .back-fab{bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+
+  /* ===== Ready Design theme layer (2026-12-23, Esum approved demo apply) =====
+     Paper / ink / lime / green, Georgia headings. Structure, routes and
+     real data unchanged; inner pages restyled only. */
+  :root{--bg:#f7f8f5;--white:#ffffff;--ink:#171a17;--muted:#5e665c;--faint:#8a9187;
+    --primary:#49651e;--deep:#171a17;--soft:#eef3e4;--gold:#c5e86c;
+    --line:rgba(23,26,23,.14);--shadow:none;--glyph:#49651e;--accent:#c5e86c;--cut:#f7f8f5}
+  html{background:#f7f8f5}
+  body{background:#f7f8f5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .shell{background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+  header{background:rgba(247,248,245,.97)}
+  h1,h2,h3,.page-head h1,.sec-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.03em}
+  .page-head h1{font-size:clamp(26px,7vw,34px);line-height:1.12}
+  .sec-head h2{font-size:clamp(22px,6vw,28px);line-height:1.15}
+  .list{gap:0}
+  .row{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
+    box-shadow:none;min-height:64px;padding:12px 2px}
+  .row:first-child{border-top:1px solid var(--line)}
+  .search-field{border-radius:4px;background:#fff}
+  .search-btn{background:var(--gold);color:var(--ink);border-radius:4px;box-shadow:none}
+  .btn{border-radius:4px}
+  .back-fab{border-radius:6px}
+  .brand-main{font-size:21px;font-weight:850;letter-spacing:-.06em;color:var(--ink)}
+  .brand-sub{font-size:10px;font-weight:750;letter-spacing:.18em;color:var(--primary);margin-left:8px;white-space:nowrap}
+  @media (max-width:430px){.brand-main{font-size:17px}.brand-sub{font-size:7.5px;letter-spacing:.11em;margin-left:6px}}
+  /* Home — Ready Design, 4/8 spacing */
+  .rd-wrap{padding:0 18px}
+  .rd-hero{padding:16px 0 32px}
+  .rd-eyebrow{display:flex;align-items:center;gap:8px;color:var(--primary);font-size:11px;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .rd-eyebrow::before{content:"";width:20px;height:2px;background:var(--gold);flex:0 0 auto}
+  @media (max-width:430px){.rd-eyebrow{font-size:clamp(7.5px,2.5vw,11px);letter-spacing:.12em;gap:8px}}
+  .rd-hero h1{margin:12px 0 0;font-size:clamp(38px,10vw,56px);line-height:1.1;letter-spacing:-.04em}
+  .rd-hero h1 .h-line{display:block;white-space:nowrap}
+  .rd-hero-copy{margin:16px 0 0;color:var(--muted);font-size:16px;line-height:1.65;max-width:560px}
+  .rd-hero-actions{margin-top:24px}
+  .rd-primary{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border:0;
+    padding:16px 20px;font-size:15px;font-weight:700;border-radius:4px;min-height:52px}
+  .rd-primary .arr{color:var(--gold)}
+  .rd-area{border-top:1px solid var(--line);padding:16px 0 16px}
+  .rd-num{display:flex;align-items:center;gap:10px;color:var(--primary);font-size:11px;font-weight:850;letter-spacing:.1em}
+  .rd-num::after{content:"";width:30px;height:2px;background:var(--gold)}
+  .rd-area h3{margin:8px 0 0;font-size:27px;line-height:1.1}
+  .rd-area p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.65;max-width:480px}
+  .rd-links{margin-top:16px;display:grid}
+  .rd-links button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+    min-height:45px;padding:12px 2px;background:none;border:0;border-bottom:1px solid var(--line);
+    font-size:13px;font-weight:700;color:var(--ink);text-align:left}
+  .rd-links button:first-child{border-top:1px solid var(--line)}
+  .rd-links .arr{color:var(--primary);font-size:13px}
+  .rd-search{padding:32px 0 0}
+  .rd-search h3{margin:0;font-size:26px;line-height:1.15}
+  .rd-search .rd-search-line{margin:8px 0 0;color:var(--muted);font-size:13px}
+  .rd-search form{margin-top:16px}
+  .rd-about{padding:32px 0 32px}
+  .rd-about-label{color:var(--primary);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+  .rd-about h2{margin:8px 0 0;font-size:clamp(25px,3.2vw,36px);line-height:1.08;max-width:560px}
+  .rd-about-copy{margin-top:12px;color:var(--muted);font-size:13.5px;line-height:1.75;max-width:620px}
+  .rd-text-link{display:inline-block;margin-top:16px;background:none;border:0;padding:0;color:var(--primary);
+    font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+  /* Beyond the Classroom */
+  .rd-prose{padding:16px 0 32px;max-width:640px}
+  .rd-prose h3{margin:24px 0 8px;font-size:23px;line-height:1.18}
+  .rd-prose h3:first-child{margin-top:0}
+  .rd-prose p,.rd-prose li{color:#424a41;font-size:15px;line-height:1.7}
+  .rd-prose p{margin:0 0 12px}
+  .rd-prose ul{margin:0 0 12px;padding-left:20px}
+  /* Footer 3 — minimal centered, no SAMPLE tag on demo */
+  footer.rd-f3{margin-top:0;padding:24px 18px 16px;background:var(--white);border-top:1px solid var(--line);text-align:center}
+  .rd-f3-brand{font-size:21px;font-weight:850;letter-spacing:-.05em;color:var(--ink)}
+  .rd-f3-line{margin:8px auto 0;color:var(--muted);font-size:14px;line-height:1.65;max-width:480px}
+  .rd-f3-rule{width:44px;height:3px;background:var(--gold);margin:16px auto 8px}
+  .rd-f3-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+  .rd-f3-links button{display:inline-flex;align-items:center;min-height:46px;background:none;border:0;padding:0;
+    font-size:14px;font-weight:680;color:var(--ink)}
+  .rd-f3-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+  .rd-f3-social a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:730;
+    color:var(--ink);text-decoration:none}
+  .rd-f3-social .arr{color:var(--primary);margin-left:4px}
+  .rd-f3-bottom{margin-top:8px;border-top:1px solid var(--line);padding:16px 0 0}
+  .rd-f3-bottom .copy{color:var(--muted);font-size:12.5px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1464,13 +1545,9 @@
 <div class="shell">
   <header>
     <a class="brand" href="#" data-go="home" aria-label="TA SERIES home">
-      <span class="ta-tile">TA</span>
-      <span class="brand-text"><span class="series">SERIES</span><span class="tag">The Full Spectrum of Nursing.</span></span>
+      <span class="brand-main">TA SERIES</span><span class="brand-sub">NURSING EDUCATION</span>
     </a>
     <div class="head-actions">
-      <button class="head-search" id="head-search-btn" type="button" aria-label="Search" hidden>
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="27" cy="27" r="16" class="ia"/><path d="M39 39L53 53" class="ib"/></svg>
-      </button>
       <a class="wa-head" href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener" aria-label="WhatsApp channel">WA</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
         <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 18h42" class="ia"/><path d="M11 32h42" class="ib"/><path d="M11 46h42" class="ia"/></svg>
@@ -1494,113 +1571,100 @@
       <button type="button" data-go="contact"><span class="m-num">14</span>Contact<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
     </nav>
   </header>
-  <div id="head-searchbar">
-    <form class="search-row flush" id="head-search-form">
-      <label class="sr-only" for="head-search-input">Search this page</label>
-      <input id="head-search-input" class="search-field" type="search" placeholder="Search this page..." autocomplete="off">
-      <button class="search-btn" type="submit">Search</button>
-    </form>
-  </div>
-
   <main>
   <!-- ============ HOME ============ -->
   <div class="view" id="view-home">
-    <div class="hero">
-      <h1>Nursing Knowledge,<br><span class="hl">Beyond</span> Boundaries.</h1>
-      <p>A growing hub of knowledge, resources and opportunities from across the world of nursing.</p>
+    <div class="rd-wrap">
+      <section class="rd-hero">
+        <div class="rd-eyebrow">A learning platform for nursing students</div>
+        <h1><span class="h-line">Nursing</span><span class="h-line">Beyond Boundaries.</span></h1>
+        <p class="rd-hero-copy">Study resources, examination support and professional pathways, brought together in one focused space for BS Nursing students.</p>
+        <div class="rd-hero-actions"><button class="rd-primary" type="button" data-go="beyond">Beyond the Classroom <span class="arr" aria-hidden="true">&#8599;</span></button></div>
+      </section>
+
+      <article class="rd-area">
+        <span class="rd-num">01</span>
+        <h3>Study Library</h3>
+        <p>Find learning materials organised around subjects, semesters and nursing coursework.</p>
+        <div class="rd-links">
+          <button type="button" data-go="study">Study materials <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" data-go="past">Past papers <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" data-go="flash">Flash cards <span class="arr" aria-hidden="true">&#8599;</span></button>
+        </div>
+      </article>
+
+      <article class="rd-area">
+        <span class="rd-num">02</span>
+        <h3>Practice &amp; Results</h3>
+        <p>Test your understanding and access tools that support your academic progress.</p>
+        <div class="rd-links">
+          <button type="button" data-go="practice">Practice tests <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" data-go="results">Examination results <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" data-go="gpa">GPA &amp; CGPA calculator <span class="arr" aria-hidden="true">&#8599;</span></button>
+        </div>
+      </article>
+
+      <article class="rd-area">
+        <span class="rd-num">03</span>
+        <h3>Nursing Pathways</h3>
+        <p>Explore nursing entrance preparation and examination pathways beyond graduation.</p>
+        <div class="rd-links">
+          <button type="button" data-go="entrance">Nursing entrance tests <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" data-go="international">International nursing exams <span class="arr" aria-hidden="true">&#8599;</span></button>
+          <button type="button" data-go="about">About the platform <span class="arr" aria-hidden="true">&#8599;</span></button>
+        </div>
+      </article>
+
+      <section class="rd-search">
+        <h3>Looking for something specific?</h3>
+        <p class="rd-search-line">Search the main areas of TA SERIES.</p>
+        <form class="search-row" id="search-form">
+          <label class="sr-only" for="search-input">Search books</label>
+          <input id="search-input" class="search-field" type="search" placeholder="Search resources or tools" autocomplete="off">
+          <button class="search-btn" type="submit">Search</button>
+        </form>
+        <div id="home-search-wrap" hidden><p class="search-count" id="home-search-count"></p><div class="list" id="home-search-results"></div></div>
+      </section>
+
+      <section class="rd-about">
+        <div class="rd-about-label">About TA SERIES</div>
+        <h2>Built to make nursing education more accessible.</h2>
+        <div class="rd-about-copy">TA SERIES is an independent educational initiative that brings together study materials, practice resources and academic guidance for nursing students. It began in 2022 with a simple objective: make useful learning resources easier to access.
+        <br><button class="rd-text-link" type="button" data-go="about">Read about TA SERIES</button></div>
+      </section>
     </div>
+  </div>
 
-    <form class="search-row" id="search-form">
-      <label class="sr-only" for="search-input">Search books</label>
-      <input id="search-input" class="search-field" type="search" placeholder="Search books..." autocomplete="off">
-      <button class="search-btn" type="submit">Search</button>
-    </form>
-
-    <div id="home-search-wrap" hidden><p class="search-count" id="home-search-count"></p><div class="list" id="home-search-results"></div></div>
-    <div class="news-cards" aria-label="What's new on TA SERIES">
-      <div class="news-track" id="news-track" tabindex="0" aria-label="What's new cards. Swipe for the next card.">
-        <article class="news-card counter"><p><span class="num">40,430</span> visitors <span class="sep">&middot;</span> <span class="num">1,047</span> study files</p></article>
-        <article class="news-card counter"><p><span class="num">171</span> results <span class="sep">&middot;</span> <span class="num">6,735</span> practice MCQs</p></article>
-        <article class="news-card"><p>New premium website design</p></article>
-        <article class="news-card"><p>Old &amp; New Curriculum, clearly separated</p></article>
-        <article class="news-card"><p>Slides, Slides Book, MCQs &amp; Short Notes in every subject</p></article>
-        <article class="news-card"><p>HEC &amp; KMU curriculum files added</p></article>
-        <article class="news-card"><p>Files open inside the website viewer</p></article>
-        <article class="news-card"><p>Examination Results arranged with search</p></article>
-        <article class="news-card"><p>GPA &amp; CGPA calculator with PDF report card</p></article>
-        <article class="news-card"><p>International Nursing Exams section added</p></article>
+  <!-- ============ BEYOND THE CLASSROOM ============ -->
+  <div class="view" id="view-beyond" hidden>
+    <div class="page"><div class="rd-wrap">
+      <div class="page-head"><h1>Beyond the Classroom</h1>
+        <p class="page-line">What is Nursing? A quiet introduction to the profession &mdash; what nursing is, what a nurse does, and where the journey can lead.</p></div>
+      <div class="rd-prose">
+        <h3>What is Nursing?</h3>
+        <p>Nursing is where care, science and compassion meet. It is the discipline of understanding the person, not only the illness &mdash; observing carefully, thinking clearly, and acting with both knowledge and humanity.</p>
+        <p>A nurse stands closest to the patient through the whole journey of care: before treatment, during it, and long after, when recovery, guidance and reassurance matter most.</p>
+        <h3>What does a nurse do?</h3>
+        <ul>
+          <li>Care for patients and support their recovery, day and night.</li>
+          <li>Administer medicines safely and watch how the patient responds.</li>
+          <li>Monitor condition &mdash; pulse, breathing, pain and change &mdash; and act early when something is wrong.</li>
+          <li>Respond in emergencies with calm, practised skill.</li>
+          <li>Teach patients and families how to manage health, medicines and recovery at home.</li>
+        </ul>
+        <h3>Where do nurses work?</h3>
+        <p>Nurses practise wherever people need care: hospital wards, intensive care units, operation theatres and emergency departments; in community health, clinics and schools; and in health systems abroad, where qualified nurses are in demand across the world.</p>
+        <h3>The BS Nursing journey</h3>
+        <p>The Bachelor of Science in Nursing is a four-year degree of eight semesters. It begins with foundations &mdash; anatomy, physiology, and the principles of care &mdash; and builds step by step towards clinical practice, where knowledge learned in the classroom is applied at the bedside under supervision.</p>
+        <p>Each semester adds depth: from basic nursing skills to medical, surgical, community and advanced care, until the student is ready to practise as a professional nurse.</p>
+        <h3>After BS Nursing</h3>
+        <p>Graduation opens two directions. Many nurses build their practice in Pakistan, in hospitals and community settings. Others prepare for international pathways &mdash; licensing and language examinations that lead to practice abroad.</p>
+        <p><button class="rd-text-link" type="button" data-go="international">International nursing exams</button></p>
+        <h3>Is Nursing right for you?</h3>
+        <p>Nursing asks for patience when recovery is slow, responsibility when decisions matter, and a genuine wish to help people at their most vulnerable. If those qualities feel like your own, this profession may be where you belong.</p>
+        <p><button class="rd-text-link" type="button" data-go="entrance">Nursing entrance tests</button></p>
       </div>
-    </div>
-
-
-    <section class="group" aria-label="Library">
-      <div class="sec-head"><h2>Library</h2><p class="sec-line">Everything you need to study, in one place.</p></div>
-      <div class="list">
-        <button class="row" type="button" data-go="study">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-shelf"/></svg></span>
-          <span class="row-text"><span class="row-title">Study Materials</span><span class="row-sub">Books and notes &middot; <span class="count">1,047 files</span></span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-        <button class="row" type="button" data-go="past">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-stack"/></svg></span>
-          <span class="row-text"><span class="row-title">Past Papers</span><span class="row-sub">Old exam papers &middot; <span class="count">21 files</span></span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-        <button class="row" type="button" data-go="practice">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-clip"/></svg></span>
-          <span class="row-text"><span class="row-title">Practice Tests</span><span class="row-sub">Answer and check</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-        <button class="row" type="button" data-go="flash">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-cards"/></svg></span>
-          <span class="row-text"><span class="row-title">Flash Cards</span><span class="row-sub">Learn one card at a time</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="group" aria-label="Examination">
-      <div class="sec-head"><h2>Examination</h2><p class="sec-line">Your result and GPA, without the stress.</p></div>
-      <div class="list">
-        <button class="row" type="button" data-go="results">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-result"/></svg></span>
-          <span class="row-text"><span class="row-title">Examination Results</span><span class="row-sub">Your result</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-        <button class="row" type="button" data-go="gpa">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-gpa"/></svg></span>
-          <span class="row-text"><span class="row-title">GPA &amp; CGPA Calculator</span><span class="row-sub">Count your GPA</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-        <button class="row" type="button" data-go="transcript">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-doc"/></svg></span>
-          <span class="row-text"><span class="row-title">Transcript</span><span class="row-sub wrap">Apply for a KMU Transcript (Semester System)</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="group" aria-label="Entrance Exam Preparation">
-      <div class="sec-head"><h2>Entrance Exam Preparation</h2><p class="sec-line">Your nursing future starts with one tap.</p></div>
-      <div class="list">
-        <button class="row" type="button" data-go="entrance">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-entrance"/></svg></span>
-          <span class="row-text"><span class="row-title">Nursing Entrance Tests</span><span class="row-sub">University entrance preparation</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-        <button class="row" type="button" data-go="international">
-          <span class="icon"><svg aria-hidden="true" focusable="false"><use href="#i-international"/></svg></span>
-          <span class="row-text"><span class="row-title wrap">International Nursing Exams</span><span class="row-sub wrap">Pathways for Pakistani BSN graduates</span></span>
-          <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="about">
-      <h2>About TA SERIES</h2>
-      <p>TA SERIES brings together study materials, solved past papers, practice resources and examination tools for BS Nursing students.</p>
-      <button type="button" data-go="about">Read more about TA SERIES <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></button>
-    </section>
+    </div></div>
   </div>
 
   <!-- ============ STUDY MATERIALS ============ -->
@@ -2290,24 +2354,21 @@
 
   </main>
 
-  <footer>
-    <div class="foot-divider" aria-hidden="true"></div>
-    <div class="foot-brand"><span class="ta-tile">TA</span> SERIES</div>
-    <div class="tagline">Nursing Knowledge, Beyond Boundaries.</div>
-    <nav>
-      <button type="button" data-go="study">Study Materials</button>
-      <button type="button" data-go="past">Past Papers</button>
-      <button type="button" data-go="practice">Practice Tests</button>
-      <button type="button" data-go="results">Examination Results</button>
-      <button type="button" data-go="gpa">GPA &amp; CGPA Calculator</button>
+  <footer class="rd-f3">
+    <div class="rd-f3-brand">TA SERIES</div>
+    <p class="rd-f3-line">Study resources, examination support and professional pathways for BS Nursing students.</p>
+    <div class="rd-f3-rule" aria-hidden="true"></div>
+    <nav class="rd-f3-links" aria-label="Footer">
       <button type="button" data-go="about">About</button>
-      <button type="button" data-go="terms">Terms</button>
-      <button type="button" data-go="privacy">Privacy</button>
-      <button type="button" data-go="contact">Contact</button>
-      <button type="button" data-go="feedback">Give Feedback</button>
-      <button type="button" data-go="copyright">Copyright</button>
-      <button type="button" data-go="profile">Your Profile</button>
+      <button type="button" data-go="contact">Contact &amp; Feedback</button>
+      <button type="button" data-go="privacy">Privacy Policy</button>
+      <button type="button" data-go="terms">Terms of Use</button>
     </nav>
+    <div class="rd-f3-social">
+      <a href="https://www.tiktok.com/@taseries_" target="_blank" rel="noopener">TikTok @taseries_<span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="https://whatsapp.com/channel/0029VbDcAC81HsppHdpHvj3p" target="_blank" rel="noopener">WhatsApp Channel<span class="arr" aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="rd-f3-bottom"><span class="copy">&copy; 2026 TA SERIES. Educational resources for nursing students.</span></div>
   </footer>
 </div>
 
@@ -2507,12 +2568,10 @@ function book3(t){
     'cgpa-curriculum':'CGPA Calculator',
     cgpa:'CGPA Calculator',transcript:'Transcript',
     resource:'Resource Details',about:'About',terms:'Terms',privacy:'Privacy',
-    contact:'Contact',feedback:'Give Feedback',viewer:'View File',profile:'Your Profile',copyright:'Copyright',behind:'Behind Every Resource',portfolio:'Tufail Ahmad'};
+    contact:'Contact',feedback:'Give Feedback',viewer:'View File',profile:'Your Profile',copyright:'Copyright',behind:'Behind Every Resource',portfolio:'Tufail Ahmad',beyond:'Beyond the Classroom'};
   var stack=[{id:'home',label:'Home'}];
   var menu=document.getElementById('menu'),menuBtn=document.getElementById('menu-btn');
   var backFab=document.getElementById('back-fab'),backLabel=document.getElementById('back-label');
-  var headSearchBtn=document.getElementById('head-search-btn');
-  var headSearchbar=document.getElementById('head-searchbar');
   /* On phone width inner pages scroll in the shell, in the space
      above Back's reserved bottom strip; elsewhere the window
      scrolls. Reset both so every page opens at the top. */
@@ -2535,8 +2594,6 @@ function book3(t){
       backFab.hidden=true;
     }
     document.body.classList.toggle('test-open',cur.id==='test');
-    headSearchBtn.hidden=(cur.id==='home'||cur.id==='results'||cur.id==='study');
-    headSearchbar.classList.remove('open');
     menu.classList.remove('open');
     menuBtn.setAttribute('aria-expanded','false');
     scrollTopAll();
@@ -2549,7 +2606,7 @@ function book3(t){
   }
   (function(){
     var h=(location.hash||'').replace(/^#\/?/,'');
-    var map={'flash-cards':'flash','study-materials':'study','past-papers':'past','practice-tests':'practice','examination-results':'results','gpa':'gpa','transcript':'transcript','nursing-entrance':'entrance','international':'international','contact':'contact','feedback':'feedback','profile':'profile','about':'about'};
+    var map={'flash-cards':'flash','study-materials':'study','past-papers':'past','practice-tests':'practice','examination-results':'results','gpa':'gpa','transcript':'transcript','nursing-entrance':'entrance','international':'international','beyond-classroom':'beyond','contact':'contact','feedback':'feedback','profile':'profile','about':'about'};
     if(map[h])go(map[h]);
   })();
   backFab.addEventListener('click',function(){
@@ -2580,10 +2637,6 @@ function book3(t){
   menuBtn.addEventListener('click',function(){
     var open=menu.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded',open?'true':'false');
-  });
-  headSearchBtn.addEventListener('click',function(){
-    var open=headSearchbar.classList.toggle('open');
-    if(open)document.getElementById('head-search-input').focus();
   });
 
   document.addEventListener('click',function(e){
@@ -2649,13 +2702,6 @@ function book3(t){
   document.getElementById('home-search-results').addEventListener('click',function(e){
     if(!e.target.closest('[data-home-more]'))return;
     homeSearchShown+=60;filterHomeSearch();
-  });
-  document.getElementById('head-search-form').addEventListener('submit',function(e){
-    e.preventDefault();
-    var q=document.getElementById('head-search-input').value.trim().toLowerCase();
-    var cur=stack[stack.length-1].id;
-    if(!q){filterRows(cur,'');return}
-    show(filterRows(cur,q)?'Showing matches for “'+q+'”.':'No match for “'+q+'” on this page.');
   });
   /* ---------- Study Materials ---------- */
   var studySems=[
