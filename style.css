@@ -137,10 +137,10 @@ p{margin:0}
 .card:hover{box-shadow:6px 6px 18px #B4BECB,-6px -6px 18px #FFF}
 .card .tile{width:56px;height:56px;border-radius:6px;display:grid;place-items:center;color:#fff;margin-bottom:14px}
 .card .tile svg{width:28px;height:28px}
-.tile.pdf{background:var(--red)} .tile.quiz{background:var(--blue)}
-.tile.tool{background:var(--green)} .tile.amber{background:var(--amber)}
-.tile.purple{background:var(--purple)} .tile.gold{background:var(--gold)}
-.tile.teal{background:var(--teal)} .tile.white{background:transparent;color:var(--teal)}
+.tile.pdf{background:transparent;} .tile.quiz{background:transparent;}
+.tile.tool{background:transparent;} .tile.amber{background:transparent;}
+.tile.purple{background:transparent;} .tile.gold{background:transparent;}
+.tile.teal{background:transparent;} .tile.white{background:transparent;color:var(--teal)}
 .card h3{font-size:18px;font-weight:800;color:var(--ink)}
 .card p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:7px;flex:1}
 .card .meta{margin-top:14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--ink)}
@@ -171,9 +171,9 @@ p{margin:0}
 
 /* ---------- file rows (material page, spec section 3) ---------- */
 .file-badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:24px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;flex:none}
-.file-badge.pdf{background:var(--red)}
-.file-badge.ppt{background:var(--orange)}
-.file-badge.doc{background:var(--blue)}
+.file-badge.pdf{background:transparent;}
+.file-badge.ppt{background:transparent;}
+.file-badge.doc{background:transparent;}
 .row .body .fname{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
 .row .body .row-hint{color:var(--teal-dark);font-weight:700}
 .dl-btn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;box-shadow:0 4px 10px rgba(14,124,134,.35);text-decoration:none}
@@ -248,9 +248,9 @@ p{margin:0}
 .panel ul{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.8;color:var(--muted)}
 .panel ul b{color:var(--ink)}
 .divider{height:1px;background:var(--border);margin:18px 0}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--pill);background:var(--sunken);box-shadow:var(--sunken-shadow);font-size:12px;font-weight:700;color:var(--ink)}
-.chip.teal{background:var(--teal);color:#fff;box-shadow:none}
-.chip.light{background:transparent;color:var(--teal-dark);box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--pill);background:transparent;box-shadow:none;font-size:12px;font-weight:700;color:var(--ink)}
+.chip.teal{background:transparent;color:#fff;box-shadow:none;}
+.chip.light{background:transparent;color:var(--teal-dark);box-shadow:none;}
 .hidden{display:none!important}
 .empty{text-align:center;padding:32px 18px 20px;color:var(--muted)}
 .empty b{display:block;font-size:17px;color:var(--ink)}
@@ -307,7 +307,7 @@ p{margin:0}
 .fz-panel{background:transparent;border-radius:6px;padding:24px 22px;color:var(--ink);margin-top:24px;line-height:1.65}
 .fz-panel h2{font-size:20px;font-weight:800;color:var(--ink);margin:0 0 8px}
 .fz-panel p{font-size:15px;color:#33415E;margin:0 0 12px}
-.fz-tag{display:inline-block;padding:7px 14px;border-radius:4px;background:var(--teal);color:#fff;font-size:12px;font-weight:800}
+.fz-tag{display:inline-block;padding:7px 14px;border-radius:4px;background:transparent;color:#fff;font-size:12px;font-weight:800}
 .fz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 /* footer social links, kept from the live site */
 .foot-social{display:flex;gap:6px;margin-left:12px}
@@ -375,7 +375,7 @@ p{line-height:1.65}
 .menu-btn,.wa-top,.icon-btn,.backbtn,.toggle-btn,.jump-sel,.clear-btn{
 border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#171a17!important;box-shadow:none!important;min-height:44px}
 .hero,.intro,.home{background:#f7f8f5!important;color:#171a17!important;box-shadow:none!important}
-.hero-arcs,.glass{display:none!important}
+.hero-arcs{display:none!important}
 .hero-kicker,.eyebrow,.sec-label,.kicker,.q-label,.t-label,.fc-chapter{
 color:#49651e!important;font-size:11px!important;font-weight:850!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 .hero p,.intro p,.home .sub,.page-head p{color:#525a50!important;line-height:1.65!important}
@@ -388,7 +388,7 @@ background:transparent!important;border:1px solid #dfe4da!important;border-radiu
 .card-grid{gap:16px!important}
 .card{padding:20px!important}
 .card:hover{transform:none!important;border-color:#c8d0c3!important}
-.tile,.mini-ic,.file-badge,.fico,.setup-ico{background:#edf3df!important;color:#49651e!important;border-radius:6px!important;box-shadow:none!important}
+.tile,.mini-ic,.file-badge,.fico,.setup-ico{background:transparent;color:#49651e!important;border-radius:6px!important;box-shadow:none;}
 .row,.ch-row,.topic-row,.optrow{
 background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important;
 box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a17!important}
@@ -398,7 +398,7 @@ box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a
 .row .body span,.row .row-hint,.ch-row .cnt,.tcount,.count,.count-line,.meta{color:#5e665c!important}
 .row .chev,.ch-row .num,.trank{color:#49651e!important}
 .badge,.tag,.chip,.repeat-badge,.scorepill{
-border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#424a41!important;box-shadow:none!important}
+border:0;border-radius:4px!important;background:transparent;color:#424a41!important;box-shadow:none;}
 .chip.teal,.chip.on,.toggle-btn.on,.optrow.on{background:#edf3df!important;border-color:#49651e!important;color:#171a17!important}
 .btn,.btn-teal,.hero-cta,.qbtn,.restart-btn,.tut-btn,.dl-btn{
 min-height:50px;border:1px solid #171a17!important;border-radius:4px!important;background:#171a17!important;
@@ -491,7 +491,7 @@ body{font-family:var(--sans)!important;font-size:16px;line-height:1.55}
 /* No pill buttons, no big rounded old cards anywhere */
 button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn,.backbtn,
 .toggle-btn,.jump-sel,.clear-btn,.test-back,.why-btn,.rd-primary,.primary-link,.secondary-link,
-.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none!important}
+.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none;}
 .card,.panel,.results-intro,.res-note,.viewer-note,.rationale,.gpa-result,.flash-card,.flashcard,
 .test-card,.wall-card,.why-empty,.student-details,.scale-card,.note,.result-box,.stat,.option,.opt{
   box-shadow:none!important}
@@ -574,18 +574,18 @@ footer.rd-f3,footer.f3,.site-footer{background:#f7f8f5!important;border-top:1px 
 :root{--pill:6px;--r-md:6px;--r-lg:6px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
 --sunken:#f7f8f5;--border:#dfe4da;--why:#edf3df;--shadow-sm:none;--shadow-md:none}
 .row,.qcard,.intro,.glass,.setupinfo,.note-box,.why,.qzopt,.opt,.stat,.tile,.fico{
-  box-shadow:none!important}
+  box-shadow:none;}
 .row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important}
 .qcard,.intro,.glass,.setupinfo{background:transparent!important;border:1px solid #dfe4da!important;border-radius:8px!important}
 .note-box,.why{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#424a41!important}
-.fico,.tile{background:#edf3df!important;color:#49651e!important;border:1px solid #c8d0c3!important;border-radius:4px!important}
+.fico,.tile{background:transparent;color:#49651e!important;border:0;border-radius:4px!important}
 .search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}
 .qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:transparent!important}
 .brand-mark{border-radius:4px!important;background:#171a17!important}
 .site-nav a{border-radius:4px!important}
 /* Full sample gaps: separate pages */
 .wa-top{display:none!important}
-.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none!important}
+.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none;}
 .folder-ico{color:#49651e!important}
 .pv-logo{background:transparent!important;border:0!important;box-shadow:none!important}
 .pv-logo img{mix-blend-mode:multiply;object-fit:contain}

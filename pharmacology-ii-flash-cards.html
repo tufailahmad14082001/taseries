@@ -142,7 +142,7 @@
      session. A short looping animation demonstrates the three tap
      zones; the Got it button dismisses it for the rest of the session. */
   .tut-overlay{
-    position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    position:absolute;left:0;right:0;bottom:0;top:76px;z-index:20;display:flex;align-items:center;justify-content:center;
     background:rgba(23,26,23,.45);padding:20px;overflow-y:auto;
   }
   .tut-overlay[hidden]{display:none}
@@ -154,7 +154,7 @@
   .tut-stage{position:relative;height:182px;margin-top:6px}
   .tut-card{
     position:absolute;left:50%;top:4px;width:210px;height:106px;margin-left:-105px;
-    background:var(--sage-soft);border:1.5px solid rgba(198,161,91,.55);border-radius:6px;
+    background:var(--sage-soft);border:1.5px solid #c8d0c3;border-radius:6px;
     animation:tutMove 6s ease-in-out infinite;
   }
   .tut-face{
@@ -176,7 +176,7 @@
   .tut-zone.z-left{animation:tutZoneLeft 6s ease-in-out infinite}
   .tut-dot{
     width:15px;height:15px;border-radius:50%;border:3px solid var(--green);
-    background:var(--gold);align-self:center;margin-bottom:26px;
+    background:#49651e;align-self:center;margin-bottom:26px;
     animation:tutDot 6s ease-in-out infinite;
   }
   .tut-caps{position:absolute;left:0;right:0;bottom:0;height:46px}
@@ -194,9 +194,9 @@
   }
   @keyframes tutQ{0%,8%{opacity:1}14%,40%{opacity:0}46%,100%{opacity:1}}
   @keyframes tutA{0%,8%{opacity:0}14%,40%{opacity:1}46%,100%{opacity:0}}
-  @keyframes tutZoneMid{0%,28%{background:rgba(198,161,91,.34)}33%,100%{background:transparent}}
-  @keyframes tutZoneRight{0%,33%{background:transparent}38%,61%{background:rgba(198,161,91,.34)}66%,100%{background:transparent}}
-  @keyframes tutZoneLeft{0%,66%{background:transparent}71%,94%{background:rgba(198,161,91,.34)}100%{background:transparent}}
+  @keyframes tutZoneMid{0%,28%{background:rgba(197,232,108,.35)}33%,100%{background:transparent}}
+  @keyframes tutZoneRight{0%,33%{background:transparent}38%,61%{background:rgba(197,232,108,.35)}66%,100%{background:transparent}}
+  @keyframes tutZoneLeft{0%,66%{background:transparent}71%,94%{background:rgba(197,232,108,.35)}100%{background:transparent}}
   @keyframes tutDot{0%,4%{opacity:0;transform:scale(.6)}8%,14%{opacity:1;transform:scale(1.15)}20%,26%{opacity:1;transform:scale(.85)}30%,100%{opacity:0}}
   @keyframes tutCap1{0%,28%{opacity:1}33%,100%{opacity:0}}
   @keyframes tutCap2{0%,33%{opacity:0}38%,61%{opacity:1}66%,100%{opacity:0}}
@@ -235,6 +235,7 @@
     .tut-cap.cap1{opacity:1}
   }
   h1,h2,.home h1{font-family:"Georgia",sans-serif;font-weight:600}
+footer.rd-f3{padding:20px 18px 14px;background:#f7f8f5;border-top:1px solid #dfe4da;text-align:center}.rd-f3-brand{font-size:19px;font-weight:850;letter-spacing:-.05em;color:#171a17}.rd-f3-line{margin:8px auto 0;color:#626960;font-size:14px;line-height:1.65;max-width:480px}.rd-f3-rule{width:44px;height:3px;background:#c5e86c;margin:16px auto 8px}.rd-f3-links,.rd-f3-social{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.rd-f3-links a,.rd-f3-social a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#171a17;text-decoration:none}.rd-f3-bottom{margin-top:8px;border-top:1px solid #dfe4da;padding:14px 0 0;color:#626960;font-size:12.5px}
 </style>
 <style>
 /* FULL Ready Design for old separate pages. Content and flows unchanged. */
@@ -266,7 +267,7 @@ p{line-height:1.65}
 .menu-btn,.wa-top,.icon-btn,.backbtn,.toggle-btn,.jump-sel,.clear-btn{
 border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#171a17!important;box-shadow:none!important;min-height:44px}
 .hero,.intro,.home{background:#f7f8f5!important;color:#171a17!important;box-shadow:none!important}
-.hero-arcs,.glass{display:none!important}
+.hero-arcs{display:none!important}
 .hero-kicker,.eyebrow,.sec-label,.kicker,.q-label,.t-label,.fc-chapter{
 color:#49651e!important;font-size:11px!important;font-weight:850!important;letter-spacing:.14em!important;text-transform:uppercase!important}
 .hero p,.intro p,.home .sub,.page-head p{color:#525a50!important;line-height:1.65!important}
@@ -279,7 +280,7 @@ background:transparent!important;border:1px solid #dfe4da!important;border-radiu
 .card-grid{gap:16px!important}
 .card{padding:20px!important}
 .card:hover{transform:none!important;border-color:#c8d0c3!important}
-.tile,.mini-ic,.file-badge,.fico,.setup-ico{background:#edf3df!important;color:#49651e!important;border-radius:6px!important;box-shadow:none!important}
+.tile,.mini-ic,.file-badge,.fico,.setup-ico{background:transparent;color:#49651e!important;border-radius:6px!important;box-shadow:none;}
 .row,.ch-row,.topic-row,.optrow{
 background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important;
 box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a17!important}
@@ -289,7 +290,7 @@ box-shadow:none!important;min-height:64px;padding:16px 2px!important;color:#171a
 .row .body span,.row .row-hint,.ch-row .cnt,.tcount,.count,.count-line,.meta{color:#5e665c!important}
 .row .chev,.ch-row .num,.trank{color:#49651e!important}
 .badge,.tag,.chip,.repeat-badge,.scorepill{
-border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;color:#424a41!important;box-shadow:none!important}
+border:0;border-radius:4px!important;background:transparent;color:#424a41!important;box-shadow:none;}
 .chip.teal,.chip.on,.toggle-btn.on,.optrow.on{background:#edf3df!important;border-color:#49651e!important;color:#171a17!important}
 .btn,.btn-teal,.hero-cta,.qbtn,.restart-btn,.tut-btn,.dl-btn{
 min-height:50px;border:1px solid #171a17!important;border-radius:4px!important;background:#171a17!important;
@@ -367,7 +368,7 @@ body{font-family:var(--sans)!important;font-size:16px;line-height:1.55}
 /* No pill buttons, no big rounded old cards anywhere */
 button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn,.backbtn,
 .toggle-btn,.jump-sel,.clear-btn,.test-back,.why-btn,.rd-primary,.primary-link,.secondary-link,
-.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none!important}
+.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none;}
 .card,.panel,.results-intro,.res-note,.viewer-note,.rationale,.gpa-result,.flash-card,.flashcard,
 .test-card,.wall-card,.why-empty,.student-details,.scale-card,.note,.result-box,.stat,.option,.opt{
   box-shadow:none!important}
@@ -450,18 +451,18 @@ footer.rd-f3,footer.f3,.site-footer{background:#f7f8f5!important;border-top:1px 
 :root{--pill:6px;--r-md:6px;--r-lg:6px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
 --sunken:#f7f8f5;--border:#dfe4da;--why:#edf3df;--shadow-sm:none;--shadow-md:none}
 .row,.qcard,.intro,.glass,.setupinfo,.note-box,.why,.qzopt,.opt,.stat,.tile,.fico{
-  box-shadow:none!important}
+  box-shadow:none;}
 .row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important}
 .qcard,.intro,.glass,.setupinfo{background:transparent!important;border:1px solid #dfe4da!important;border-radius:8px!important}
 .note-box,.why{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#424a41!important}
-.fico,.tile{background:#edf3df!important;color:#49651e!important;border:1px solid #c8d0c3!important;border-radius:4px!important}
+.fico,.tile{background:transparent;color:#49651e!important;border:0;border-radius:4px!important}
 .search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important}
 .qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:transparent!important}
 .brand-mark{border-radius:4px!important;background:#171a17!important}
 .site-nav a{border-radius:4px!important}
 /* Full sample gaps: separate pages */
 .wa-top{display:none!important}
-.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none!important}
+.t-more,.enter,.btn-solid,.btn-line,.fz-btn,.fz-tag,.chip-btn,.fav-toggle,.row .count,.dl-btn,.fav-btn,.foot-social a{border-radius:4px!important;box-shadow:none;}
 .folder-ico{color:#49651e!important}
 .pv-logo{background:transparent!important;border:0!important;box-shadow:none!important}
 .pv-logo img{mix-blend-mode:multiply;object-fit:contain}
