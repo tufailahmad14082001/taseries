@@ -1456,6 +1456,110 @@
   .uni-tile{background:transparent!important;border:0!important;width:56px;overflow:visible}
   .uni-tile img{width:56px;height:auto;max-height:52px;object-fit:contain;background:transparent}
   .row.uni-row{overflow:visible}
+
+/* FULL complete-sample design, nothing old (2026-12-23, Esum) */
+:root{--ink:#171a17;--muted:#626960;--paper:#f7f8f5;--bg:#f7f8f5;--surface:#fff;--white:#fff;
+--line:#dfe4da;--line-dark:#c8d0c3;--lime:#c5e86c;--gold:#c5e86c;--green:#49651e;--primary:#49651e;
+--green-soft:#edf3df;--soft:#edf3df;--deep:#171a17;--shadow:none;--radius:6px;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+--serif:Georgia,"Times New Roman",serif}
+html,body{background:#f7f8f5!important;color:#171a17!important}
+body{font-family:var(--sans)!important;font-size:16px;line-height:1.55}
+/* No pill buttons, no big rounded old cards anywhere */
+button,.btn,.qbtn,.chip,.tag,.badge,.scorepill,.repeat-badge,.menu-btn,.icon-btn,.backbtn,
+.toggle-btn,.jump-sel,.clear-btn,.test-back,.why-btn,.rd-primary,.primary-link,.secondary-link,
+.search-btn,.viewer-bar button,.viewer-bar a,.portfolio-btn{border-radius:4px!important;box-shadow:none!important}
+.card,.panel,.results-intro,.res-note,.viewer-note,.rationale,.gpa-result,.flash-card,.flashcard,
+.test-card,.wall-card,.why-empty,.student-details,.scale-card,.note,.result-box,.stat,.option,.opt{
+  box-shadow:none!important}
+.card,.panel,.gpa-result,.flash-card,.flashcard{border:1px solid #dfe4da!important;border-radius:8px!important;background:#fff!important}
+.results-intro,.res-note,.viewer-note,.rationale,.note{border:1px solid #dfe4da!important;border-radius:6px!important;background:#fff!important}
+.why-empty{background:transparent!important;border:0!important;border-top:1px solid #c8d0c3!important;
+  border-bottom:1px solid #dfe4da!important;border-radius:0!important;padding:24px 2px!important;text-align:left!important}
+.why-empty::before{display:none!important}
+.why-q{width:auto!important;height:auto!important;margin:0 0 8px!important;border-radius:0!important;
+  background:transparent!important;color:#49651e!important;box-shadow:none!important;
+  font-family:Georgia,"Times New Roman",serif!important;font-size:28px!important;font-weight:500!important;
+  display:block!important;text-align:left!important}
+.why-q::after{display:none!important;animation:none!important}
+.why-btn{width:auto!important;max-width:none!important;min-height:50px!important;margin:16px 0 0!important;
+  padding:0 19px!important;border:1px solid #171a17!important;border-radius:4px!important;background:#171a17!important;
+  color:#fff!important;font-family:var(--sans)!important;font-size:14px!important;font-weight:750!important;
+  display:inline-flex!important;align-items:center;gap:12px}
+.why-btn::before{display:none!important}
+.why-btn:hover,.why-btn:active{background:#49651e!important;border-color:#49651e!important;color:#fff!important}
+.why-btn .why-qmark{color:#c5e86c!important}
+/* Home exact sample */
+.rd-hero{padding:20px 0 28px!important}
+.rd-hero h1{margin:16px 0 20px!important;font-size:clamp(30px,9.4vw,74px)!important;line-height:.99!important;letter-spacing:-.055em!important;max-width:740px}
+.rd-hero-copy{color:#5e665c!important;font-size:clamp(16px,1.6vw,18px)!important;line-height:1.7!important;max-width:610px}
+.rd-hero-actions{margin-top:30px!important}
+.rd-primary{display:inline-flex!important;justify-content:center;align-items:center;gap:12px!important;
+  min-height:50px!important;padding:0 19px!important;background:#171a17!important;color:#fff!important;
+  border:1px solid #171a17!important;border-radius:4px!important;font-size:14px!important;font-weight:750!important}
+.rd-primary:hover,.rd-primary:active{background:#49651e!important;border-color:#49651e!important}
+.rd-primary .arr{color:#c5e86c!important;font-size:17px}
+.rd-about h2{font-size:clamp(25px,3.2vw,36px)!important;line-height:1.05!important;letter-spacing:-.045em!important;max-width:700px}
+.rd-about-copy{color:#5e665c!important;font-size:13.5px!important;line-height:1.75!important;max-width:700px}
+/* Rows: sample open rows, clean icons, no tray/box */
+.list{border-top:1px solid #c8d0c3!important}
+.row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important;box-shadow:none!important}
+.row:hover,.row:active{background:#fff!important;transform:none!important}
+.row .icon svg{filter:none!important}
+.curriculum-row .icon,.gpa-row .icon{width:40px!important;height:40px!important}
+.curriculum-row .icon svg,.gpa-row .icon svg{width:40px!important;height:40px!important}
+.row-num{color:#49651e;font-size:11px;font-weight:850;letter-spacing:.08em;min-width:28px;flex:none}
+/* Logos: no white box, full logo, never cut */
+.uni-tile,.intl-tile,.logo-tile,.uni-logo,.exam-logo{background:transparent!important;border:0!important;
+  box-shadow:none!important;overflow:visible!important;flex:none}
+.uni-tile{width:64px!important}.intl-tile{width:72px!important}
+.uni-tile img,.intl-tile img,.logo-tile img,.uni-logo img,.exam-logo img{
+  width:100%!important;height:auto!important;max-height:52px!important;object-fit:contain!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  mix-blend-mode:multiply;padding:2px}
+.row.uni-row,.row.intl-row{overflow:visible!important}
+img.logo,img.uni-logo,img.exam-logo{mix-blend-mode:multiply;object-fit:contain;background:transparent!important}
+/* Viewer / file page: paper, clean bar, sample buttons */
+#view-resource .page,#view-viewer .page{background:#f7f8f5!important}
+.viewer-bar{background:transparent!important;border:0!important;border-top:1px solid #c8d0c3!important;
+  border-bottom:1px solid #dfe4da!important;border-radius:0!important;padding:12px 0!important;box-shadow:none!important}
+.viewer-bar button,.viewer-bar a{min-height:48px!important;border:1px solid #c8d0c3!important;border-radius:4px!important;
+  background:transparent!important;color:#171a17!important;font-weight:750!important}
+.viewer-bar .vdl{background:#171a17!important;border-color:#171a17!important;color:#fff!important}
+.viewer-bar .vdl:hover{background:#49651e!important;border-color:#49651e!important}
+.viewer-frame{border:1px solid #c8d0c3!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
+.detail-title{text-align:left!important}
+.detail-cover{margin:0 0 16px!important}
+/* Breadcrumb sample arrangement */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:#626960;font-size:12px;font-weight:650;
+  line-height:1.9;padding:14px 18px 0;max-width:1160px;margin:0 auto}
+.crumbs[hidden]{display:none!important}
+.crumbs button{background:none;border:0;padding:4px 2px;color:#626960;font:inherit;font-weight:650;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c8d0c3;min-height:32px}
+.crumbs button:hover{color:#49651e}
+.crumbs .sep{color:#8a9187}
+.crumbs .current{color:#171a17;padding:4px 2px}
+/* Footer 3 paper small everywhere */
+footer.rd-f3,footer.f3,.site-footer{background:#f7f8f5!important;border-top:1px solid #dfe4da!important;box-shadow:none!important}
+.head-search,#head-searchbar,.wa-head,.wa-top,.back-fab{display:none!important}
+@media (max-width:680px){
+  .rd-hero{padding:18px 0 24px!important}
+  .rd-hero h1{font-size:clamp(30px,9.4vw,44px)!important}
+  .uni-tile{width:56px!important}.intl-tile{width:64px!important}
+  .crumbs{padding:12px 18px 0}
+}
+:root{--pill:4px;--r-md:8px;--r-lg:8px;--r-sm:4px;--teal:#49651e;--teal-dark:#49651e;--teal-soft:#edf3df;
+--sunken:#f7f8f5;--border:#dfe4da;--why:#edf3df;--shadow-sm:none;--shadow-md:none}
+.row,.qcard,.intro,.glass,.setupinfo,.note-box,.why,.qzopt,.opt,.stat,.tile,.fico{
+  box-shadow:none!important}
+.row{background:transparent!important;border:0!important;border-bottom:1px solid #dfe4da!important;border-radius:0!important}
+.qcard,.intro,.glass,.setupinfo{background:#fff!important;border:1px solid #dfe4da!important;border-radius:8px!important}
+.note-box,.why{background:#edf3df!important;border:1px solid #dfe4da!important;border-radius:6px!important;color:#424a41!important}
+.fico,.tile{background:#edf3df!important;color:#49651e!important;border:1px solid #c8d0c3!important;border-radius:4px!important}
+.search{border:1px solid #c8d0c3!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important}
+.qzopt,.opt{border:1px solid #dfe4da!important;border-radius:6px!important;background:#fff!important}
+.brand-mark{border-radius:4px!important;background:#171a17!important}
+.site-nav a{border-radius:4px!important}
 </style>
 </head>
 <body>
@@ -1918,6 +2022,7 @@
       <button type="button" data-go="contact"><span class="m-num">14</span>Contact<span class="m-arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span></button>
     </nav>
   </header>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb" hidden></nav>
   <main>
   <!-- ============ HOME ============ -->
   <div class="view" id="view-home">
@@ -2179,6 +2284,13 @@
       <div class="list" id="uni-list"></div>
     </div>
   </div>
+  <div class="view" id="view-entrance-uni" hidden>
+    <div class="page">
+      <div class="page-head"><h1 id="entrance-uni-title">Khyber Medical University</h1>
+        <p class="page-line" id="entrance-uni-line">Nursing Entrance Tests</p></div>
+      <div id="entrance-uni-body"></div>
+    </div>
+  </div>
 
   <!-- ============ INTERNATIONAL NURSING EXAMS ============ -->
   <div class="view" id="view-international" hidden>
@@ -2248,13 +2360,11 @@
       <p class="step-label">Step 1 — Choose exam type</p>
       <div class="list">
         <button class="row sm" type="button" data-result-type="Regular">
-          <span class="icon"><svg class="res-ic" viewBox="0 0 48 56" fill="none" role="img" aria-label="regular icon"><path d="M13 25V37C13 43 35 43 35 37V25L24 30Z" fill="#49651e" stroke="#49651e" stroke-width="2" stroke-linejoin="round"/><path d="M24 9L46 20L24 31L2 20Z" fill="#171a17" stroke="#171a17" stroke-width="2.4" stroke-linejoin="round"/><path d="M41 20V34" stroke="#49651e" stroke-width="4.2" stroke-linecap="round"/><path d="M41 32.5c3.6 3.4 3.6 9 0 12.5-3.6-3.5-3.6-9.1 0-12.5Z" fill="#c5e86c"/><circle cx="24" cy="20" r="3.4" fill="#c5e86c"/></svg></span>
-          <span class="row-text"><span class="row-title">Regular Exam</span><span class="row-sub">Normal, Fall and Spring exams &middot; <span class="count">109 results</span></span></span>
+          <span class="row-num">01</span><span class="row-text"><span class="row-title">Regular Exam</span><span class="row-sub">Normal, Fall and Spring exams &middot; <span class="count">109 results</span></span></span>
           <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
         </button>
         <button class="row sm" type="button" data-result-type="Special">
-          <span class="icon"><svg class="res-ic" viewBox="0 0 48 56" fill="none" role="img" aria-label="special icon"><path d="M13 8C5 8 4 18 12 21M35 8c8 0 9 10 1 13" stroke="#49651e" stroke-width="4.8" fill="none" stroke-linecap="round"/><path d="M13 5H35V16C35 26 30 31 24 31C18 31 13 26 13 16Z" fill="#c5e86c" stroke="#c5e86c" stroke-width="2" stroke-linejoin="round"/><path d="M24 9.5 L25.65 15.35 L31.5 17 L25.65 18.65 L24 24.5 L22.35 18.65 L16.5 17 L22.35 15.35 Z" fill="#ffffff"/><rect x="20" y="31" width="8" height="8" fill="#49651e"/><path d="M14 39h20l3 9H11Z" fill="#171a17" stroke="#171a17" stroke-width="2" stroke-linejoin="round"/><path d="M9 52h30" stroke="#c5e86c" stroke-width="4.2" stroke-linecap="round"/></svg></span>
-          <span class="row-text"><span class="row-title">Special Exam</span><span class="row-sub">Summer, Winter and Make-up exams &middot; <span class="count">62 results</span></span></span>
+          <span class="row-num">02</span><span class="row-text"><span class="row-title">Special Exam</span><span class="row-sub">Summer, Winter and Make-up exams &middot; <span class="count">62 results</span></span></span>
           <span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>
         </button>
       </div>
@@ -2865,11 +2975,33 @@ function book3(t){
       '<span class="row-sub">'+sub+'</span></span>'+
       '<span class="arrow">'+ICONS.arrow+'</span></button>';
   }
+
+  /* Clean display title: raw ALL-CAPS names become smart titles.
+     Author names inside a title stay. URLs/data unchanged. */
+  function cleanTitle(t){
+    t=String(t||'');
+    var fixed={'BLOOD PRESSURE 01':'Blood Pressure 01','BLS AHMAD HAFIZ 01':'BLS \u2014 Ahmad Hafiz 01',
+      'Chapter 01 \u2014 KMU INS 2k23':'Chapter 01 \u2014 KMU INS 2023','USE OF MICROSCOPE':'Use of Microscope',
+      'PULSE':'Pulse','S Bank':'S-Bank','Paper With Key':'Paper with Key'};
+    if(fixed[t])return fixed[t];
+    var letters=t.replace(/[^A-Za-z]/g,'');
+    if(letters.length>3&&letters===letters.toUpperCase()){
+      var keep={BLS:1,KMU:1,INS:1,MCQ:1,MCQS:1,OSPE:1,ECG:1,IV:1,IM:1,SC:1,NG:1,ABG:1,ABGS:1,CPR:1,ICU:1,CCU:1,ENT:1,OPD:1,HEC:1,BSN:1,PDF:1,PPT:1,AHN:1,CHN:1,MSN:1,II:1,III:1,IV:1,V:1,VI:1,VII:1,VIII:1};
+      var small={of:1,the:1,and:1,in:1,to:1,for:1,with:1,a:1,an:1};
+      return t.toLowerCase().replace(/[a-z]+/g,function(w,i){
+        var up=w.toUpperCase();
+        if(keep[up])return up==='MCQS'?'MCQs':up;
+        if(i>0&&small[w])return w;
+        return w.charAt(0).toUpperCase()+w.slice(1);
+      }).replace(/\b2k(\d\d)\b/gi,'20$1');
+    }
+    return t.replace(/\b2k(\d\d)\b/gi,'20$1');
+  }
   function fileRow(f){
     var attr=(f.idx!=null)?'data-file="'+f.idx+'"':(f.pastIdx!=null)?'data-past-file="'+f.pastIdx+'"':'data-go="resource"';
     return '<button class="row file-row" type="button" '+attr+'>'+
       '<span class="cover" aria-hidden="true">'+book3(f.coverTitle||f.title)+'</span>'+
-      '<span class="file-text"><span class="file-title">'+esc(f.title)+'</span>'+
+      '<span class="file-text"><span class="file-title">'+esc(cleanTitle(f.title))+'</span>'+
       (f.author?'<span class="file-by">By '+esc(f.author)+'</span>':'')+
       '<span class="file-platform">'+esc(f.platform||'TA SERIES')+'</span>'+
       '<span class="file-meta">'+esc(f.semester)+'</span>'+
@@ -2883,7 +3015,7 @@ function book3(t){
      has no author - none is invented. */
   function openResourceData(f){
     document.getElementById('detail-cover').innerHTML=book3(f.coverTitle||f.title);
-    document.getElementById('detail-title').textContent=f.title;
+    document.getElementById('detail-title').textContent=cleanTitle(f.title);
     var authorLine=document.getElementById('detail-author-line');
     authorLine.hidden=!f.author;
     document.getElementById('detail-author').textContent=f.author||'';
@@ -2901,7 +3033,7 @@ function book3(t){
     'study-curriculum-folder':'Curriculum',
     past:'Past Papers','past-books':'Past Papers',practice:'Practice Tests',
     'practice-subjects':'Practice Tests','practice-chapters':'Chapters',test:'Practice Test',flash:'Flash Cards',
-    'flash-deck':'Flash Cards',entrance:'Nursing Entrance Tests',
+    'flash-deck':'Flash Cards',entrance:'Nursing Entrance Tests','entrance-uni':'Nursing Entrance Tests',
     international:'International Nursing Exams',
     'intl-exam':'International Nursing Exams',
     examination:'Examination',
@@ -2926,8 +3058,30 @@ function book3(t){
     if(shell)shell.scrollTop=0;
   }
 
+  var crumbsEl=document.getElementById('crumbs');
+  function renderCrumbs(){
+    if(!crumbsEl)return;
+    if(stack.length<2||stack[stack.length-1].id==='test'){crumbsEl.hidden=true;crumbsEl.innerHTML='';return}
+    crumbsEl.hidden=false;
+    crumbsEl.innerHTML=stack.map(function(it,i){
+      var last=i===stack.length-1;
+      return (i?'<span class="sep" aria-hidden="true">\u203a</span>':'')+
+        (last?'<span class="current" aria-current="page">'+esc(it.label)+'</span>'
+             :'<button type="button" data-crumb="'+i+'">'+esc(it.label)+'</button>');
+    }).join('');
+  }
+  if(crumbsEl)crumbsEl.addEventListener('click',function(e){
+    var el=e.target.closest('[data-crumb]');if(!el)return;
+    stack=stack.slice(0,+el.getAttribute('data-crumb')+1);render();
+  });
+  window.addEventListener('popstate',function(e){
+    if(e.state&&e.state.taStack&&e.state.taStack.length){stack=e.state.taStack;render();return}
+    if(stack.length>1){stack.pop();render()}
+  });
   function render(){
     var cur=stack[stack.length-1];
+    renderCrumbs();
+    try{history.replaceState({taStack:stack},'',location.href)}catch(e){}
     document.querySelectorAll('.view').forEach(function(v){v.hidden=(v.id!=='view-'+cur.id)});
     document.body.classList.toggle('has-back',stack.length>1);
     backFab.classList.remove('scroll-hidden');
@@ -2944,9 +3098,12 @@ function book3(t){
     scrollTopAll();
   }
   function go(id,label){
-    if(id==='home'){stack=[{id:'home',label:'Home'}];render();return}
+    if(id==='home'){stack=[{id:'home',label:'Home'}];
+      try{history.pushState({taStack:stack},'','#')}catch(e){}
+      render();return}
     if(stack[stack.length-1].id===id){render();return}
     stack.push({id:id,label:label||LABELS[id]||id});
+    try{history.pushState({taStack:stack},'',location.href)}catch(e){}
     render();
   }
   (function(){
@@ -3137,16 +3294,10 @@ function book3(t){
      deep emerald), with an ivory sheet inside. */
   function curriculumIcon(kind){
     var isNew=(kind!=='Old Curriculum'&&kind!=='CGPA');
-    var front=isNew?'url(#gEmerald)':'url(#gGold)';
-    var back=isNew?'#171A17':'#49651e';
-    var line=isNew?'#c5e86c':'#171A17';
-    return '<svg viewBox="0 0 56 56" role="img" aria-label="'+kind+' folder">'+
-      '<ellipse cx="28" cy="52" rx="22" ry="3" fill="#171A17" opacity=".14"/>'+
-      '<path d="M4 19a4 4 0 0 1 4-4h10l5 5h25a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="'+back+'"/>'+
-      '<rect x="15" y="7" width="30" height="30" rx="3" fill="#ffffff"/>'+
-      '<path d="M21 15h18M21 21h12" stroke="#9db8a8" stroke-width="3" stroke-linecap="round"/>'+
-      '<path d="M2 29h52l-3 16.6A5 5 0 0 1 46 50H10a5 5 0 0 1-5-4.4Z" fill="'+front+'" stroke="#F7F8F5" stroke-width="2" stroke-linejoin="round"/>'+
-      '<path d="M14 39.5h28" stroke="'+line+'" stroke-width="3.4" stroke-linecap="round"/></svg>';
+    var stroke=isNew?'#49651e':'#171a17';
+    return '<svg viewBox="0 0 56 56" role="img" aria-label="'+kind+' folder" fill="none">'+
+      '<path d="M6 16a3 3 0 0 1 3-3h11l6 6h21a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3Z" stroke="'+stroke+'" stroke-width="2.4" stroke-linejoin="round"/>'+
+      '<path d="M6 25h44" stroke="#c5e86c" stroke-width="3" stroke-linecap="round"/></svg>';
   }
   var currentSem='BSN 1st Semester';
   var currentCurriculum='Old Curriculum';
@@ -3745,13 +3896,30 @@ function book3(t){
     ['DUHS','Dow University of Health Sciences','duhs.png'],['LUMHS','Liaquat University of Medical & Health Sciences','lumhs.png'],
     ['BUMHS','Bolan University of Medical & Health Sciences','bumhs.png'],['AKU','Aga Khan University','aku.png'],
     ['ZU','Ziauddin University','zu.png'],['STMU','Shifa Tameer-e-Millat University','stmu.jpg']];
-  document.getElementById('uni-list').innerHTML=unis.map(function(u){
-    return '<button class="row sm uni-row" type="button" data-go="behind" aria-label="'+esc(u[1])+'">'+
-      '<span class="uni-tile">'+(u[2]?'<img src="'+TA_LOGOS[u[2]]+'" alt="'+esc(u[1])+' original logo" width="50" height="50">':esc(u[0]))+'</span>'+
-      '<span class="row-text"><span class="row-title">'+esc(u[1])+'</span></span>'+
+  document.getElementById('uni-list').innerHTML=unis.map(function(u,i){
+    return '<button class="row sm uni-row" type="button" data-entrance-uni="'+esc(u[0])+'" aria-label="'+esc(u[1])+'">'+
+      '<span class="row-num">'+('0'+(i+1)).slice(-2)+'</span>'+
+      '<span class="uni-tile">'+(u[2]?'<img src="'+TA_LOGOS[u[2]]+'" alt="'+esc(u[1])+' original logo">':esc(u[0]))+'</span>'+
+      '<span class="row-text"><span class="row-title">'+esc(u[1])+'</span>'+
+      '<span class="row-sub">'+esc(u[0])+' &middot; Nursing entrance tests</span></span>'+
       '<span class="arrow"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M23 11l21 21-21 21" class="ia"/></svg></span>'+
       '</button>';
   }).join('');
+  function openEntranceUni(code){
+    var u=null;unis.forEach(function(x){if(x[0]===code)u=x});
+    if(!u)return;
+    document.getElementById('entrance-uni-title').textContent=u[1];
+    document.getElementById('entrance-uni-line').textContent=
+      'Nursing Entrance Tests \u00b7 '+u[0];
+    document.getElementById('entrance-uni-body').innerHTML=
+      '<p class="page-line">Entrance test preparation for '+esc(u[1])+
+      ' will be published here as verified material is prepared.</p>'+whyEmptyHTML();
+    go('entrance-uni',u[1]);
+  }
+  document.getElementById('uni-list').addEventListener('click',function(e){
+    var el=e.target.closest('[data-entrance-uni]');if(!el)return;
+    openEntranceUni(el.getAttribute('data-entrance-uni'));
+  });
 
   /* ---------- International Nursing Exams ----------
      Previous arrangement restored: all 14 tests in one place, in
