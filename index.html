@@ -1015,19 +1015,13 @@
     background:linear-gradient(to right,var(--deep),var(--gold));
     animation:calc-loading-fill 2s linear forwards}
   @keyframes calc-loading-fill{from{width:0}to{width:100%}}
-  /* Final sample Back position / clearance */
-  body.has-back .page{padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  footer{padding-bottom:88px}
-  body.has-back footer{padding-bottom:calc(88px + 80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* Back floats only — no reserved strip, no empty box under it.
+     Page and footer keep normal 24px bottom padding and full height;
+     Back sits slightly raised at 34px as directed. */
+  body.has-back .page{padding-bottom:24px}
+  footer{padding-bottom:24px}
+  body.has-back footer{padding-bottom:24px}
   .back-fab{bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
-  @media (max-width:700px){
-    html:has(body.has-back:not(.test-open)){overflow:hidden;background:var(--bg)}
-    body.has-back:not(.test-open){height:100dvh;background:var(--bg)}
-    body.has-back:not(.test-open) .shell{height:calc(100dvh - 84px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:0;overflow-y:auto;overscroll-behavior:contain}
-    body.has-back:not(.test-open) .page{padding-bottom:6px}
-    body.has-back:not(.test-open) footer{padding-bottom:88px}
-    .back-fab.scroll-hidden{opacity:1;transform:none;pointer-events:auto}
-  }
 </style>
 </head>
 <body>
